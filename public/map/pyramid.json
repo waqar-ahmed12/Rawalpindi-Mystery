@@ -1,0 +1,35 @@
+{
+ "tileSize": 512,
+ "width": 5853,
+ "height": 4048,
+ "levels": [
+  {
+   "level": 0,
+   "width": 5853,
+   "height": 4048,
+   "cols": 12,
+   "rows": 8
+  },
+  {
+   "level": 1,
+   "width": 2926,
+   "height": 2024,
+   "cols": 6,
+   "rows": 4
+  },
+  {
+   "level": 2,
+   "width": 1463,
+   "height": 1012,
+   "cols": 3,
+   "rows": 2
+  },
+  {
+   "level": 3,
+   "width": 731,
+   "height": 506,
+   "cols": 2,
+   "rows": 1
+  }
+ ]
+}

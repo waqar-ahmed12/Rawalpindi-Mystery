@@ -1,0 +1,5558 @@
+{
+ "map": "Survey of India, Rawalpindi Guide Map, 1929 (survey season 1926-27), 3 inches to 1 mile (1:21,120)",
+ "scan": {
+  "file": "assets/map/scan-000.jpg",
+  "width": 5853,
+  "height": 4048,
+  "holder": "John R. Borchert Map Library, University of Minnesota (Ames Library of South Asia)"
+ },
+ "scale": {
+  "px_per_mile": 430,
+  "px_per_km": 267,
+  "note": "Measured on the printed scale bar (0 to 3 miles = 68 to 1360 px)"
+ },
+ "graticule": {
+  "note": "Approximate. Longitude minute ticks every ~417 px; latitude minute rows ~488 px. 73d02'E ~ x 2680, 73d03'E ~ x 3097, 73d04'E ~ x 3518; 33d40'N ~ y 282, 33d37'N ~ y 1746.",
+  "x_of_lon_minutes_past_73": "x = 2263 + 417 * m",
+  "y_of_lat_minutes_past_33": "y = 282 + 488 * (40 - m)"
+ },
+ "coordinate_note": "x,y are full-map pixels of the label; fx,fy are fractions of width/height for resolution-independent use",
+ "categories": [
+  "airfield",
+  "bazaar",
+  "bridge",
+  "cemetery",
+  "civic",
+  "civic_police",
+  "civic_post",
+  "commercial",
+  "commercial_hotel",
+  "district",
+  "forest",
+  "garden",
+  "hospital",
+  "house",
+  "industry",
+  "landmark",
+  "military",
+  "military_fort",
+  "military_range",
+  "mohalla",
+  "other",
+  "rail",
+  "religious",
+  "religious_church",
+  "religious_gurdwara",
+  "religious_idgah",
+  "religious_mosque",
+  "religious_shrine",
+  "religious_temple",
+  "road",
+  "school",
+  "settlement",
+  "settlement_dhok",
+  "water",
+  "water_ford",
+  "water_river",
+  "water_stream",
+  "water_tank",
+  "water_well"
+ ],
+ "count": 377,
+ "reference_list_cantonment": {
+  "24": "Bank, Imperial (City Branch)",
+  "25": "Messes, Officers', B. I. Connaught Barracks",
+  "26": "Messes, R. A., Alexander Barracks",
+  "27": "Messes, Roberts Barracks",
+  "28": "Railway (N.W.R.) Divisional Offices",
+  "29": "Railway Institute",
+  "30": "Hotel, Metropole",
+  "31": "Nursing Service, Lady Minto, H. Q.",
+  "32": "Memorial, Lockhart",
+  "33": "Messes, Ind. Cav., Palmer Lines",
+  "34": "Remount Offices",
+  "35": "Cinema, Lansdowne",
+  "36": "Cinema, Elphinstone",
+  "37": "Messes, Inf., Lawrence Lines",
+  "38": "Messes, Inf., Edwardes Lines",
+  "39": "Soldiers' Home, Sandes",
+  "40": "School, European Station",
+  "41": "School, Denny's High",
+  "42": "Hospital, Cantonment General",
+  "43": "Hotel, Savoy",
+  "44": "Hotel, Kashmir",
+  "45": "Cantonment Office",
+  "46": "Club, I. A. S. C., W.O.'s & N.C.O.'s",
+  "47": "P. W. D., Supdg. Eng.",
+  "48": "Hotel, Grand",
+  "49": "Bank, Lloyds",
+  "50": "Garrison Engineer, Rawalpindi",
+  "51": "Masonic Hall",
+  "52": "Barrack Master's Yard / Garrison Engineer, Chaklala and Jhelum",
+  "54": "Memorial, Queen Victoria",
+  "55": "Messes, Victoria Barracks",
+  "56": "Messes, R. A., Margalla Barracks",
+  "57": "Messes, R. A. M. C.",
+  "58": "Civil Surgeon's Residence",
+  "59": "Dy. Commr.'s Residence",
+  "60": "Messes, I. A. S. C. H. Q.",
+  "61": "Church, St. Joseph's (R. C.)",
+  "62": "Convent",
+  "63": "Library, District Military / Police D. I. G. Office",
+  "64": "Hospital, St. Catherine's",
+  "65": "Gymnasium, N. C.",
+  "66": "Dispensary, Cantonment, Lalkurti Bazar",
+  "67": "Messes, Royal Signals",
+  "68": "Police Supdt's Residence",
+  "69": "Memorial, R. A. S. C.",
+  "70": "Messes, I. A. S. C., Chaklala"
+ },
+ "traces": {
+  "lei_through_city": {
+   "note": "Auto-traced from the printed blue fill (tools/trace_lei.py): skeleton of the river band, longest path, sampled every ~25 px. Accurate to a few px where the band is printed; gaps under bridges/fords are bridged by the routing.",
+   "points": [
+    [
+     3294,
+     335
+    ],
+    [
+     3284,
+     357
+    ],
+    [
+     3266,
+     374
+    ],
+    [
+     3246,
+     387
+    ],
+    [
+     3246,
+     408
+    ],
+    [
+     3255,
+     430
+    ],
+    [
+     3262,
+     453
+    ],
+    [
+     3254,
+     475
+    ],
+    [
+     3250,
+     499
+    ],
+    [
+     3249,
+     524
+    ],
+    [
+     3249,
+     549
+    ],
+    [
+     3260,
+     569
+    ],
+    [
+     3277,
+     588
+    ],
+    [
+     3297,
+     601
+    ],
+    [
+     3312,
+     620
+    ],
+    [
+     3308,
+     644
+    ],
+    [
+     3307,
+     669
+    ],
+    [
+     3309,
+     692
+    ],
+    [
+     3327,
+     709
+    ],
+    [
+     3311,
+     724
+    ],
+    [
+     3290,
+     736
+    ],
+    [
+     3279,
+     757
+    ],
+    [
+     3266,
+     778
+    ],
+    [
+     3248,
+     796
+    ],
+    [
+     3230,
+     814
+    ],
+    [
+     3212,
+     832
+    ],
+    [
+     3194,
+     850
+    ],
+    [
+     3176,
+     868
+    ],
+    [
+     3171,
+     878
+    ],
+    [
+     3192,
+     888
+    ],
+    [
+     3208,
+     895
+    ],
+    [
+     3202,
+     916
+    ],
+    [
+     3194,
+     938
+    ],
+    [
+     3186,
+     960
+    ],
+    [
+     3172,
+     980
+    ],
+    [
+     3178,
+     1003
+    ],
+    [
+     3177,
+     1028
+    ],
+    [
+     3177,
+     1053
+    ],
+    [
+     3176,
+     1078
+    ],
+    [
+     3172,
+     1101
+    ],
+    [
+     3178,
+     1123
+    ],
+    [
+     3179,
+     1148
+    ],
+    [
+     3168,
+     1168
+    ],
+    [
+     3144,
+     1169
+    ],
+    [
+     3119,
+     1169
+    ],
+    [
+     3095,
+     1166
+    ],
+    [
+     3075,
+     1169
+    ],
+    [
+     3068,
+     1188
+    ],
+    [
+     3083,
+     1206
+    ],
+    [
+     3104,
+     1217
+    ],
+    [
+     3125,
+     1227
+    ],
+    [
+     3147,
+     1235
+    ],
+    [
+     3164,
+     1252
+    ],
+    [
+     3165,
+     1275
+    ],
+    [
+     3162,
+     1300
+    ],
+    [
+     3163,
+     1304
+    ],
+    [
+     3143,
+     1317
+    ],
+    [
+     3135,
+     1335
+    ],
+    [
+     3153,
+     1353
+    ],
+    [
+     3171,
+     1371
+    ],
+    [
+     3189,
+     1389
+    ],
+    [
+     3185,
+     1408
+    ],
+    [
+     3167,
+     1425
+    ],
+    [
+     3146,
+     1436
+    ],
+    [
+     3123,
+     1443
+    ],
+    [
+     3103,
+     1456
+    ],
+    [
+     3078,
+     1457
+    ],
+    [
+     3053,
+     1459
+    ],
+    [
+     3059,
+     1474
+    ],
+    [
+     3055,
+     1492
+    ],
+    [
+     3058,
+     1510
+    ],
+    [
+     3072,
+     1530
+    ],
+    [
+     3089,
+     1545
+    ],
+    [
+     3093,
+     1565
+    ],
+    [
+     3098,
+     1588
+    ],
+    [
+     3096,
+     1613
+    ],
+    [
+     3092,
+     1637
+    ],
+    [
+     3088,
+     1643
+    ],
+    [
+     3078,
+     1663
+    ],
+    [
+     3075,
+     1687
+    ],
+    [
+     3074,
+     1712
+    ],
+    [
+     3084,
+     1734
+    ],
+    [
+     3094,
+     1755
+    ],
+    [
+     3100,
+     1778
+    ],
+    [
+     3103,
+     1802
+    ],
+    [
+     3096,
+     1818
+    ],
+    [
+     3088,
+     1822
+    ],
+    [
+     3105,
+     1836
+    ],
+    [
+     3090,
+     1854
+    ],
+    [
+     3083,
+     1877
+    ],
+    [
+     3073,
+     1898
+    ],
+    [
+     3072,
+     1923
+    ],
+    [
+     3066,
+     1946
+    ],
+    [
+     3052,
+     1966
+    ],
+    [
+     3049,
+     1989
+    ],
+    [
+     3055,
+     2012
+    ],
+    [
+     3056,
+     2037
+    ],
+    [
+     3062,
+     2059
+    ],
+    [
+     3080,
+     2077
+    ],
+    [
+     3100,
+     2090
+    ],
+    [
+     3123,
+     2096
+    ],
+    [
+     3144,
+     2108
+    ],
+    [
+     3165,
+     2119
+    ],
+    [
+     3181,
+     2104
+    ],
+    [
+     3197,
+     2085
+    ],
+    [
+     3215,
+     2067
+    ],
+    [
+     3230,
+     2048
+    ],
+    [
+     3232,
+     2027
+    ],
+    [
+     3249,
+     2008
+    ],
+    [
+     3267,
+     1990
+    ],
+    [
+     3292,
+     1989
+    ],
+    [
+     3313,
+     1997
+    ],
+    [
+     3336,
+     2003
+    ],
+    [
+     3355,
+     2020
+    ],
+    [
+     3373,
+     2038
+    ],
+    [
+     3385,
+     2059
+    ],
+    [
+     3391,
+     2082
+    ],
+    [
+     3394,
+     2106
+    ],
+    [
+     3376,
+     2124
+    ],
+    [
+     3389,
+     2129
+    ],
+    [
+     3414,
+     2129
+    ],
+    [
+     3434,
+     2122
+    ],
+    [
+     3442,
+     2141
+    ],
+    [
+     3457,
+     2160
+    ],
+    [
+     3472,
+     2178
+    ],
+    [
+     3474,
+     2177
+    ],
+    [
+     3480,
+     2199
+    ],
+    [
+     3492,
+     2218
+    ],
+    [
+     3496,
+     2242
+    ],
+    [
+     3507,
+     2263
+    ],
+    [
+     3515,
+     2285
+    ],
+    [
+     3533,
+     2303
+    ],
+    [
+     3550,
+     2322
+    ],
+    [
+     3555,
+     2345
+    ],
+    [
+     3573,
+     2363
+    ],
+    [
+     3592,
+     2380
+    ],
+    [
+     3613,
+     2391
+    ],
+    [
+     3631,
+     2409
+    ],
+    [
+     3641,
+     2430
+    ],
+    [
+     3660,
+     2445
+    ],
+    [
+     3683,
+     2437
+    ],
+    [
+     3706,
+     2434
+    ],
+    [
+     3729,
+     2440
+    ],
+    [
+     3749,
+     2448
+    ],
+    [
+     3761,
+     2469
+    ],
+    [
+     3771,
+     2490
+    ],
+    [
+     3784,
+     2510
+    ],
+    [
+     3799,
+     2529
+    ],
+    [
+     3805,
+     2552
+    ],
+    [
+     3806,
+     2577
+    ],
+    [
+     3813,
+     2600
+    ],
+    [
+     3831,
+     2618
+    ],
+    [
+     3849,
+     2636
+    ],
+    [
+     3862,
+     2656
+    ],
+    [
+     3884,
+     2648
+    ],
+    [
+     3909,
+     2647
+    ],
+    [
+     3916,
+     2667
+    ],
+    [
+     3934,
+     2685
+    ],
+    [
+     3952,
+     2703
+    ],
+    [
+     3970,
+     2721
+    ],
+    [
+     3983,
+     2742
+    ],
+    [
+     4003,
+     2755
+    ],
+    [
+     4012,
+     2776
+    ],
+    [
+     4012,
+     2799
+    ],
+    [
+     4009,
+     2823
+    ],
+    [
+     4004,
+     2846
+    ],
+    [
+     4003,
+     2871
+    ],
+    [
+     4019,
+     2886
+    ],
+    [
+     4042,
+     2879
+    ],
+    [
+     4065,
+     2872
+    ],
+    [
+     4089,
+     2874
+    ],
+    [
+     4108,
+     2864
+    ],
+    [
+     4095,
+     2884
+    ],
+    [
+     4112,
+     2902
+    ],
+    [
+     4135,
+     2908
+    ],
+    [
+     4158,
+     2914
+    ],
+    [
+     4163,
+     2920
+    ],
+    [
+     4156,
+     2943
+    ],
+    [
+     4163,
+     2966
+    ],
+    [
+     4183,
+     2976
+    ],
+    [
+     4204,
+     2988
+    ],
+    [
+     4224,
+     2992
+    ],
+    [
+     4239,
+     2972
+    ],
+    [
+     4257,
+     2955
+    ],
+    [
+     4282,
+     2956
+    ],
+    [
+     4306,
+     2959
+    ],
+    [
+     4329,
+     2965
+    ],
+    [
+     4344,
+     2978
+    ],
+    [
+     4345,
+     3002
+    ],
+    [
+     4342,
+     3024
+    ],
+    [
+     4353,
+     3045
+    ],
+    [
+     4370,
+     3057
+    ],
+    [
+     4363,
+     3080
+    ],
+    [
+     4364,
+     3104
+    ],
+    [
+     4371,
+     3127
+    ],
+    [
+     4369,
+     3145
+    ],
+    [
+     4359,
+     3166
+    ],
+    [
+     4346,
+     3187
+    ],
+    [
+     4341,
+     3210
+    ],
+    [
+     4340,
+     3235
+    ],
+    [
+     4342,
+     3255
+    ],
+    [
+     4326,
+     3274
+    ],
+    [
+     4319,
+     3297
+    ],
+    [
+     4302,
+     3315
+    ],
+    [
+     4284,
+     3333
+    ],
+    [
+     4272,
+     3354
+    ],
+    [
+     4268,
+     3378
+    ],
+    [
+     4269,
+     3400
+    ],
+    [
+     4291,
+     3410
+    ],
+    [
+     4288,
+     3420
+    ],
+    [
+     4264,
+     3421
+    ],
+    [
+     4251,
+     3442
+    ],
+    [
+     4236,
+     3462
+    ],
+    [
+     4232,
+     3486
+    ],
+    [
+     4251,
+     3501
+    ],
+    [
+     4272,
+     3513
+    ],
+    [
+     4292,
+     3528
+    ],
+    [
+     4300,
+     3550
+    ],
+    [
+     4304,
+     3573
+    ],
+    [
+     4310,
+     3596
+    ],
+    [
+     4312,
+     3620
+    ],
+    [
+     4309,
+     3643
+    ],
+    [
+     4308,
+     3668
+    ],
+    [
+     4313,
+     3683
+    ]
+   ]
+  },
+  "railway_main": {
+   "note": "North Western Railway, NW (Margalla/Bokra side) to SE (Chaklala, Jhelum side). Read from tiles; about +-30 px through the city, +-120 px in the outer sheet",
+   "points": [
+    [
+     672,
+     264
+    ],
+    [
+     1000,
+     800
+    ],
+    [
+     1103,
+     1300
+    ],
+    [
+     1250,
+     1420
+    ],
+    [
+     1533,
+     1403
+    ],
+    [
+     1871,
+     1247
+    ],
+    [
+     2087,
+     1250
+    ],
+    [
+     2148,
+     1328
+    ],
+    [
+     2287,
+     1485
+    ],
+    [
+     2417,
+     1598
+    ],
+    [
+     2609,
+     1737
+    ],
+    [
+     2739,
+     1859
+    ],
+    [
+     2817,
+     1972
+    ],
+    [
+     2957,
+     2111
+    ],
+    [
+     3130,
+     2163
+    ],
+    [
+     3300,
+     2220
+    ],
+    [
+     3600,
+     2285
+    ],
+    [
+     3800,
+     2290
+    ],
+    [
+     4100,
+     2275
+    ],
+    [
+     4318,
+     2220
+    ],
+    [
+     4550,
+     2200
+    ],
+    [
+     4800,
+     2250
+    ],
+    [
+     5100,
+     2380
+    ],
+    [
+     5350,
+     2600
+    ],
+    [
+     5450,
+     2860
+    ]
+   ]
+  },
+  "tanch_road": {
+   "note": "From the British Military Hospital west past Tanch to the kiln",
+   "points": [
+    [
+     2990,
+     2790
+    ],
+    [
+     2900,
+     2793
+    ],
+    [
+     2820,
+     2792
+    ],
+    [
+     2760,
+     2784
+    ],
+    [
+     2700,
+     2779
+    ],
+    [
+     2640,
+     2780
+    ],
+    [
+     2610,
+     2785
+    ]
+   ]
+  },
+  "mall": {
+   "note": "The Mall (Thandi Sarak), printed F.5 & G.5; approximate line from the Mall/Lalkurti area to Murree Road",
+   "points": [
+    [
+     2960,
+     2420
+    ],
+    [
+     3060,
+     2470
+    ],
+    [
+     3150,
+     2520
+    ],
+    [
+     3250,
+     2540
+    ],
+    [
+     3350,
+     2560
+    ],
+    [
+     3450,
+     2600
+    ],
+    [
+     3540,
+     2620
+    ]
+   ]
+  },
+  "murree_road": {
+   "note": "Murree Road (reference list G.4 & 5): from Saddar near Massey Gate north-east along the city's eastern edge, past the Parsi Cemetery, then NNE towards Murree. Approximate, +-60 px",
+   "points": [
+    [
+     3300,
+     2330
+    ],
+    [
+     3380,
+     2270
+    ],
+    [
+     3460,
+     2180
+    ],
+    [
+     3510,
+     2080
+    ],
+    [
+     3540,
+     1950
+    ],
+    [
+     3550,
+     1800
+    ],
+    [
+     3555,
+     1650
+    ],
+    [
+     3570,
+     1520
+    ],
+    [
+     3620,
+     1350
+    ],
+    [
+     3700,
+     1150
+    ],
+    [
+     3790,
+     950
+    ],
+    [
+     3880,
+     700
+    ],
+    [
+     3960,
+     450
+    ],
+    [
+     4020,
+     290
+    ]
+   ]
+  },
+  "city_cantonment_border": {
+   "note": "Approximate. Cantonment boundary pillars (CB 101-113) are printed along the Lei from the Ratta ford round the Idgah loop to the Municipal Gardens, so the game treats that reach of the Lei as the line between City and Cantonment",
+   "points": [
+    [
+     3050,
+     1970
+    ],
+    [
+     3055,
+     2040
+    ],
+    [
+     3090,
+     2090
+    ],
+    [
+     3150,
+     2110
+    ],
+    [
+     3185,
+     2095
+    ],
+    [
+     3215,
+     2030
+    ],
+    [
+     3255,
+     1995
+    ],
+    [
+     3300,
+     1990
+    ],
+    [
+     3355,
+     2005
+    ],
+    [
+     3385,
+     2050
+    ],
+    [
+     3395,
+     2095
+    ],
+    [
+     3430,
+     2120
+    ],
+    [
+     3480,
+     2150
+    ]
+   ]
+  }
+ },
+ "places": [
+  {
+   "id": "city",
+   "name": "CITY",
+   "category": "district",
+   "x": 3357,
+   "y": 1763,
+   "fx": 0.57355,
+   "fy": 0.43552,
+   "confidence": "high",
+   "source": "label",
+   "notes": "The walled-era city; reference list marks city-area squares with *"
+  },
+  {
+   "id": "imam-bara",
+   "name": "Imām Bāra",
+   "category": "mohalla",
+   "x": 3320,
+   "y": 1627,
+   "fx": 0.56723,
+   "fy": 0.40193,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "chan-chiragh",
+   "name": "Chan Chirāgh",
+   "category": "mohalla",
+   "x": 3350,
+   "y": 1678,
+   "fx": 0.57236,
+   "fy": 0.41453,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Mohalla Shah Chan Charagh of the brief"
+  },
+  {
+   "id": "saidpuri",
+   "name": "Saidpuri",
+   "category": "mohalla",
+   "x": 3422,
+   "y": 1667,
+   "fx": 0.58466,
+   "fy": 0.41181,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "jhangi",
+   "name": "Jhangi",
+   "category": "mohalla",
+   "x": 3412,
+   "y": 1723,
+   "fx": 0.58295,
+   "fy": 0.42564,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "bhabra",
+   "name": "Bhābra",
+   "category": "mohalla",
+   "x": 3363,
+   "y": 1787,
+   "fx": 0.57458,
+   "fy": 0.44145,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Mohalla and bazaar of the Bhabra (Jain) merchants"
+  },
+  {
+   "id": "teli",
+   "name": "Teli",
+   "category": "mohalla",
+   "x": 3422,
+   "y": 1787,
+   "fx": 0.58466,
+   "fy": 0.44145,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "naya",
+   "name": "Naya",
+   "category": "mohalla",
+   "x": 3345,
+   "y": 1897,
+   "fx": 0.5715,
+   "fy": 0.46863,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Naya Mohalla"
+  },
+  {
+   "id": "workshop",
+   "name": "Workshop",
+   "category": "mohalla",
+   "x": 3130,
+   "y": 1738,
+   "fx": 0.53477,
+   "fy": 0.42935,
+   "confidence": "medium",
+   "source": "label",
+   "notes": "Listed under Mohallas in the reference list"
+  },
+  {
+   "id": "ganj-mandi",
+   "name": "Ganj Mandi",
+   "category": "bazaar",
+   "x": 3130,
+   "y": 1827,
+   "fx": 0.53477,
+   "fy": 0.45133,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Grain market quarter beside the Lei"
+  },
+  {
+   "id": "raja-bazar",
+   "name": "Rājā Bāzār",
+   "category": "bazaar",
+   "x": 3247,
+   "y": 1813,
+   "fx": 0.55476,
+   "fy": 0.44788,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Printed vertically along the main north-south street"
+  },
+  {
+   "id": "jama-masjid",
+   "name": "Jāma Masjid",
+   "category": "religious_mosque",
+   "x": 3220,
+   "y": 1717,
+   "fx": 0.55015,
+   "fy": 0.42416,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Symbol just north of label"
+  },
+  {
+   "id": "jama-masjid-road",
+   "name": "Jāma Masjid Road",
+   "category": "road",
+   "x": 3303,
+   "y": 1670,
+   "fx": 0.56433,
+   "fy": 0.41255,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "jhanianwali-road",
+   "name": "Jhaniānwāli Road",
+   "category": "road",
+   "x": 3220,
+   "y": 1627,
+   "fx": 0.55015,
+   "fy": 0.40193,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "circular-road",
+   "name": "Circular Road",
+   "category": "road",
+   "x": 3300,
+   "y": 1835,
+   "fx": 0.56381,
+   "fy": 0.45331,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Rings the city; also printed NE at 3460,1660"
+  },
+  {
+   "id": "hamilton-ganj-road",
+   "name": "Hamilton Ganj Road",
+   "category": "road",
+   "x": 3183,
+   "y": 1768,
+   "fx": 0.54382,
+   "fy": 0.43676,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "ganj-road",
+   "name": "Ganj Road",
+   "category": "road",
+   "x": 3160,
+   "y": 1805,
+   "fx": 0.53989,
+   "fy": 0.4459,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "ratta-road",
+   "name": "Ratta Road",
+   "category": "road",
+   "x": 3170,
+   "y": 1915,
+   "fx": 0.5416,
+   "fy": 0.47307,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "kachahri-road",
+   "name": "Kachahri Road",
+   "category": "road",
+   "x": 3300,
+   "y": 1975,
+   "fx": 0.56381,
+   "fy": 0.4879,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "old-kachahri-road",
+   "name": "Old Kachahri Road",
+   "category": "road",
+   "x": 3420,
+   "y": 1940,
+   "fx": 0.58432,
+   "fy": 0.47925,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "sadr-road",
+   "name": "Sadr Road",
+   "category": "road",
+   "x": 3208,
+   "y": 2000,
+   "fx": 0.54809,
+   "fy": 0.49407,
+   "confidence": "high",
+   "source": "label",
+   "notes": "City-Saddar road, printed vertically"
+  },
+  {
+   "id": "govt-high-school",
+   "name": "Govt High School",
+   "category": "school",
+   "x": 3157,
+   "y": 1692,
+   "fx": 0.53938,
+   "fy": 0.41798,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "pto-jama-masjid",
+   "name": "PTO (Jama Masjid)",
+   "category": "civic_post",
+   "x": 3253,
+   "y": 1695,
+   "fx": 0.55578,
+   "fy": 0.41873,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Post & telegraph office symbol; one of three city PTOs"
+  },
+  {
+   "id": "pto-raja-bazar",
+   "name": "PTO (Raja Bazar)",
+   "category": "civic_post",
+   "x": 3208,
+   "y": 1800,
+   "fx": 0.54809,
+   "fy": 0.44466,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Post & telegraph office west of Raja Bazar; game home of Karam's lane"
+  },
+  {
+   "id": "pto-circular-road",
+   "name": "PTO (Circular Road)",
+   "category": "civic_post",
+   "x": 3392,
+   "y": 1837,
+   "fx": 0.57953,
+   "fy": 0.4538,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "pp-a",
+   "name": "PP (A)",
+   "category": "civic_police",
+   "x": 3120,
+   "y": 1778,
+   "fx": 0.53306,
+   "fy": 0.43923,
+   "confidence": "high",
+   "source": "label",
+   "notes": "City police post A"
+  },
+  {
+   "id": "pp-c",
+   "name": "PP (C)",
+   "category": "civic_police",
+   "x": 3513,
+   "y": 1730,
+   "fx": 0.60021,
+   "fy": 0.42737,
+   "confidence": "high",
+   "source": "label",
+   "notes": "City police post C"
+  },
+  {
+   "id": "pp-d",
+   "name": "PP (D)",
+   "category": "civic_police",
+   "x": 3370,
+   "y": 1963,
+   "fx": 0.57577,
+   "fy": 0.48493,
+   "confidence": "high",
+   "source": "label",
+   "notes": "City police post D"
+  },
+  {
+   "id": "civil-hospital",
+   "name": "Civil Hospital",
+   "category": "hospital",
+   "x": 3248,
+   "y": 1873,
+   "fx": 0.55493,
+   "fy": 0.4627,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "police-h-q",
+   "name": "Police H Q",
+   "category": "civic_police",
+   "x": 3267,
+   "y": 1892,
+   "fx": 0.55818,
+   "fy": 0.46739,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Police headquarters, city"
+  },
+  {
+   "id": "tahsil",
+   "name": "Tahsil",
+   "category": "civic",
+   "x": 3245,
+   "y": 1910,
+   "fx": 0.55442,
+   "fy": 0.47184,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "municipal-office",
+   "name": "Municipal Office",
+   "category": "civic",
+   "x": 3200,
+   "y": 1935,
+   "fx": 0.54673,
+   "fy": 0.47801,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "d-a-v-college",
+   "name": "D A V College",
+   "category": "school",
+   "x": 3347,
+   "y": 1937,
+   "fx": 0.57184,
+   "fy": 0.47851,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "remount-stables",
+   "name": "Remount Stables",
+   "category": "military",
+   "x": 3127,
+   "y": 1873,
+   "fx": 0.53426,
+   "fy": 0.4627,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "mai-viro-di-bann",
+   "name": "Mai Viro-di-Bann",
+   "category": "water_tank",
+   "x": 3450,
+   "y": 1592,
+   "fx": 0.58944,
+   "fy": 0.39328,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Mai Veero di Banni of the brief; square tank symbol at 3392,1597"
+  },
+  {
+   "id": "lala-kalian-das-temple",
+   "name": "Lālā Kaliān Dās Temple",
+   "category": "religious_temple",
+   "x": 3490,
+   "y": 1607,
+   "fx": 0.59628,
+   "fy": 0.39699,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Temple symbol near ref. no. 1"
+  },
+  {
+   "id": "baba-sharab-dial",
+   "name": "Bāba Sharab Diāl (?)",
+   "category": "religious_shrine",
+   "x": 3150,
+   "y": 1605,
+   "fx": 0.53819,
+   "fy": 0.39649,
+   "confidence": "uncertain",
+   "source": "label",
+   "notes": "Shrine. Map face reads like 'Sharab'; reference list scan reads 'Shaiab'. Spelling unresolved"
+  },
+  {
+   "id": "idgah-city",
+   "name": "Idgāh (City)",
+   "category": "religious_idgah",
+   "x": 3300,
+   "y": 1495,
+   "fx": 0.56381,
+   "fy": 0.36932,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "idgah-gwal-mandi",
+   "name": "Idgāh (Gwāl Mandi)",
+   "category": "religious_idgah",
+   "x": 3323,
+   "y": 2072,
+   "fx": 0.56774,
+   "fy": 0.51186,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "municipal-gardens",
+   "name": "Municipal Gardens",
+   "category": "garden",
+   "x": 3438,
+   "y": 2097,
+   "fx": 0.58739,
+   "fy": 0.51803,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Today's Liaquat Bagh area"
+  },
+  {
+   "id": "mission-college",
+   "name": "Mission College",
+   "category": "school",
+   "x": 3427,
+   "y": 2012,
+   "fx": 0.58551,
+   "fy": 0.49704,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Gordon Mission College"
+  },
+  {
+   "id": "mission-hospital",
+   "name": "Mission Hospital",
+   "category": "hospital",
+   "x": 3590,
+   "y": 1990,
+   "fx": 0.61336,
+   "fy": 0.4916,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "islamia-school",
+   "name": "Islāmia School",
+   "category": "school",
+   "x": 3563,
+   "y": 2107,
+   "fx": 0.60875,
+   "fy": 0.5205,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "horse-fair-march",
+   "name": "Horse fair (March)",
+   "category": "other",
+   "x": 3530,
+   "y": 1875,
+   "fx": 0.60311,
+   "fy": 0.46319,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "veterinary-hospital-civil",
+   "name": "Veterinary Hospital (Civil)",
+   "category": "hospital",
+   "x": 3635,
+   "y": 1903,
+   "fx": 0.62105,
+   "fy": 0.47011,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "leper-asylum",
+   "name": "Leper Asylum",
+   "category": "hospital",
+   "x": 3700,
+   "y": 1710,
+   "fx": 0.63215,
+   "fy": 0.42243,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "parsi-cemetery",
+   "name": "Parsi Cemetery",
+   "category": "cemetery",
+   "x": 3585,
+   "y": 1513,
+   "fx": 0.61251,
+   "fy": 0.37376,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Label; enclosure symbol just west, approx 3470,1520 (see georeferencing check)"
+  },
+  {
+   "id": "octroi-post-murree-road",
+   "name": "Octroi Post (Murree Road)",
+   "category": "civic",
+   "x": 3545,
+   "y": 1530,
+   "fx": 0.60567,
+   "fy": 0.37796,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "octroi-post-north",
+   "name": "Octroi Post (north)",
+   "category": "civic",
+   "x": 3440,
+   "y": 1448,
+   "fx": 0.58773,
+   "fy": 0.35771,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "right-city-redoubt",
+   "name": "Right City Redoubt",
+   "category": "military_fort",
+   "x": 3800,
+   "y": 1552,
+   "fx": 0.64924,
+   "fy": 0.3834,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "left-city-redoubt",
+   "name": "Left City Redoubt",
+   "category": "military_fort",
+   "x": 3170,
+   "y": 1455,
+   "fx": 0.5416,
+   "fy": 0.35944,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "khalsa-high-school",
+   "name": "Khalsa High School",
+   "category": "school",
+   "x": 3520,
+   "y": 1363,
+   "fx": 0.6014,
+   "fy": 0.33671,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "sanatan-dharm-high-school",
+   "name": "Sanātan Dharm High School",
+   "category": "school",
+   "x": 3400,
+   "y": 1393,
+   "fx": 0.5809,
+   "fy": 0.34412,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "water-works",
+   "name": "Water Works",
+   "category": "water",
+   "x": 3495,
+   "y": 1240,
+   "fx": 0.59713,
+   "fy": 0.30632,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "workshop-nwr-city-edge",
+   "name": "Workshop (NWR, city edge)",
+   "category": "industry",
+   "x": 3130,
+   "y": 1738,
+   "fx": 0.53477,
+   "fy": 0.42935,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "ratta-amral",
+   "name": "Ratta Amral",
+   "category": "settlement",
+   "x": 3010,
+   "y": 1852,
+   "fx": 0.51427,
+   "fy": 0.45751,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "ratta",
+   "name": "Ratta",
+   "category": "settlement",
+   "x": 3022,
+   "y": 2020,
+   "fx": 0.51632,
+   "fy": 0.49901,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Dhoke Ratta of the brief"
+  },
+  {
+   "id": "ford-ratta",
+   "name": "Ford (Ratta)",
+   "category": "water_ford",
+   "x": 3062,
+   "y": 1985,
+   "fx": 0.52315,
+   "fy": 0.49037,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Ford where Ratta Road meets the Lei. The plank bridge of local memory is not drawn; the game places it here"
+  },
+  {
+   "id": "ford-left-city-redoubt",
+   "name": "Ford (Left City Redoubt)",
+   "category": "water_ford",
+   "x": 3080,
+   "y": 1412,
+   "fx": 0.52623,
+   "fy": 0.34881,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dispensary-municipal-no-2",
+   "name": "Dispensary, Municipal No. 2",
+   "category": "hospital",
+   "x": 3433,
+   "y": 1621,
+   "fx": 0.58654,
+   "fy": 0.40044,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 1,
+   "notes": "Number 1 printed on the map; name from the reference list"
+  },
+  {
+   "id": "gardens-sujan-singh-s",
+   "name": "Gardens, Sujān Singh's",
+   "category": "garden",
+   "x": 3220,
+   "y": 1640,
+   "fx": 0.55015,
+   "fy": 0.40514,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 2,
+   "notes": "Number 2 printed on the map; name from the reference list"
+  },
+  {
+   "id": "temple-sujan-singh",
+   "name": "Temple, Sujān Singh",
+   "category": "religious_temple",
+   "x": 3237,
+   "y": 1665,
+   "fx": 0.55305,
+   "fy": 0.41131,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 3,
+   "notes": "Number 3 printed on the map; name from the reference list"
+  },
+  {
+   "id": "boota-singh-r-b-house",
+   "name": "Boota Singh R. B., House",
+   "category": "house",
+   "x": 3380,
+   "y": 1705,
+   "fx": 0.57748,
+   "fy": 0.4212,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 4,
+   "notes": "Number 4 printed on the map; name from the reference list"
+  },
+  {
+   "id": "shrine-shah-chiragh",
+   "name": "Shrine, Shāh Chirāgh",
+   "category": "religious_shrine",
+   "x": 3335,
+   "y": 1715,
+   "fx": 0.56979,
+   "fy": 0.42367,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 5,
+   "notes": "Number 5 printed on the map; name from the reference list"
+  },
+  {
+   "id": "shrine-damdama-sahib",
+   "name": "Shrine, Damdama Sāhib",
+   "category": "religious_gurdwara",
+   "x": 3233,
+   "y": 1747,
+   "fx": 0.55237,
+   "fy": 0.43157,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 6,
+   "notes": "Number 6 printed on the map; name from the reference list"
+  },
+  {
+   "id": "bazar-kalan",
+   "name": "Bāzār, Kalān",
+   "category": "bazaar",
+   "x": 3272,
+   "y": 1766,
+   "fx": 0.55903,
+   "fy": 0.43626,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 7,
+   "notes": "Number 7 printed on the map; name from the reference list"
+  },
+  {
+   "id": "temple-sanatan-dharm",
+   "name": "Temple, Sanātan Dharm",
+   "category": "religious_temple",
+   "x": 3294,
+   "y": 1743,
+   "fx": 0.56279,
+   "fy": 0.43058,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 8,
+   "notes": "Number 8 printed on the map; name from the reference list"
+  },
+  {
+   "id": "bazar-bazazan",
+   "name": "Bāzār, Bazāzān",
+   "category": "bazaar",
+   "x": 3308,
+   "y": 1757,
+   "fx": 0.56518,
+   "fy": 0.43404,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 9,
+   "notes": "Number 9 printed on the map; name from the reference list"
+  },
+  {
+   "id": "dispensary-municipal-no-1",
+   "name": "Dispensary, Municipal No. 1",
+   "category": "hospital",
+   "x": 3357,
+   "y": 1745,
+   "fx": 0.57355,
+   "fy": 0.43108,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 10,
+   "notes": "Number 10 printed on the map; name from the reference list"
+  },
+  {
+   "id": "bazar-sarafan",
+   "name": "Bāzār, Sarāfān",
+   "category": "bazaar",
+   "x": 3377,
+   "y": 1738,
+   "fx": 0.57697,
+   "fy": 0.42935,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 11,
+   "notes": "Number 11 printed on the map; name from the reference list"
+  },
+  {
+   "id": "temple-jain",
+   "name": "Temple, Jain",
+   "category": "religious_temple",
+   "x": 3407,
+   "y": 1760,
+   "fx": 0.58209,
+   "fy": 0.43478,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 12,
+   "notes": "Number 12 printed on the map; name from the reference list"
+  },
+  {
+   "id": "bazar-bhabra",
+   "name": "Bāzār, Bhābra",
+   "category": "bazaar",
+   "x": 3442,
+   "y": 1754,
+   "fx": 0.58807,
+   "fy": 0.4333,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 13,
+   "notes": "Number 13 printed on the map; name from the reference list"
+  },
+  {
+   "id": "bazar-talwaran",
+   "name": "Bāzār, Talwārān",
+   "category": "bazaar",
+   "x": 3287,
+   "y": 1783,
+   "fx": 0.56159,
+   "fy": 0.44046,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 14,
+   "notes": "Number 14 printed on the map; name from the reference list"
+  },
+  {
+   "id": "sarai-sahgian",
+   "name": "Sarāi Sahgiān",
+   "category": "other",
+   "x": 3313,
+   "y": 1783,
+   "fx": 0.56603,
+   "fy": 0.44046,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 15,
+   "notes": "Number 15 printed on the map; name from the reference list"
+  },
+  {
+   "id": "bazar-mochi",
+   "name": "Bāzār, Mochi",
+   "category": "bazaar",
+   "x": 3267,
+   "y": 1793,
+   "fx": 0.55818,
+   "fy": 0.44293,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 16,
+   "notes": "Number 16 printed on the map; name from the reference list"
+  },
+  {
+   "id": "shrine-singh-sabha",
+   "name": "Shrine, Singh Sabha",
+   "category": "religious_gurdwara",
+   "x": 3278,
+   "y": 1817,
+   "fx": 0.56005,
+   "fy": 0.44886,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 17,
+   "notes": "Number 17 printed on the map; name from the reference list"
+  },
+  {
+   "id": "sher-singh-road",
+   "name": "Sher Singh Road",
+   "category": "road",
+   "x": 3278,
+   "y": 1839,
+   "fx": 0.56005,
+   "fy": 0.4543,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 18,
+   "notes": "Number 18 printed on the map; name from the reference list"
+  },
+  {
+   "id": "chitian-hatian-road",
+   "name": "Chitiān Hatiān Road",
+   "category": "road",
+   "x": 3408,
+   "y": 1822,
+   "fx": 0.58227,
+   "fy": 0.4501,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 19,
+   "notes": "Number 19 printed on the map; name from the reference list"
+  },
+  {
+   "id": "bazar-landa",
+   "name": "Bāzār, Landa",
+   "category": "bazaar",
+   "x": 3363,
+   "y": 1838,
+   "fx": 0.57458,
+   "fy": 0.45405,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 20,
+   "notes": "Number 20 printed on the map; name from the reference list"
+  },
+  {
+   "id": "masjid-ketianwali",
+   "name": "Masjid, Ketiānwāli",
+   "category": "religious_mosque",
+   "x": 3418,
+   "y": 1847,
+   "fx": 0.58397,
+   "fy": 0.45627,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 21,
+   "notes": "Number 21 printed on the map; name from the reference list"
+  },
+  {
+   "id": "temple-arya-samaj",
+   "name": "Temple, Arya Samāj",
+   "category": "religious_temple",
+   "x": 3385,
+   "y": 1868,
+   "fx": 0.57834,
+   "fy": 0.46146,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 22,
+   "notes": "Number 22 printed on the map; name from the reference list"
+  },
+  {
+   "id": "masjid-mian-qutb-din",
+   "name": "Masjid, Miān Qutb Dīn",
+   "category": "religious_mosque",
+   "x": 3352,
+   "y": 1873,
+   "fx": 0.5727,
+   "fy": 0.4627,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 23,
+   "notes": "Number 23 printed on the map; name from the reference list"
+  },
+  {
+   "id": "bank-imperial-city-branch",
+   "name": "Bank, Imperial (City Branch)",
+   "category": "commercial",
+   "x": 3317,
+   "y": 1873,
+   "fx": 0.56672,
+   "fy": 0.4627,
+   "confidence": "high",
+   "source": "ref",
+   "ref_no": 24,
+   "notes": "Number 24 printed on the map; name from the reference list"
+  },
+  {
+   "id": "lal-haveli-sehgal-haveli",
+   "name": "Lal Haveli (Sehgal Haveli)",
+   "category": "house",
+   "x": 3300,
+   "y": 1779,
+   "fx": 0.56381,
+   "fy": 0.43948,
+   "confidence": "uncertain",
+   "source": "derived",
+   "notes": "Not printed. From modern coords 33.6155N 73.0581E via graticule; lies in Bohar Bazaar per sources"
+  },
+  {
+   "id": "bohar-bazaar",
+   "name": "Bohar Bazaar",
+   "category": "bazaar",
+   "x": 3270,
+   "y": 1760,
+   "fx": 0.55869,
+   "fy": 0.43478,
+   "confidence": "uncertain",
+   "source": "derived",
+   "notes": "Not printed. Placed around Lal Haveli; named after a banyan (bohar) tree"
+  },
+  {
+   "id": "purana-qila",
+   "name": "Purāna Qila",
+   "category": "mohalla",
+   "x": 3235,
+   "y": 1745,
+   "fx": 0.55271,
+   "fy": 0.43108,
+   "confidence": "uncertain",
+   "source": "derived",
+   "notes": "Not printed. The original town on its hill; Urdu Bazaar runs from Bohar Bazaar to Purana Qila"
+  },
+  {
+   "id": "urdu-bazaar-post-office-lane-1875",
+   "name": "Urdu Bazaar (post office lane, 1875)",
+   "category": "bazaar",
+   "x": 3215,
+   "y": 1790,
+   "fx": 0.54929,
+   "fy": 0.44219,
+   "confidence": "uncertain",
+   "source": "derived",
+   "notes": "Not printed. Game location of Karam's mat, beside the printed PTO west of Raja Bazar"
+  },
+  {
+   "id": "haveli-sujan-singh",
+   "name": "Haveli Sujān Singh",
+   "category": "house",
+   "x": 3420,
+   "y": 1765,
+   "fx": 0.58432,
+   "fy": 0.43602,
+   "confidence": "uncertain",
+   "source": "derived",
+   "notes": "Not printed. In Bhabra Bazaar; placed between ref. 11 and 13"
+  },
+  {
+   "id": "sadr-bazar",
+   "name": "Sadr Bāzār",
+   "category": "bazaar",
+   "x": 3190,
+   "y": 2226,
+   "fx": 0.54502,
+   "fy": 0.5499,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "fire-station",
+   "name": "Fire Station",
+   "category": "civic",
+   "x": 3130,
+   "y": 2245,
+   "fx": 0.53477,
+   "fy": 0.55459,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "foot-bridge",
+   "name": "Foot Bridge",
+   "category": "bridge",
+   "x": 3177,
+   "y": 2185,
+   "fx": 0.5428,
+   "fy": 0.53977,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Over the railway between Sadr and Gwal Mandi"
+  },
+  {
+   "id": "gwal-mandi",
+   "name": "Gwāl Mandi",
+   "category": "mohalla",
+   "x": 3337,
+   "y": 2140,
+   "fx": 0.57013,
+   "fy": 0.52866,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Gawalmandi"
+  },
+  {
+   "id": "st-andrew-s-church-c-of-e",
+   "name": "St Andrew's Church (C. of E.)",
+   "category": "religious_church",
+   "x": 3367,
+   "y": 2157,
+   "fx": 0.57526,
+   "fy": 0.53286,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "nicholson-road",
+   "name": "Nicholson Road",
+   "category": "road",
+   "x": 3335,
+   "y": 2178,
+   "fx": 0.56979,
+   "fy": 0.53804,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "north-transport-lines-camel",
+   "name": "North Transport Lines (Camel)",
+   "category": "military",
+   "x": 3450,
+   "y": 2205,
+   "fx": 0.58944,
+   "fy": 0.54471,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "clothing-depot",
+   "name": "Clothing Depot",
+   "category": "military",
+   "x": 3300,
+   "y": 2243,
+   "fx": 0.56381,
+   "fy": 0.5541,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "bakery-i-a-s-c",
+   "name": "Bakery, I.A.S.C.",
+   "category": "military",
+   "x": 3270,
+   "y": 2265,
+   "fx": 0.55869,
+   "fy": 0.55954,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "transport-office",
+   "name": "Transport Office",
+   "category": "military",
+   "x": 3345,
+   "y": 2268,
+   "fx": 0.5715,
+   "fy": 0.56028,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "ice-factory",
+   "name": "Ice Factory",
+   "category": "industry",
+   "x": 3300,
+   "y": 2285,
+   "fx": 0.56381,
+   "fy": 0.56448,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "market-cantonment",
+   "name": "Market, Cantonment",
+   "category": "bazaar",
+   "x": 3280,
+   "y": 2303,
+   "fx": 0.5604,
+   "fy": 0.56892,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "massey-gate",
+   "name": "Massey Gate",
+   "category": "landmark",
+   "x": 3200,
+   "y": 2330,
+   "fx": 0.54673,
+   "fy": 0.57559,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Printed 'Massey Gate' on the face, 'Massy Gate' in the list"
+  },
+  {
+   "id": "punch-house",
+   "name": "Punch House",
+   "category": "other",
+   "x": 3225,
+   "y": 2355,
+   "fx": 0.551,
+   "fy": 0.58177,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "supply-depot",
+   "name": "Supply Depot",
+   "category": "military",
+   "x": 3390,
+   "y": 2350,
+   "fx": 0.57919,
+   "fy": 0.58053,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "ice-factory-murree-rd",
+   "name": "Ice Factory (Murree Rd)",
+   "category": "industry",
+   "x": 3510,
+   "y": 2313,
+   "fx": 0.59969,
+   "fy": 0.57139,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "power-house",
+   "name": "Power House",
+   "category": "industry",
+   "x": 3515,
+   "y": 2337,
+   "fx": 0.60055,
+   "fy": 0.57732,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "marir-hasan",
+   "name": "Marir Hasan",
+   "category": "settlement",
+   "x": 3515,
+   "y": 2350,
+   "fx": 0.60055,
+   "fy": 0.58053,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "h-q-n-command",
+   "name": "H Q N Command",
+   "category": "military",
+   "x": 3550,
+   "y": 2425,
+   "fx": 0.60653,
+   "fy": 0.59906,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Northern Command headquarters"
+  },
+  {
+   "id": "lei-river",
+   "name": "Lei River",
+   "category": "water_river",
+   "x": 3675,
+   "y": 2430,
+   "fx": 0.62788,
+   "fy": 0.6003,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Printed 'LEI RIVER' here and 'LEI N.' near Narala"
+  },
+  {
+   "id": "general-post-office-gpo",
+   "name": "General Post Office (GPO)",
+   "category": "civic_post",
+   "x": 3120,
+   "y": 2430,
+   "fx": 0.53306,
+   "fy": 0.6003,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "district-h-q",
+   "name": "District H Q",
+   "category": "military",
+   "x": 3310,
+   "y": 2430,
+   "fx": 0.56552,
+   "fy": 0.6003,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "c-m-a-s-office",
+   "name": "C. M. A.'s Office",
+   "category": "military",
+   "x": 3325,
+   "y": 2465,
+   "fx": 0.56808,
+   "fy": 0.60894,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "club-rawalpindi",
+   "name": "Club (Rawalpindi)",
+   "category": "other",
+   "x": 3020,
+   "y": 2500,
+   "fx": 0.51597,
+   "fy": 0.61759,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "wesleyan-church",
+   "name": "Wesleyan Church",
+   "category": "religious_church",
+   "x": 3040,
+   "y": 2515,
+   "fx": 0.51939,
+   "fy": 0.62129,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "telephone-exchange",
+   "name": "Telephone Exchange",
+   "category": "civic",
+   "x": 3010,
+   "y": 2552,
+   "fx": 0.51427,
+   "fy": 0.63043,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "flashman-s-hotel",
+   "name": "Flashman's Hotel",
+   "category": "commercial_hotel",
+   "x": 3235,
+   "y": 2492,
+   "fx": 0.55271,
+   "fy": 0.61561,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "st-paul-s-church-church-of-scotland",
+   "name": "St Paul's Church (Church of Scotland)",
+   "category": "religious_church",
+   "x": 3255,
+   "y": 2522,
+   "fx": 0.55613,
+   "fy": 0.62302,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "cricket-ground",
+   "name": "Cricket Ground",
+   "category": "other",
+   "x": 3155,
+   "y": 2515,
+   "fx": 0.53904,
+   "fy": 0.62129,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "creagh-road",
+   "name": "Creagh Road",
+   "category": "road",
+   "x": 3360,
+   "y": 2545,
+   "fx": 0.57406,
+   "fy": 0.62871,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "brigade-h-q",
+   "name": "Brigade H Q",
+   "category": "military",
+   "x": 3370,
+   "y": 2570,
+   "fx": 0.57577,
+   "fy": 0.63488,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "commissioner-s-house",
+   "name": "Commissioner's House",
+   "category": "civic",
+   "x": 3545,
+   "y": 2550,
+   "fx": 0.60567,
+   "fy": 0.62994,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "i-a-s-c-training-establishment",
+   "name": "I. A. S. C. Training Establishment",
+   "category": "military",
+   "x": 3435,
+   "y": 2600,
+   "fx": 0.58688,
+   "fy": 0.64229,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "civil-lines",
+   "name": "Civil Lines",
+   "category": "district",
+   "x": 3530,
+   "y": 2580,
+   "fx": 0.60311,
+   "fy": 0.63735,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "police-lines",
+   "name": "Police Lines",
+   "category": "civic_police",
+   "x": 3585,
+   "y": 2600,
+   "fx": 0.61251,
+   "fy": 0.64229,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "army-sports-ground",
+   "name": "Army Sports Ground",
+   "category": "other",
+   "x": 3170,
+   "y": 2585,
+   "fx": 0.5416,
+   "fy": 0.63859,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "artillery-parade-ground",
+   "name": "Artillery Parade Ground",
+   "category": "military",
+   "x": 3090,
+   "y": 2590,
+   "fx": 0.52793,
+   "fy": 0.63982,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "christ-church-c-of-e",
+   "name": "Christ Church (C. of E.)",
+   "category": "religious_church",
+   "x": 3190,
+   "y": 2620,
+   "fx": 0.54502,
+   "fy": 0.64723,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "napier-road",
+   "name": "Napier Road",
+   "category": "road",
+   "x": 3175,
+   "y": 2638,
+   "fx": 0.54246,
+   "fy": 0.65168,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "imperial-bank",
+   "name": "Imperial Bank",
+   "category": "commercial",
+   "x": 3385,
+   "y": 2610,
+   "fx": 0.57834,
+   "fy": 0.64476,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "margalla-barracks",
+   "name": "Margalla Barracks",
+   "category": "military",
+   "x": 3005,
+   "y": 2670,
+   "fx": 0.51341,
+   "fy": 0.65958,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "victoria-barracks",
+   "name": "Victoria Barracks",
+   "category": "military",
+   "x": 3170,
+   "y": 2695,
+   "fx": 0.5416,
+   "fy": 0.66576,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "r-a-bazar",
+   "name": "R. A. Bāzār",
+   "category": "bazaar",
+   "x": 3000,
+   "y": 2595,
+   "fx": 0.51256,
+   "fy": 0.64106,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "law-courts",
+   "name": "Law Courts",
+   "category": "civic",
+   "x": 3540,
+   "y": 2713,
+   "fx": 0.60482,
+   "fy": 0.67021,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "jail",
+   "name": "Jail",
+   "category": "civic",
+   "x": 3660,
+   "y": 2730,
+   "fx": 0.62532,
+   "fy": 0.67441,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "treasury",
+   "name": "Treasury",
+   "category": "civic",
+   "x": 3520,
+   "y": 2763,
+   "fx": 0.6014,
+   "fy": 0.68256,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "theatre",
+   "name": "Theatre",
+   "category": "commercial",
+   "x": 3140,
+   "y": 2766,
+   "fx": 0.53648,
+   "fy": 0.6833,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "church-road",
+   "name": "Church Road",
+   "category": "road",
+   "x": 3290,
+   "y": 2790,
+   "fx": 0.5621,
+   "fy": 0.68923,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "pto-lalkurti",
+   "name": "PTO (Lalkurti)",
+   "category": "civic_post",
+   "x": 3185,
+   "y": 2760,
+   "fx": 0.54417,
+   "fy": 0.68182,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "lalkurti-bazar",
+   "name": "Lālkurti Bāzār",
+   "category": "bazaar",
+   "x": 3305,
+   "y": 2825,
+   "fx": 0.56467,
+   "fy": 0.69788,
+   "confidence": "high",
+   "source": "label",
+   "notes": "British Infantry Bazaar"
+  },
+  {
+   "id": "family-hospital",
+   "name": "Family Hospital",
+   "category": "hospital",
+   "x": 3175,
+   "y": 2813,
+   "fx": 0.54246,
+   "fy": 0.69491,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "cambridge-barracks",
+   "name": "Cambridge Barracks",
+   "category": "military",
+   "x": 3480,
+   "y": 2798,
+   "fx": 0.59457,
+   "fy": 0.69121,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "veterinary-hospital-military",
+   "name": "Veterinary Hospital (Military)",
+   "category": "hospital",
+   "x": 3400,
+   "y": 2843,
+   "fx": 0.5809,
+   "fy": 0.70232,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "wireless-station",
+   "name": "Wireless Station",
+   "category": "civic",
+   "x": 3550,
+   "y": 2873,
+   "fx": 0.60653,
+   "fy": 0.70973,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "bde-house",
+   "name": "Bde House",
+   "category": "military",
+   "x": 3610,
+   "y": 2813,
+   "fx": 0.61678,
+   "fy": 0.69491,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "forest-office",
+   "name": "Forest Office",
+   "category": "civic",
+   "x": 3725,
+   "y": 2818,
+   "fx": 0.63643,
+   "fy": 0.69615,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "flagstaff-house-g-o-c-in-c-n-c",
+   "name": "Flagstaff House (G.O.C. in C., N.C.)",
+   "category": "military",
+   "x": 3710,
+   "y": 2850,
+   "fx": 0.63386,
+   "fy": 0.70405,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "park-house",
+   "name": "Park House",
+   "category": "military",
+   "x": 3670,
+   "y": 2893,
+   "fx": 0.62703,
+   "fy": 0.71467,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "circuit-house",
+   "name": "Circuit House",
+   "category": "civic",
+   "x": 3770,
+   "y": 2888,
+   "fx": 0.64411,
+   "fy": 0.71344,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "park-lodge",
+   "name": "Park Lodge",
+   "category": "military",
+   "x": 3890,
+   "y": 2866,
+   "fx": 0.66462,
+   "fy": 0.708,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "golf-course",
+   "name": "Golf Course",
+   "category": "other",
+   "x": 3565,
+   "y": 2928,
+   "fx": 0.60909,
+   "fy": 0.72332,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "octroi-post-grand-trunk-rd",
+   "name": "Octroi Post (Grand Trunk Rd)",
+   "category": "civic",
+   "x": 3650,
+   "y": 2913,
+   "fx": 0.62361,
+   "fy": 0.71961,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "murree-brewery",
+   "name": "Murree Brewery",
+   "category": "industry",
+   "x": 4040,
+   "y": 2840,
+   "fx": 0.69024,
+   "fy": 0.70158,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "i-a-o-c-quarters",
+   "name": "I. A. O. C. Quarters",
+   "category": "military",
+   "x": 3320,
+   "y": 2948,
+   "fx": 0.56723,
+   "fy": 0.72826,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "institute",
+   "name": "Institute",
+   "category": "military",
+   "x": 3315,
+   "y": 3008,
+   "fx": 0.56638,
+   "fy": 0.74308,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "lascar-lines",
+   "name": "Lascar Lines",
+   "category": "military",
+   "x": 3250,
+   "y": 3038,
+   "fx": 0.55527,
+   "fy": 0.75049,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "medical-mobilisation-store",
+   "name": "Medical Mobilisation Store",
+   "category": "military",
+   "x": 3540,
+   "y": 3028,
+   "fx": 0.60482,
+   "fy": 0.74802,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "arsenal",
+   "name": "Arsenal",
+   "category": "military",
+   "x": 3555,
+   "y": 3113,
+   "fx": 0.60738,
+   "fy": 0.76902,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "horn-works",
+   "name": "Horn Works",
+   "category": "military",
+   "x": 3570,
+   "y": 3205,
+   "fx": 0.60994,
+   "fy": 0.79175,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "rifle-range-arsenal",
+   "name": "Rifle range (Arsenal)",
+   "category": "military_range",
+   "x": 3440,
+   "y": 3205,
+   "fx": 0.58773,
+   "fy": 0.79175,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "hythe-lines-under-reconstruction",
+   "name": "Hythe Lines (under reconstruction)",
+   "category": "military",
+   "x": 3475,
+   "y": 3363,
+   "fx": 0.59371,
+   "fy": 0.83078,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Printed 'under reconstruction' in 1929"
+  },
+  {
+   "id": "topi-park",
+   "name": "Topi Park",
+   "category": "garden",
+   "x": 3850,
+   "y": 3010,
+   "fx": 0.65778,
+   "fy": 0.74358,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "grand-trunk-road",
+   "name": "Grand Trunk Road",
+   "category": "road",
+   "x": 3740,
+   "y": 3128,
+   "fx": 0.63899,
+   "fy": 0.77273,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "attock-oil-company-ltd-refinery",
+   "name": "Attock Oil Company Ltd (refinery)",
+   "category": "industry",
+   "x": 3870,
+   "y": 3648,
+   "fx": 0.6612,
+   "fy": 0.90119,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "tanch",
+   "name": "Tanch",
+   "category": "settlement",
+   "x": 2755,
+   "y": 2858,
+   "fx": 0.4707,
+   "fy": 0.70603,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Village of red-washed blocks around 2780-2837,2838-2877; lined well (blue dot) at 2835,2847. Today: Tench Bhatta area"
+  },
+  {
+   "id": "well-tanch",
+   "name": "Well (Tanch)",
+   "category": "water_well",
+   "x": 2835,
+   "y": 2847,
+   "fx": 0.48437,
+   "fy": 0.70331,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Blue dot = lined well, per the map legend"
+  },
+  {
+   "id": "tanch-road",
+   "name": "Tanch Road",
+   "category": "road",
+   "x": 2735,
+   "y": 2790,
+   "fx": 0.46728,
+   "fy": 0.68923,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Runs west from the British Military Hospital past Tanch's north side to the kiln"
+  },
+  {
+   "id": "kiln-tanch",
+   "name": "Kiln (Tanch)",
+   "category": "industry",
+   "x": 2658,
+   "y": 2804,
+   "fx": 0.45413,
+   "fy": 0.69269,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Kiln beside Tanch Road, west of Tanch; 'bhatta' = kiln"
+  },
+  {
+   "id": "adra",
+   "name": "Adra",
+   "category": "settlement",
+   "x": 2813,
+   "y": 2728,
+   "fx": 0.48061,
+   "fy": 0.67391,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Addara; built-up block north of Tanch"
+  },
+  {
+   "id": "chauki-bazar",
+   "name": "Chauki Bāzār",
+   "category": "bazaar",
+   "x": 2980,
+   "y": 2863,
+   "fx": 0.50914,
+   "fy": 0.70726,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "british-military-hospital",
+   "name": "British Military Hospital",
+   "category": "hospital",
+   "x": 3027,
+   "y": 2820,
+   "fx": 0.51717,
+   "fy": 0.69664,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Today's Combined Military Hospital (CMH)"
+  },
+  {
+   "id": "rifle-ranges-bmh",
+   "name": "Rifle ranges (BMH)",
+   "category": "military_range",
+   "x": 2965,
+   "y": 2948,
+   "fx": 0.50658,
+   "fy": 0.72826,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "cemetery-european-gora-qabristan",
+   "name": "Cemetery, European (Gora Qabristan)",
+   "category": "cemetery",
+   "x": 3093,
+   "y": 2945,
+   "fx": 0.52845,
+   "fy": 0.72752,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Green enclosure with cross symbols; label 'Cemetery' at 3115,2958. War cemetery lies within it today"
+  },
+  {
+   "id": "lawrence-lines",
+   "name": "Lawrence Lines",
+   "category": "military",
+   "x": 2855,
+   "y": 2605,
+   "fx": 0.48778,
+   "fy": 0.64353,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "vaughan-lines",
+   "name": "Vaughan Lines",
+   "category": "military",
+   "x": 2840,
+   "y": 2565,
+   "fx": 0.48522,
+   "fy": 0.63365,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "reading-road",
+   "name": "Reading Road",
+   "category": "road",
+   "x": 2950,
+   "y": 2655,
+   "fx": 0.50402,
+   "fy": 0.65588,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "uniacke-road",
+   "name": "Uniacke Road",
+   "category": "road",
+   "x": 3010,
+   "y": 2660,
+   "fx": 0.51427,
+   "fy": 0.65711,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "west-ridge",
+   "name": "West Ridge",
+   "category": "district",
+   "x": 2385,
+   "y": 1880,
+   "fx": 0.40748,
+   "fy": 0.46443,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "roberts-barracks",
+   "name": "Roberts Barracks",
+   "category": "military",
+   "x": 2270,
+   "y": 1840,
+   "fx": 0.38784,
+   "fy": 0.45455,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "st-mary-s-church-w-ridge",
+   "name": "St Mary's Church (W. Ridge)",
+   "category": "religious_church",
+   "x": 2350,
+   "y": 1830,
+   "fx": 0.4015,
+   "fy": 0.45208,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "connaught-barracks",
+   "name": "Connaught Barracks",
+   "category": "military",
+   "x": 2460,
+   "y": 1820,
+   "fx": 0.4203,
+   "fy": 0.4496,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "wesleyan-church-w-ridge",
+   "name": "Wesleyan Church (W. Ridge)",
+   "category": "religious_church",
+   "x": 2510,
+   "y": 1755,
+   "fx": 0.42884,
+   "fy": 0.43355,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "city-road",
+   "name": "City Road",
+   "category": "road",
+   "x": 2470,
+   "y": 1785,
+   "fx": 0.42201,
+   "fy": 0.44096,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "reservoir-w-ridge",
+   "name": "Reservoir (W. Ridge)",
+   "category": "water",
+   "x": 2550,
+   "y": 1798,
+   "fx": 0.43567,
+   "fy": 0.44417,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "r-c-chapel",
+   "name": "R. C. Chapel",
+   "category": "religious_church",
+   "x": 2580,
+   "y": 1823,
+   "fx": 0.4408,
+   "fy": 0.45035,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "section-hospital",
+   "name": "Section Hospital",
+   "category": "hospital",
+   "x": 2630,
+   "y": 1863,
+   "fx": 0.44934,
+   "fy": 0.46023,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "alexander-barracks",
+   "name": "Alexander Barracks",
+   "category": "military",
+   "x": 2410,
+   "y": 1918,
+   "fx": 0.41175,
+   "fy": 0.47381,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "kitson-road",
+   "name": "Kitson Road",
+   "category": "road",
+   "x": 2400,
+   "y": 1860,
+   "fx": 0.41005,
+   "fy": 0.45949,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "bazar-road-w-ridge",
+   "name": "Bāzār Road (W. Ridge)",
+   "category": "road",
+   "x": 2420,
+   "y": 1940,
+   "fx": 0.41346,
+   "fy": 0.47925,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "pto-w-ridge",
+   "name": "PTO (W. Ridge)",
+   "category": "civic_post",
+   "x": 2510,
+   "y": 1958,
+   "fx": 0.42884,
+   "fy": 0.4837,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "west-ridge-bazar",
+   "name": "West Ridge Bāzār",
+   "category": "bazaar",
+   "x": 2510,
+   "y": 1993,
+   "fx": 0.42884,
+   "fy": 0.49234,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "officers-qrs",
+   "name": "Officers Qrs",
+   "category": "military",
+   "x": 2380,
+   "y": 2050,
+   "fx": 0.40663,
+   "fy": 0.50642,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "reservoir-ziarats-w-ridge",
+   "name": "Reservoir & Ziārats (W. Ridge)",
+   "category": "religious_shrine",
+   "x": 2120,
+   "y": 1895,
+   "fx": 0.36221,
+   "fy": 0.46813,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "grass-farm",
+   "name": "Grass Farm",
+   "category": "other",
+   "x": 2230,
+   "y": 1985,
+   "fx": 0.381,
+   "fy": 0.49037,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "pumping-station-w-ridge",
+   "name": "Pumping station (W. Ridge)",
+   "category": "water",
+   "x": 2650,
+   "y": 1940,
+   "fx": 0.45276,
+   "fy": 0.47925,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhobi-ghat",
+   "name": "Dhobi Ghāt",
+   "category": "water",
+   "x": 2615,
+   "y": 1965,
+   "fx": 0.44678,
+   "fy": 0.48542,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "queen-s-gardens",
+   "name": "Queen's Gardens",
+   "category": "garden",
+   "x": 2632,
+   "y": 1985,
+   "fx": 0.44968,
+   "fy": 0.49037,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "polo-ground",
+   "name": "Polo Ground",
+   "category": "other",
+   "x": 2730,
+   "y": 2068,
+   "fx": 0.46643,
+   "fy": 0.51087,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "air-landing",
+   "name": "Air Landing",
+   "category": "airfield",
+   "x": 2730,
+   "y": 2117,
+   "fx": 0.46643,
+   "fy": 0.52297,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Printed inside the race-course oval; no hangar or mast is drawn"
+  },
+  {
+   "id": "race-course",
+   "name": "Race Course",
+   "category": "other",
+   "x": 2740,
+   "y": 2165,
+   "fx": 0.46814,
+   "fy": 0.53483,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "n-w-r-hospital",
+   "name": "N. W. R. Hospital",
+   "category": "hospital",
+   "x": 2810,
+   "y": 2097,
+   "fx": 0.4801,
+   "fy": 0.51803,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "rest-camp",
+   "name": "Rest Camp",
+   "category": "military",
+   "x": 2920,
+   "y": 2125,
+   "fx": 0.49889,
+   "fy": 0.52495,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "railway-station-passenger",
+   "name": "Railway Station (Passenger)",
+   "category": "rail",
+   "x": 3020,
+   "y": 2140,
+   "fx": 0.51597,
+   "fy": 0.52866,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "goods-yard",
+   "name": "Goods (yard)",
+   "category": "rail",
+   "x": 2965,
+   "y": 2080,
+   "fx": 0.50658,
+   "fy": 0.51383,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "palmer-lines",
+   "name": "Palmer Lines",
+   "category": "military",
+   "x": 2960,
+   "y": 2195,
+   "fx": 0.50572,
+   "fy": 0.54224,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "n-w-r-quarters-sadr",
+   "name": "N. W. R. Quarters (Sadr)",
+   "category": "rail",
+   "x": 3050,
+   "y": 2205,
+   "fx": 0.5211,
+   "fy": 0.54471,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "cavalry-parade-ground",
+   "name": "Cavalry Parade Ground",
+   "category": "military",
+   "x": 2830,
+   "y": 2222,
+   "fx": 0.48351,
+   "fy": 0.54891,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "peshawar-road",
+   "name": "Peshāwar Road",
+   "category": "road",
+   "x": 2650,
+   "y": 2210,
+   "fx": 0.45276,
+   "fy": 0.54595,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "r-e-mess",
+   "name": "R E Mess",
+   "category": "military",
+   "x": 2560,
+   "y": 2215,
+   "fx": 0.43738,
+   "fy": 0.54718,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "recruiting-office",
+   "name": "Recruiting Office",
+   "category": "military",
+   "x": 2760,
+   "y": 2280,
+   "fx": 0.47155,
+   "fy": 0.56324,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "c-r-e-office",
+   "name": "C. R. E. Office",
+   "category": "military",
+   "x": 2930,
+   "y": 2290,
+   "fx": 0.5006,
+   "fy": 0.56571,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "general-parade-ground",
+   "name": "General Parade Ground",
+   "category": "military",
+   "x": 2810,
+   "y": 2335,
+   "fx": 0.4801,
+   "fy": 0.57683,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "indian-military-hospital",
+   "name": "Indian Military Hospital",
+   "category": "hospital",
+   "x": 2945,
+   "y": 2340,
+   "fx": 0.50316,
+   "fy": 0.57806,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Where injured gas-trial subjects were treated (sources: Guardian 2007; now Military Hospital Rawalpindi)"
+  },
+  {
+   "id": "south-transport-lines",
+   "name": "South Transport Lines",
+   "category": "military",
+   "x": 2700,
+   "y": 2445,
+   "fx": 0.4613,
+   "fy": 0.604,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "broadfoot-lines",
+   "name": "Broadfoot Lines",
+   "category": "military",
+   "x": 2690,
+   "y": 2465,
+   "fx": 0.45959,
+   "fy": 0.60894,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "edwardes-lines",
+   "name": "Edwardes Lines",
+   "category": "military",
+   "x": 2915,
+   "y": 2440,
+   "fx": 0.49804,
+   "fy": 0.60277,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "assaye-lines",
+   "name": "Assaye Lines",
+   "category": "military",
+   "x": 2765,
+   "y": 2525,
+   "fx": 0.47241,
+   "fy": 0.62376,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "acid-factory",
+   "name": "Acid factory",
+   "category": "industry",
+   "x": 2522,
+   "y": 1622,
+   "fx": 0.43089,
+   "fy": 0.40069,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Beside the railway north-west of Westridge"
+  },
+  {
+   "id": "rifle-ranges-westridge",
+   "name": "Rifle ranges (Westridge)",
+   "category": "military_range",
+   "x": 2380,
+   "y": 1550,
+   "fx": 0.40663,
+   "fy": 0.38291,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "cemetery-westridge",
+   "name": "Cemetery (Westridge)",
+   "category": "cemetery",
+   "x": 2696,
+   "y": 1641,
+   "fx": 0.46062,
+   "fy": 0.40539,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Probably 'Cemetery, European E.3' of the reference list"
+  },
+  {
+   "id": "dhok-mangtal",
+   "name": "Dhok Mangtal",
+   "category": "settlement",
+   "x": 2830,
+   "y": 1652,
+   "fx": 0.48351,
+   "fy": 0.4081,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "brick-kilns",
+   "name": "Brick kilns",
+   "category": "industry",
+   "x": 3050,
+   "y": 1590,
+   "fx": 0.5211,
+   "fy": 0.39279,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "n-w-r-quarters",
+   "name": "N. W. R. Quarters",
+   "category": "rail",
+   "x": 2700,
+   "y": 1722,
+   "fx": 0.4613,
+   "fy": 0.4254,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "n-w-r-workshops",
+   "name": "N. W. R. Workshops",
+   "category": "rail",
+   "x": 2805,
+   "y": 1797,
+   "fx": 0.47924,
+   "fy": 0.44392,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-hassu",
+   "name": "Dhok Hassu",
+   "category": "settlement_dhok",
+   "x": 2650,
+   "y": 1475,
+   "fx": 0.45276,
+   "fy": 0.36438,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-saffu",
+   "name": "Dhok Saffu",
+   "category": "settlement_dhok",
+   "x": 2885,
+   "y": 1300,
+   "fx": 0.49291,
+   "fy": 0.32115,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-dalai",
+   "name": "Dhok Dalāi",
+   "category": "settlement_dhok",
+   "x": 3160,
+   "y": 1495,
+   "fx": 0.53989,
+   "fy": 0.36932,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-mirza",
+   "name": "Dhok Mirza",
+   "category": "settlement_dhok",
+   "x": 3650,
+   "y": 1730,
+   "fx": 0.62361,
+   "fy": 0.42737,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-khaba",
+   "name": "Dhok Khaba",
+   "category": "settlement_dhok",
+   "x": 3580,
+   "y": 1792,
+   "fx": 0.61165,
+   "fy": 0.44269,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-khabian",
+   "name": "Dhok Khabiān",
+   "category": "settlement_dhok",
+   "x": 3690,
+   "y": 1875,
+   "fx": 0.63045,
+   "fy": 0.46319,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-ilahi-bakhsh",
+   "name": "Dhok Ilāhi Bakhsh",
+   "category": "settlement_dhok",
+   "x": 3595,
+   "y": 1945,
+   "fx": 0.61421,
+   "fy": 0.48048,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-kashmirian",
+   "name": "Dhok Kashmiriān",
+   "category": "settlement_dhok",
+   "x": 3870,
+   "y": 2205,
+   "fx": 0.6612,
+   "fy": 0.54471,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-ram-singh",
+   "name": "Dhok Rām Singh",
+   "category": "settlement_dhok",
+   "x": 2840,
+   "y": 322,
+   "fx": 0.48522,
+   "fy": 0.07955,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-chaudhri",
+   "name": "Dhok Chaudhri",
+   "category": "settlement_dhok",
+   "x": 2740,
+   "y": 390,
+   "fx": 0.46814,
+   "fy": 0.09634,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-saiyidan",
+   "name": "Dhok Saiyidān",
+   "category": "settlement_dhok",
+   "x": 3325,
+   "y": 535,
+   "fx": 0.56808,
+   "fy": 0.13216,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-babu",
+   "name": "Dhok Bābu",
+   "category": "settlement_dhok",
+   "x": 3455,
+   "y": 522,
+   "fx": 0.5903,
+   "fy": 0.12895,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-dawar",
+   "name": "Dhok Dāwar",
+   "category": "settlement_dhok",
+   "x": 2830,
+   "y": 728,
+   "fx": 0.48351,
+   "fy": 0.17984,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-ghazi",
+   "name": "Dhok Ghāzi",
+   "category": "settlement_dhok",
+   "x": 2920,
+   "y": 878,
+   "fx": 0.49889,
+   "fy": 0.2169,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-bajalian",
+   "name": "Dhok Bajāliān",
+   "category": "settlement_dhok",
+   "x": 3145,
+   "y": 928,
+   "fx": 0.53733,
+   "fy": 0.22925,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-kashmiri",
+   "name": "Dhok Kashmiri",
+   "category": "settlement_dhok",
+   "x": 3400,
+   "y": 933,
+   "fx": 0.5809,
+   "fy": 0.23048,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-khillu-khan",
+   "name": "Dhok Khillu Khān",
+   "category": "settlement_dhok",
+   "x": 3720,
+   "y": 975,
+   "fx": 0.63557,
+   "fy": 0.24086,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-naju",
+   "name": "Dhok Naju",
+   "category": "settlement_dhok",
+   "x": 3035,
+   "y": 990,
+   "fx": 0.51854,
+   "fy": 0.24457,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-nur",
+   "name": "Dhok Nūr",
+   "category": "settlement_dhok",
+   "x": 3055,
+   "y": 1093,
+   "fx": 0.52195,
+   "fy": 0.27001,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-jhatan",
+   "name": "Dhok Jhatān",
+   "category": "settlement_dhok",
+   "x": 3125,
+   "y": 1093,
+   "fx": 0.53391,
+   "fy": 0.27001,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-tarkhanan",
+   "name": "Dhok Tarkhānān",
+   "category": "settlement_dhok",
+   "x": 2930,
+   "y": 1203,
+   "fx": 0.5006,
+   "fy": 0.29718,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Carpenters' hamlet (tarkhan = carpenter)"
+  },
+  {
+   "id": "dhok-landa-mastal",
+   "name": "Dhok Landa Mastāl",
+   "category": "settlement_dhok",
+   "x": 2207,
+   "y": 587,
+   "fx": 0.37707,
+   "fy": 0.14501,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-nadra",
+   "name": "Dhok Nādra",
+   "category": "settlement_dhok",
+   "x": 2380,
+   "y": 627,
+   "fx": 0.40663,
+   "fy": 0.15489,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-pothwari",
+   "name": "Dhok Pothwāri",
+   "category": "settlement_dhok",
+   "x": 1920,
+   "y": 1100,
+   "fx": 0.32804,
+   "fy": 0.27174,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-ahmad",
+   "name": "Dhok Ahmad",
+   "category": "settlement_dhok",
+   "x": 804,
+   "y": 799,
+   "fx": 0.13737,
+   "fy": 0.19738,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-shah-bulaki",
+   "name": "Dhok Shāh Bulāki",
+   "category": "settlement_dhok",
+   "x": 895,
+   "y": 1805,
+   "fx": 0.15291,
+   "fy": 0.4459,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "dhok-jahangir-khan",
+   "name": "Dhok Jahāngir Khān",
+   "category": "settlement_dhok",
+   "x": 1167,
+   "y": 1777,
+   "fx": 0.19938,
+   "fy": 0.43898,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-piran-w",
+   "name": "Dhok Pirān (W)",
+   "category": "settlement_dhok",
+   "x": 1110,
+   "y": 2220,
+   "fx": 0.18965,
+   "fy": 0.54842,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "dhok-shekhpur",
+   "name": "Dhok Shekhpur",
+   "category": "settlement_dhok",
+   "x": 885,
+   "y": 2232,
+   "fx": 0.1512,
+   "fy": 0.55138,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "dhok-kumharan",
+   "name": "Dhok Kumhārān",
+   "category": "settlement_dhok",
+   "x": 1195,
+   "y": 2363,
+   "fx": 0.20417,
+   "fy": 0.58375,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Potters' hamlet (kumhar = potter)"
+  },
+  {
+   "id": "dhok-dalim",
+   "name": "Dhok Dalim",
+   "category": "settlement_dhok",
+   "x": 1122,
+   "y": 3586,
+   "fx": 0.1917,
+   "fy": 0.88587,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "dhok-mandu-gujar",
+   "name": "Dhok Mandu Gujar",
+   "category": "settlement_dhok",
+   "x": 1627,
+   "y": 2815,
+   "fx": 0.27798,
+   "fy": 0.69541,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-saiyidan-sw",
+   "name": "Dhok Saiyidān (SW)",
+   "category": "settlement_dhok",
+   "x": 2347,
+   "y": 2821,
+   "fx": 0.40099,
+   "fy": 0.69689,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-raja-singh",
+   "name": "Dhok Rāja Singh",
+   "category": "settlement_dhok",
+   "x": 2690,
+   "y": 3040,
+   "fx": 0.45959,
+   "fy": 0.75099,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-rajian",
+   "name": "Dhok Rajiān",
+   "category": "settlement_dhok",
+   "x": 2720,
+   "y": 3186,
+   "fx": 0.46472,
+   "fy": 0.78706,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-dheri",
+   "name": "Dhok Dheri",
+   "category": "settlement_dhok",
+   "x": 3130,
+   "y": 3120,
+   "fx": 0.53477,
+   "fy": 0.77075,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhokan",
+   "name": "Dhokān",
+   "category": "settlement_dhok",
+   "x": 3212,
+   "y": 3216,
+   "fx": 0.54878,
+   "fy": 0.79447,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-kathana",
+   "name": "Dhok Kathāna",
+   "category": "settlement_dhok",
+   "x": 3240,
+   "y": 3518,
+   "fx": 0.55356,
+   "fy": 0.86907,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-raja-fazal-dad",
+   "name": "Dhok Rāja Fazal Dād",
+   "category": "settlement_dhok",
+   "x": 2715,
+   "y": 3638,
+   "fx": 0.46386,
+   "fy": 0.89872,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-garja",
+   "name": "Dhok Garja",
+   "category": "settlement_dhok",
+   "x": 1520,
+   "y": 3468,
+   "fx": 0.2597,
+   "fy": 0.85672,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-lakkhan",
+   "name": "Dhok Lakkhan",
+   "category": "settlement_dhok",
+   "x": 1993,
+   "y": 3468,
+   "fx": 0.34051,
+   "fy": 0.85672,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-birisn",
+   "name": "Dhok Birisn (?)",
+   "category": "settlement_dhok",
+   "x": 2353,
+   "y": 3577,
+   "fx": 0.40202,
+   "fy": 0.88365,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "dhok-babi",
+   "name": "Dhok Babi",
+   "category": "settlement_dhok",
+   "x": 4655,
+   "y": 1582,
+   "fx": 0.79532,
+   "fy": 0.39081,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-maliaran",
+   "name": "Dhok Maliārān",
+   "category": "settlement_dhok",
+   "x": 4550,
+   "y": 1680,
+   "fx": 0.77738,
+   "fy": 0.41502,
+   "confidence": "medium",
+   "source": "label",
+   "notes": "Gardeners' hamlet (mali = gardener)"
+  },
+  {
+   "id": "dhok-kasbian",
+   "name": "Dhok Kasbiān",
+   "category": "settlement_dhok",
+   "x": 4665,
+   "y": 1683,
+   "fx": 0.79703,
+   "fy": 0.41576,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-lilihal",
+   "name": "Dhok Lilihāl",
+   "category": "settlement_dhok",
+   "x": 4590,
+   "y": 1832,
+   "fx": 0.78421,
+   "fy": 0.45257,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-gangal",
+   "name": "Dhok Gangāl",
+   "category": "settlement_dhok",
+   "x": 5125,
+   "y": 1832,
+   "fx": 0.87562,
+   "fy": 0.45257,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dhok-kural",
+   "name": "Dhok Kurāl",
+   "category": "settlement_dhok",
+   "x": 5230,
+   "y": 1902,
+   "fx": 0.89356,
+   "fy": 0.46986,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-piran",
+   "name": "Dhok Pirān",
+   "category": "settlement_dhok",
+   "x": 4095,
+   "y": 1965,
+   "fx": 0.69964,
+   "fy": 0.48542,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-mohra-malal",
+   "name": "Dhok Mohra Malāl",
+   "category": "settlement_dhok",
+   "x": 4340,
+   "y": 337,
+   "fx": 0.7415,
+   "fy": 0.08325,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-rahim-shah",
+   "name": "Dhok Rahīm Shāh",
+   "category": "settlement_dhok",
+   "x": 4193,
+   "y": 631,
+   "fx": 0.71638,
+   "fy": 0.15588,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-hayat-ne",
+   "name": "Dhok Hayāt (NE)",
+   "category": "settlement_dhok",
+   "x": 4860,
+   "y": 764,
+   "fx": 0.83034,
+   "fy": 0.18874,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-loharan",
+   "name": "Dhok Lohārān",
+   "category": "settlement_dhok",
+   "x": 4167,
+   "y": 3391,
+   "fx": 0.71194,
+   "fy": 0.8377,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Dhok Loharan: the blacksmiths' hamlet (lohar = smith). Brief's 'Dhok Kumhara' resolved: Kumharan (potters) is west, Loharan (smiths) is south-east"
+  },
+  {
+   "id": "dhok-hayat-se",
+   "name": "Dhok Hayāt (SE)",
+   "category": "settlement_dhok",
+   "x": 4160,
+   "y": 3424,
+   "fx": 0.71075,
+   "fy": 0.84585,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-fazal-bakhsh",
+   "name": "Dhok Fazal Bakhsh (?)",
+   "category": "settlement_dhok",
+   "x": 4193,
+   "y": 3445,
+   "fx": 0.71638,
+   "fy": 0.85104,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "dhok-attar-singh",
+   "name": "Dhok Attar Singh",
+   "category": "settlement_dhok",
+   "x": 4127,
+   "y": 3299,
+   "fx": 0.70511,
+   "fy": 0.81497,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-barian",
+   "name": "Dhok Bariān",
+   "category": "settlement_dhok",
+   "x": 4127,
+   "y": 3579,
+   "fx": 0.70511,
+   "fy": 0.88414,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-naiari",
+   "name": "Dhok Naiāri",
+   "category": "settlement_dhok",
+   "x": 4433,
+   "y": 3072,
+   "fx": 0.75739,
+   "fy": 0.75889,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-chaudhri-se",
+   "name": "Dhok Chaudhri (SE)",
+   "category": "settlement_dhok",
+   "x": 4413,
+   "y": 3144,
+   "fx": 0.75397,
+   "fy": 0.77668,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "chhapadwali-dhok",
+   "name": "Chhapadwāli Dhok",
+   "category": "settlement_dhok",
+   "x": 4340,
+   "y": 3519,
+   "fx": 0.7415,
+   "fy": 0.86932,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "dhok-natha",
+   "name": "Dhok Natha",
+   "category": "settlement_dhok",
+   "x": 4873,
+   "y": 3511,
+   "fx": 0.83256,
+   "fy": 0.86734,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-siddiqi",
+   "name": "Dhok Siddiqi",
+   "category": "settlement_dhok",
+   "x": 4907,
+   "y": 3628,
+   "fx": 0.83837,
+   "fy": 0.89625,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "dhok-mai-nawab",
+   "name": "Dhok Mai Nawāb",
+   "category": "settlement_dhok",
+   "x": 5300,
+   "y": 3615,
+   "fx": 0.90552,
+   "fy": 0.89303,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhok-kashmiri-se",
+   "name": "Dhok Kashmiri (SE)",
+   "category": "settlement_dhok",
+   "x": 5300,
+   "y": 3335,
+   "fx": 0.90552,
+   "fy": 0.82386,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "dhok-batwal",
+   "name": "Dhok Batwāl",
+   "category": "settlement_dhok",
+   "x": 5287,
+   "y": 3408,
+   "fx": 0.9033,
+   "fy": 0.8419,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "mastal",
+   "name": "Mastāl",
+   "category": "settlement",
+   "x": 2645,
+   "y": 298,
+   "fx": 0.45191,
+   "fy": 0.07362,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "baqar-thola",
+   "name": "Baqar Thola",
+   "category": "settlement",
+   "x": 3250,
+   "y": 345,
+   "fx": 0.55527,
+   "fy": 0.08523,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "narala",
+   "name": "Narāla",
+   "category": "settlement",
+   "x": 3615,
+   "y": 382,
+   "fx": 0.61763,
+   "fy": 0.09437,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dawar",
+   "name": "Dāwar",
+   "category": "settlement",
+   "x": 2900,
+   "y": 645,
+   "fx": 0.49547,
+   "fy": 0.15934,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "danna-saiyidan",
+   "name": "Danna Saiyidān",
+   "category": "settlement",
+   "x": 3190,
+   "y": 743,
+   "fx": 0.54502,
+   "fy": 0.18355,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "danna-dalal",
+   "name": "Danna Dalāl",
+   "category": "settlement",
+   "x": 3390,
+   "y": 775,
+   "fx": 0.57919,
+   "fy": 0.19145,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "danna-hardo",
+   "name": "Danna Hardo",
+   "category": "settlement",
+   "x": 3445,
+   "y": 805,
+   "fx": 0.58859,
+   "fy": 0.19886,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "pandora",
+   "name": "Pandora",
+   "category": "settlement",
+   "x": 3540,
+   "y": 838,
+   "fx": 0.60482,
+   "fy": 0.20702,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "saran",
+   "name": "Sarān",
+   "category": "settlement",
+   "x": 3650,
+   "y": 1290,
+   "fx": 0.62361,
+   "fy": 0.31868,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "tahlian",
+   "name": "Tahliān",
+   "category": "settlement",
+   "x": 4040,
+   "y": 1293,
+   "fx": 0.69024,
+   "fy": 0.31942,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "lunda",
+   "name": "Lunda",
+   "category": "settlement",
+   "x": 2473,
+   "y": 467,
+   "fx": 0.42252,
+   "fy": 0.11537,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "ban-mohra",
+   "name": "Ban Mohra",
+   "category": "settlement",
+   "x": 2240,
+   "y": 920,
+   "fx": 0.38271,
+   "fy": 0.22727,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "surain",
+   "name": "Surāin",
+   "category": "settlement",
+   "x": 2387,
+   "y": 940,
+   "fx": 0.40783,
+   "fy": 0.23221,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "bokra",
+   "name": "Bokra",
+   "category": "settlement",
+   "x": 1827,
+   "y": 1127,
+   "fx": 0.31215,
+   "fy": 0.27841,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "maira-sambal-jafar",
+   "name": "Maira Sambal Jafar",
+   "category": "settlement",
+   "x": 1380,
+   "y": 327,
+   "fx": 0.23578,
+   "fy": 0.08078,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "badia-rustam-khan",
+   "name": "Badia Rustam Khān",
+   "category": "settlement",
+   "x": 1567,
+   "y": 337,
+   "fx": 0.26773,
+   "fy": 0.08325,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "maira-sambal-akka",
+   "name": "Maira Sambal Akka",
+   "category": "settlement",
+   "x": 1195,
+   "y": 332,
+   "fx": 0.20417,
+   "fy": 0.08202,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "mira-dhok",
+   "name": "Mira Dhok",
+   "category": "settlement",
+   "x": 895,
+   "y": 741,
+   "fx": 0.15291,
+   "fy": 0.18305,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "tomar",
+   "name": "Tomar",
+   "category": "settlement",
+   "x": 1058,
+   "y": 1759,
+   "fx": 0.18076,
+   "fy": 0.43454,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "shekhpur",
+   "name": "Shekhpur",
+   "category": "settlement",
+   "x": 740,
+   "y": 2323,
+   "fx": 0.12643,
+   "fy": 0.57386,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "chakra",
+   "name": "Chakra",
+   "category": "settlement",
+   "x": 1327,
+   "y": 2608,
+   "fx": 0.22672,
+   "fy": 0.64427,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "chak-jalaldin",
+   "name": "Chak Jalāldin",
+   "category": "settlement",
+   "x": 2233,
+   "y": 2935,
+   "fx": 0.38151,
+   "fy": 0.72505,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "rajaori",
+   "name": "Rajaori",
+   "category": "settlement",
+   "x": 2650,
+   "y": 3173,
+   "fx": 0.45276,
+   "fy": 0.78384,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "jhauran",
+   "name": "Jhaurān",
+   "category": "settlement",
+   "x": 2780,
+   "y": 3208,
+   "fx": 0.47497,
+   "fy": 0.79249,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "tahli-mohri",
+   "name": "Tahli Mohri",
+   "category": "settlement",
+   "x": 3000,
+   "y": 3090,
+   "fx": 0.51256,
+   "fy": 0.76334,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "tulsa",
+   "name": "Tulsa",
+   "category": "settlement",
+   "x": 3135,
+   "y": 3331,
+   "fx": 0.53562,
+   "fy": 0.82288,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "mission-bungalow",
+   "name": "Mission Bungalow",
+   "category": "settlement",
+   "x": 3035,
+   "y": 3333,
+   "fx": 0.51854,
+   "fy": 0.82337,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "kotha-khurd",
+   "name": "Kotha Khurd",
+   "category": "settlement",
+   "x": 2655,
+   "y": 3473,
+   "fx": 0.45361,
+   "fy": 0.85795,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "kathana",
+   "name": "Kathāna",
+   "category": "settlement",
+   "x": 3045,
+   "y": 3566,
+   "fx": 0.52025,
+   "fy": 0.88093,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhaman",
+   "name": "Dhamān",
+   "category": "settlement",
+   "x": 3075,
+   "y": 3648,
+   "fx": 0.52537,
+   "fy": 0.90119,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "lakkhan",
+   "name": "Lakkhan",
+   "category": "settlement",
+   "x": 2247,
+   "y": 3308,
+   "fx": 0.38391,
+   "fy": 0.81719,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "garja",
+   "name": "Garja",
+   "category": "settlement",
+   "x": 1387,
+   "y": 3388,
+   "fx": 0.23697,
+   "fy": 0.83696,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "mohri-ghazan",
+   "name": "Mohri Ghazan",
+   "category": "settlement",
+   "x": 2567,
+   "y": 3572,
+   "fx": 0.43858,
+   "fy": 0.88241,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "mohra-chhappar",
+   "name": "Mohra Chhappar",
+   "category": "settlement",
+   "x": 2180,
+   "y": 3711,
+   "fx": 0.37246,
+   "fy": 0.91675,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "dhamial",
+   "name": "Dhamiāl",
+   "category": "settlement",
+   "x": 2380,
+   "y": 3728,
+   "fx": 0.40663,
+   "fy": 0.92095,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "kotha-kalan",
+   "name": "Kotha Kalān",
+   "category": "settlement",
+   "x": 3955,
+   "y": 3690,
+   "fx": 0.67572,
+   "fy": 0.91156,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "khanna-dak",
+   "name": "Khanna Dak",
+   "category": "settlement",
+   "x": 4960,
+   "y": 1360,
+   "fx": 0.84743,
+   "fy": 0.33597,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "tarlai",
+   "name": "Tarlāi",
+   "category": "settlement",
+   "x": 5360,
+   "y": 1615,
+   "fx": 0.91577,
+   "fy": 0.39896,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "tarlai-khurd",
+   "name": "Tarlāi Khurd",
+   "category": "settlement",
+   "x": 5375,
+   "y": 2330,
+   "fx": 0.91833,
+   "fy": 0.57559,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "kural",
+   "name": "Kurāl",
+   "category": "settlement",
+   "x": 5200,
+   "y": 2090,
+   "fx": 0.88843,
+   "fy": 0.5163,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "chaklala-village",
+   "name": "Chaklāla (village)",
+   "category": "settlement",
+   "x": 4495,
+   "y": 2140,
+   "fx": 0.76798,
+   "fy": 0.52866,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "sohan",
+   "name": "Sohān",
+   "category": "settlement",
+   "x": 4347,
+   "y": 500,
+   "fx": 0.7427,
+   "fy": 0.12352,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "khanna-kak",
+   "name": "Khanna Kāk",
+   "category": "settlement",
+   "x": 4373,
+   "y": 896,
+   "fx": 0.74714,
+   "fy": 0.22134,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "shakrial",
+   "name": "Shakriāl",
+   "category": "settlement",
+   "x": 4427,
+   "y": 1027,
+   "fx": 0.75636,
+   "fy": 0.25371,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "pandori",
+   "name": "Pandori",
+   "category": "settlement",
+   "x": 4807,
+   "y": 593,
+   "fx": 0.82129,
+   "fy": 0.14649,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "sahana",
+   "name": "Sahāna",
+   "category": "settlement",
+   "x": 5313,
+   "y": 613,
+   "fx": 0.90774,
+   "fy": 0.15143,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "jaba-teli",
+   "name": "Jaba Teli",
+   "category": "settlement",
+   "x": 5200,
+   "y": 880,
+   "fx": 0.88843,
+   "fy": 0.21739,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "jabbikot",
+   "name": "Jabbikot",
+   "category": "settlement",
+   "x": 5040,
+   "y": 2590,
+   "fx": 0.8611,
+   "fy": 0.63982,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "topi",
+   "name": "Topi",
+   "category": "settlement",
+   "x": 4140,
+   "y": 2997,
+   "fx": 0.70733,
+   "fy": 0.74037,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "jaliar",
+   "name": "Jaliār",
+   "category": "settlement",
+   "x": 5287,
+   "y": 2815,
+   "fx": 0.9033,
+   "fy": 0.69541,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "ziarat-shah-koh-qaf-badshah",
+   "name": "Ziārat Shāh Koh Qāf Bādshāh",
+   "category": "religious_shrine",
+   "x": 3310,
+   "y": 805,
+   "fx": 0.56552,
+   "fy": 0.19886,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "ziarat-baba-pir-sahib",
+   "name": "Ziārat Bābā Pīr Sāhib",
+   "category": "religious_shrine",
+   "x": 2647,
+   "y": 540,
+   "fx": 0.45225,
+   "fy": 0.1334,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "ziarat-mian-faqir",
+   "name": "Ziārat Miān Faqīr",
+   "category": "religious_shrine",
+   "x": 2880,
+   "y": 1022,
+   "fx": 0.49206,
+   "fy": 0.25247,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "ziarat-pir-md-shah",
+   "name": "Ziārat Pīr Md Shāh",
+   "category": "religious_shrine",
+   "x": 2400,
+   "y": 1067,
+   "fx": 0.41005,
+   "fy": 0.26359,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "ziarat-shah-abdullah-biabani",
+   "name": "Ziārat Shāh Abdullāh Biābāni",
+   "category": "religious_shrine",
+   "x": 4835,
+   "y": 1388,
+   "fx": 0.82607,
+   "fy": 0.34289,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "ziarat-sain-nanga-faqir",
+   "name": "Ziārat Sāin Nānga Faqīr",
+   "category": "religious_shrine",
+   "x": 4887,
+   "y": 653,
+   "fx": 0.83496,
+   "fy": 0.16131,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "pir-ziarat-dhamial",
+   "name": "Pīr Ziārat (Dhamial)",
+   "category": "religious_shrine",
+   "x": 2453,
+   "y": 3752,
+   "fx": 0.4191,
+   "fy": 0.92688,
+   "confidence": "uncertain",
+   "source": "label"
+  },
+  {
+   "id": "agricultural-station",
+   "name": "Agricultural Station",
+   "category": "other",
+   "x": 3905,
+   "y": 915,
+   "fx": 0.66718,
+   "fy": 0.22604,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "pumping-station-n",
+   "name": "Pumping station (N)",
+   "category": "water",
+   "x": 2940,
+   "y": 1355,
+   "fx": 0.50231,
+   "fy": 0.33473,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "pumping-station-khanna",
+   "name": "Pumping station (Khanna)",
+   "category": "water",
+   "x": 5000,
+   "y": 1513,
+   "fx": 0.85426,
+   "fy": 0.37376,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "haripur-road-redoubt",
+   "name": "Haripur Road Redoubt",
+   "category": "military_fort",
+   "x": 1507,
+   "y": 433,
+   "fx": 0.25747,
+   "fy": 0.10697,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "right-west-curtain",
+   "name": "Right West Curtain",
+   "category": "military_fort",
+   "x": 2147,
+   "y": 2781,
+   "fx": 0.36682,
+   "fy": 0.68701,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "left-west-curtain",
+   "name": "Left West Curtain",
+   "category": "military_fort",
+   "x": 2360,
+   "y": 2908,
+   "fx": 0.40321,
+   "fy": 0.71838,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "one-tree-hill",
+   "name": "One Tree Hill",
+   "category": "landmark",
+   "x": 1231,
+   "y": 2286,
+   "fx": 0.21032,
+   "fy": 0.56472,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "bokra-rs",
+   "name": "Bokra RS",
+   "category": "rail",
+   "x": 1533,
+   "y": 1403,
+   "fx": 0.26192,
+   "fy": 0.34659,
+   "confidence": "medium",
+   "source": "label",
+   "notes": "Railway station"
+  },
+  {
+   "id": "tower-reservoir",
+   "name": "Tower Reservoir",
+   "category": "water",
+   "x": 4095,
+   "y": 1950,
+   "fx": 0.69964,
+   "fy": 0.48172,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "mcgregor-lines",
+   "name": "McGregor Lines",
+   "category": "military",
+   "x": 4150,
+   "y": 2097,
+   "fx": 0.70904,
+   "fy": 0.51803,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "william-avenue",
+   "name": "William Avenue",
+   "category": "road",
+   "x": 4420,
+   "y": 2000,
+   "fx": 0.75517,
+   "fy": 0.49407,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "chaklala-cantonment",
+   "name": "Chaklāla Cantonment",
+   "category": "district",
+   "x": 4110,
+   "y": 2255,
+   "fx": 0.7022,
+   "fy": 0.55707,
+   "confidence": "high",
+   "source": "label",
+   "notes": "No aerodrome drawn in 1929"
+  },
+  {
+   "id": "chaklala-railway-station",
+   "name": "Chaklāla Railway Station",
+   "category": "rail",
+   "x": 4318,
+   "y": 2220,
+   "fx": 0.73774,
+   "fy": 0.54842,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "mechanical-transport-coy",
+   "name": "Mechanical Transport Coy",
+   "category": "military",
+   "x": 4255,
+   "y": 2330,
+   "fx": 0.72698,
+   "fy": 0.57559,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "detention-hospital",
+   "name": "Detention Hospital",
+   "category": "hospital",
+   "x": 4185,
+   "y": 2377,
+   "fx": 0.71502,
+   "fy": 0.5872,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "officers-hostel",
+   "name": "Officers Hostel",
+   "category": "military",
+   "x": 4230,
+   "y": 2400,
+   "fx": 0.72271,
+   "fy": 0.59289,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "buller-barracks",
+   "name": "Buller Barracks",
+   "category": "military",
+   "x": 4165,
+   "y": 2452,
+   "fx": 0.7116,
+   "fy": 0.60573,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "m-e-s-brickfield",
+   "name": "M. E. S. Brickfield",
+   "category": "industry",
+   "x": 4055,
+   "y": 2580,
+   "fx": 0.69281,
+   "fy": 0.63735,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "m-t-store-depot",
+   "name": "M. T. Store Depot",
+   "category": "military",
+   "x": 3940,
+   "y": 2333,
+   "fx": 0.67316,
+   "fy": 0.57633,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "heavy-repair-shop",
+   "name": "Heavy Repair Shop",
+   "category": "military",
+   "x": 3950,
+   "y": 2390,
+   "fx": 0.67487,
+   "fy": 0.59042,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dairy-farm",
+   "name": "Dairy Farm",
+   "category": "other",
+   "x": 3795,
+   "y": 2635,
+   "fx": 0.64839,
+   "fy": 0.65094,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "jhanda",
+   "name": "Jhanda",
+   "category": "settlement",
+   "x": 3690,
+   "y": 2485,
+   "fx": 0.63045,
+   "fy": 0.61388,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "dharmsala",
+   "name": "Dharmsāla",
+   "category": "religious",
+   "x": 4407,
+   "y": 2961,
+   "fx": 0.75295,
+   "fy": 0.73147,
+   "confidence": "medium",
+   "source": "label",
+   "notes": "Rest house for travellers/pilgrims"
+  },
+  {
+   "id": "mills-lei-below-topi",
+   "name": "Mills (Lei, below Topi)",
+   "category": "industry",
+   "x": 4300,
+   "y": 3000,
+   "fx": 0.73467,
+   "fy": 0.74111,
+   "confidence": "medium",
+   "source": "label",
+   "notes": "Several water-mills marked 'Mill' on the Lei and Kurang"
+  },
+  {
+   "id": "lohi-bher-r-f",
+   "name": "Lohi Bher R.F.",
+   "category": "forest",
+   "x": 4767,
+   "y": 2975,
+   "fx": 0.81445,
+   "fy": 0.73493,
+   "confidence": "medium",
+   "source": "label",
+   "notes": "Reserve forest"
+  },
+  {
+   "id": "kurang-r",
+   "name": "Kurang R.",
+   "category": "water_river",
+   "x": 4833,
+   "y": 2928,
+   "fx": 0.82573,
+   "fy": 0.72332,
+   "confidence": "high",
+   "source": "label",
+   "notes": "Also printed near Sohan at 4627,560"
+  },
+  {
+   "id": "soan-river",
+   "name": "Soān River",
+   "category": "water_river",
+   "x": 4367,
+   "y": 3721,
+   "fx": 0.74611,
+   "fy": 0.91922,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "lei-n-north-branch",
+   "name": "Lei N. (north branch)",
+   "category": "water_river",
+   "x": 3610,
+   "y": 580,
+   "fx": 0.61678,
+   "fy": 0.14328,
+   "confidence": "high",
+   "source": "label"
+  },
+  {
+   "id": "lerai-r",
+   "name": "Lerai R. (?)",
+   "category": "water_river",
+   "x": 2453,
+   "y": 3081,
+   "fx": 0.4191,
+   "fy": 0.76112,
+   "confidence": "uncertain",
+   "source": "label",
+   "notes": "South-western stream; label hard to read"
+  },
+  {
+   "id": "jabbi-kas",
+   "name": "Jabbi Kas",
+   "category": "water_stream",
+   "x": 1940,
+   "y": 2988,
+   "fx": 0.33145,
+   "fy": 0.73814,
+   "confidence": "medium",
+   "source": "label",
+   "notes": "kas = ravine stream"
+  },
+  {
+   "id": "taratiwala-kas",
+   "name": "Tarātiwāla Kas",
+   "category": "water_stream",
+   "x": 1920,
+   "y": 3115,
+   "fx": 0.32804,
+   "fy": 0.76952,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "narialawala-kas",
+   "name": "Nariālāwāla Kas",
+   "category": "water_stream",
+   "x": 1607,
+   "y": 3668,
+   "fx": 0.27456,
+   "fy": 0.90613,
+   "confidence": "medium",
+   "source": "label"
+  },
+  {
+   "id": "gumren-kas",
+   "name": "Gumren Kas",
+   "category": "water_stream",
+   "x": 5233,
+   "y": 1067,
+   "fx": 0.89407,
+   "fy": 0.26359,
+   "confidence": "medium",
+   "source": "label"
+  }
+ ]
+}
