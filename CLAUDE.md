@@ -8,6 +8,11 @@ A murder-mystery puzzle game set in Rawalpindi, monsoon 1933, played on the real
 2. `design/PUZZLES.md` covers every puzzle with its solution and three hints. P01–P06 are in the Phase 1 slice.
 3. `research/world_notes.md` explains what the map shows and what history is verified, and marks what is fiction and what is unconfirmed.
 4. `research/gazetteer.json` holds the 377 places read from the map, with pixel coordinates on `assets/map/scan-000.jpg` (5853×4048). The scale is 267 px per km.
+5. `design/STORY.md`, `design/LANGUAGE.md` and `design/SCRIPT.md` are **story v2, drafts waiting for Waqar's approval.**
+   - Once approved, STORY.md replaces DESIGN.md sections 1–3.
+   - LANGUAGE.md defines the two language versions: English, and Apni Boli, where each character speaks their own language.
+   - SCRIPT.md has the lines in both versions.
+   - Before building from either version of the story, check whether he has approved v2.
 
 ## Rules (from the brief)
 
