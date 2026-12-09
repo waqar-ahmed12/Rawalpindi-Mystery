@@ -1,0 +1,35 @@
+{
+  "title": "Register of Letters, 1933. Munshi Karam Ilahi, Urdu Bazaar",
+  "key": [
+    ["T.", "Tanch"], ["Ty.", "Tarlai"], ["Dh. L.", "Dhok Loharan"], ["B.B.", "Bohar Bazaar"],
+    ["Gwal.", "Gwal Mandi"], ["I.M.H.", "Indian Military Hospital"], ["Eng.", "English"],
+    ["Gur.", "Gurmukhi"], ["Ur.", "Urdu"], ["as.", "annas"], ["a.", "anna"]
+  ],
+  "rule": "Every letter goes: address, greeting, reference, matter, request, closing. Never change a client's words. Never ask what they mean.",
+  "entries": [
+    { "id": "r-0630-js", "date": "1933-06-30", "weekday": "Fri", "client": "J.S., T.", "language": "Eng.", "to": "Seth R. M., Reading Room, Massey Gate", "fee": "2 as.", "first": "Respected Seth Rustom Sahib, With reference to the twelve…" },
+    { "id": "r-0630-gk", "date": "1933-06-30", "weekday": "Fri", "client": "G.K., Dh. L.", "language": "Ur.", "to": "Kotwal, Jhelum", "fee": "1 a.", "first": "Janab-e-aali, guzarish hai ke meri bhains…" },
+    { "id": "r-0701-bd", "date": "1933-07-01", "weekday": "Sat", "client": "B.D., B.B.", "language": "Ur.", "to": "Son, c/o Indian Labour Corps, Basra", "fee": "2 as.", "first": "Pyare bete, khush raho, tumhari amma…" },
+    { "id": "r-0701-gk", "date": "1933-07-01", "weekday": "Sat", "client": "M. K., Gwal.", "language": "Gur.", "to": "Bibi Jeeto, Rawalpindi city", "fee": "1 a.", "first": "Sat Sri Akal, bhain ji. Kaka hun turan lagg pya…" },
+    { "id": "r-0703-ds", "date": "1933-07-03", "weekday": "Mon", "client": "Mrs D'S., Lalkurti", "language": "Eng.", "to": "Bombay Dyeing & Mfg. Co.", "fee": "2 as.", "first": "Dear Sirs, The bedsheets supplied on the 12th…" },
+    { "id": "r-0704-js", "date": "1933-07-04", "weekday": "Tue", "client": "J.S., Ty.", "language": "Gur.", "to": "Bibi Kartar Kaur, Tarlai", "fee": "1 a.", "first": "Sat Sri Akal, bibi ji. Rishte di gal…" },
+    { "id": "r-0705-ar", "date": "1933-07-05", "weekday": "Wed", "client": "A.R., Dh. L.", "language": "Ur.", "to": "Stores Officer, Westridge", "fee": "2 as.", "first": "Hisaab-e-kaam: aahni chaukhaten, chaar adad…" },
+    { "id": "r-0706-sa", "date": "1933-07-06", "weekday": "Thu", "client": "Sohna, Adra", "language": "Ur.", "to": "Amma ji, Adra", "fee": "1 a.", "first": "Pyari Amma ji, main bilkul theek hoon…" },
+    { "id": "r-0707-ks", "date": "1933-07-07", "weekday": "Fri", "client": "K.S.A., Westridge", "language": "Eng.", "to": "C.R.E., Rawalpindi", "fee": "4 as.", "first": "Sir, With reference to tender No. 14 for timber…" },
+    { "id": "r-0708-zb", "date": "1933-07-08", "weekday": "Sat", "client": "Z.B., Banni", "language": "Ur.", "to": "Halqa Patwari", "fee": "1 a.", "first": "Janab, hamari zameen ki fard…" },
+    { "id": "r-0710-pl", "date": "1933-07-10", "weekday": "Mon", "client": "P.L., Bhabra", "language": "Eng.", "to": "Imperial Bank, City Branch", "fee": "2 as.", "first": "Sir, I beg to request a duplicate pass-book…" },
+    { "id": "r-0712-na", "date": "1933-07-12", "weekday": "Wed", "client": "N.A., I.M.H.", "language": "Ur.", "to": "Begum Sahiba, Lahore", "fee": "3 as.", "first": "Mohtarma, ba'd az salaam, shaadi ki tareekh October…" },
+    { "id": "r-0714-fd", "date": "1933-07-14", "weekday": "Fri", "client": "F.D., tonga, Saddar", "language": "Ur.", "to": "Municipal Committee", "fee": "1 a.", "first": "Janab, mera ghora Sultan…" },
+    { "id": "r-0717-hk", "date": "1933-07-17", "weekday": "Mon", "client": "H.K., T.", "language": "Gur.", "to": "Sepoy Jagat Singh, Westridge Lines", "fee": "—", "first": "Puttar Jagat, Sat Sri Akal. Chhat chon lag pai…" },
+    { "id": "r-0719-ld", "date": "1933-07-19", "weekday": "Wed", "client": "L.D., Kotwali", "language": "Eng.", "to": "Supdt. of Police, Rawalpindi", "fee": "2 as.", "first": "Sir, I have the honour to submit my pension papers…" },
+    { "id": "r-0720-b", "date": "1933-07-20", "weekday": "Thu", "client": "Bilal (boy)", "language": "Ur.", "to": "practice", "fee": "—", "first": "Alif, be, pe, te…" }
+  ],
+  "fragments": [
+    { "id": "closing", "text": "Your obedient servant,\nJ. S." },
+    { "id": "matter", "text": "I have made a fair list of the damage in my own hand, page by page, so that the owners may know." },
+    { "id": "greeting", "text": "Respected Seth Rustom Sahib," },
+    { "id": "request", "text": "I shall return the list, and the volumes, at the bridge of planks, on the dark night before the new moon, when the mail train whistles. Kindly keep the box for Bombay ready." },
+    { "id": "address", "text": "Westridge Lines, Rawalpindi.\n30th June, 1933." },
+    { "id": "reference", "text": "With reference to the twelve volumes you were kind enough to lend me, I regret to inform you that four of them have been spoiled by water, and two more are showing the stain." }
+  ]
+}

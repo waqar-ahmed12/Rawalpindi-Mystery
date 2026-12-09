@@ -1,0 +1,31 @@
+{
+  "name": "the-silent-city",
+  "private": true,
+  "version": "0.1.0",
+  "description": "A murder-mystery puzzle game set in Rawalpindi, 1933, played on the real 1929 Survey of India map.",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview --port 4173",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "research": "python3 tools/tile_map.py && python3 tools/build_gazetteer.py && python3 tools/trace_lei.py"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.53",
+    "typescript": "^5.9.3",
+    "vite": "^6.4.6",
+    "vitest": "^3.2.7"
+  },
+  "dependencies": {
+    "@fontsource/courier-prime": "^5.3.1",
+    "@fontsource/im-fell-english": "^5.3.1",
+    "@fontsource/kalam": "^5.3.1",
+    "@fontsource/noto-nastaliq-urdu": "^5.3.1",
+    "@fontsource/noto-sans-gujarati": "^5.3.1",
+    "@fontsource/noto-sans-gurmukhi": "^5.3.1",
+    "@fontsource/spectral": "^5.3.1",
+    "tone": "^15.1.22"
+  }
+}

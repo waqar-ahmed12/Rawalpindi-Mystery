@@ -1,0 +1,39 @@
+{
+  "tanch": {
+    "name": "Tanch",
+    "printed": "Tanch",
+    "x": 2800, "y": 2852,
+    "scene": "tanch",
+    "note": "Home. Masi Harnam's house by the well.",
+    "then": "A village of red-washed houses on Tanch Road, with a lined well beside the houses and a brick kiln just to the west. It sits between the British Military Hospital and the ravines. Pothohari farmers and kiln-hands live here, Muslim and Sikh families side by side. On the 1929 map it is a small cluster of blocks with a blue dot for the well.",
+    "now": "The area is now called Tench Bhatta, a busy neighbourhood of Rawalpindi. 'Bhatta' means brick kiln. The 1929 map shows Tanch with its kiln beside it, which is the likely origin of the name. That link is our reading, not a proven fact."
+  },
+  "lane": {
+    "name": "Urdu Bazaar: Karam's mat",
+    "printed": "PTO (post & telegraph office), west of Rāja Bāzār",
+    "x": 3215, "y": 1795,
+    "scene": "lane",
+    "note": "My mat by the post office.",
+    "then": "In 1875 the British opened a post office in a narrow lane that ran from Bohar Bazaar up to Purana Qila. Paper-sellers, bookbinders and letter-writers followed it, and the lane became Urdu Bazaar. The 1929 map marks a post & telegraph office just west of Raja Bazar, where the game places Karam's mat.",
+    "now": "Urdu Bazaar is still Rawalpindi's market for books, paper and stationery, though many of its printing presses now print wedding cards (Dawn)."
+  },
+  "bridge": {
+    "name": "The plank bridge at Ratta",
+    "printed": "Ford (where Ratta Road meets the Lei)",
+    "x": 3062, "y": 1985,
+    "scene": "bridge",
+    "note": "Jagat found here.",
+    "then": "The 1929 map prints only 'Ford' where Ratta Road crosses the Lei between Ratta and Ganj Mandi. Present-day reporting recalls a wooden-and-iron plank bridge, with girders of iron and deodar, linking Dhoke Ratta and Ganj Mandi, built in the 1890s. The game puts that bridge beside the ford.",
+    "now": "The Dhoke Ratta bridge over Nullah Leh was rebuilt in concrete in 1951. The stream, once clean enough for wazu and for scattering ashes, is now a storm drain that floods most monsoons (Express Tribune, Dawn)."
+  },
+  "massey": {
+    "name": "Massey Gate",
+    "printed": "Massey Gate",
+    "x": 3200, "y": 2330,
+    "scene": null,
+    "locked": "Chapter 2",
+    "note": "Seth Rustom's reading room.",
+    "then": "An arch in Saddar named after Rawalpindi's first commissioner, Col. Charles Massey. A public library was kept on top of it, founded by the Parsi Khan Bahadur Fakirji Dhunjibhoy.",
+    "now": "The arch is gone, but the area is still called Massey Gate."
+  }
+}

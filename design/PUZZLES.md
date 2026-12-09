@@ -27,7 +27,7 @@ Legend: **[S]** = in the Phase 1 slice · map coordinates are 1929-map pixels (s
 ### P02 [S] The walk to the city (map routing, tutorial)
 
 - **Setup.** Dawn, 21 July 1933. Karam must reach his mat in Urdu Bazaar. Travel cards show time on foot.
-- **Solution.** Choose **Urdu Bazaar lane**. The ink route follows Tanch Road → Chauki Bazar → Lalkurti → Saddar → Sadr Road crossing of the Lei → Raja Bazar, about 4.6 km, ~60 minutes. Time advances from 4:50 to 5:50 a.m.
+- **Solution.** Choose **Urdu Bazaar lane**. The ink route follows Tanch Road → Chauki Bazar → Lalkurti → Saddar → Sadr Road crossing of the Lei → Raja Bazar, about 5.8 km, about 75 minutes. Time advances from 4:35 to about 5:52 a.m.
 - **Hints:** none needed. A one-line tutorial explains travel cards and time.
 - **Teaches** that time passes and that people keep hours.
 

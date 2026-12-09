@@ -1,0 +1,13 @@
+{
+  "karam": { "name": "Munshi Karam Ilahi", "role": "Letter-writer, Urdu Bazaar. Born in Tanch.", "note": "Me. Twenty-four. I stammer when I talk and never when I write." },
+  "karamOld": { "name": "Karam Ilahi (1948)", "role": "The same letter-writer, fifteen years on.", "note": "Grey too early. 1947 did that." },
+  "noor": { "name": "Noor Fatima", "role": "Thirteen. Came from Jalandhar in 1947. Lives in Masi Harnam's old house in Tanch.", "note": "She found my map in the wall." },
+  "masi": { "name": "Masi Harnam Kaur", "role": "Jagat's mother. Spins cotton. Tanch.", "note": "Cannot read. Knows every lullaby in the village." },
+  "jagat": { "name": "Sepoy Jagat Singh", "role": "1st Bn, Pothohar Light Infantry (a fictional unit). Tanch.", "note": "Twenty-two. Still flew kites off the kiln roof on Sundays." },
+  "nazir": { "name": "Dr Nazir Ahmad", "role": "Sub-Assistant Surgeon, Indian Military Hospital. From Jhelum.", "note": "Kind. Called me beta. Said: pemphigus." },
+  "inspector": { "name": "Inspector Lachhman Das", "role": "Punjab Police, city kotwali.", "note": "Two years from his pension, and he wants all of them quiet." },
+  "fazlu": { "name": "Baba Fazlu", "role": "Dhobi, Ratta bank.", "note": "Has washed the cantonment's shirts in the Lei for forty years." },
+  "rehmat": { "name": "Chaudhri Rehmat", "role": "Night chowkidar, Ganj Mandi grain godowns.", "note": "Has sat on that wall every night since 1926." },
+  "bilal": { "name": "Bilal", "role": "Ram Lal the halwai's apprentice boy.", "note": "Runs faster than news." },
+  "rustom": { "name": "Seth Rustom Mistry", "role": "Keeps a reading room by Massey Gate. Parsi.", "note": "Taught me fourteen Gujarati letters." }
+}

@@ -1,0 +1,236 @@
+{
+  "_help": "Scenes, hotspots and dialogue for the Phase 1 slice. Speakers: narr = old Karam narrating (handwriting), think = young Karam's thoughts, or a person id from people.json. Conditions: 'flag:x', 'clue:x', 'solved:p04', 'place:x', prefix '!' to negate; a list means all must hold. Hotspot boxes are x,y,w,h on a 1600x900 scene.",
+  "start": "prologue",
+  "scenes": {
+    "prologue": {
+      "title": "Urdu Bazaar, spring 1948",
+      "art": "lane1948",
+      "era": "1948",
+      "ambience": "bazaar",
+      "onEnter": [
+        { "chapter": { "id": "prologue", "era": "1948", "day": "Spring, 1948", "time": 510 } },
+        { "card": { "title": "The Silent City", "sub": "Rawalpindi · spring, 1948" } },
+        { "say": "narr", "text": "Spring, 1948. The same lane by the old post office, the same mat. The sign above it was painted in three scripts once. Last year somebody whitewashed the Gurmukhi. You can still read it when the light is low." },
+        { "say": "noor", "text": "Munshi ji? Are you Munshi Karam Ilahi?" },
+        { "say": "karamOld", "text": "Depends who's asking, and what they want written." },
+        { "say": "noor", "text": "Nothing written. Something read. This was in the wall of our house, behind a loose brick." },
+        { "say": "narr", "text": "She unfolded it on my mat the way you open a letter from a dead man: slowly, and not quite touching it. Survey of India. Rawalpindi Guide Map. Cloth-backed, foxed at the folds, and covered in my ink." },
+        { "say": "noor", "text": "Your name is in the corner. And all these circles and words. Is it yours?" },
+        { "say": "karamOld", "text": "Where is your house, beti?" },
+        { "say": "noor", "text": "Tanch. They gave it to us when we came from Jalandhar. The old lady's house, the one with the well right outside the door." },
+        { "say": "narr", "text": "Masi Harnam's house." },
+        { "say": "karamOld", "text": "If it's my map, I can show you where I'm from without looking at the corner." },
+        { "say": "noor", "text": "Go on, then. Show me." },
+        { "meet": "noor" },
+        { "map": { "mode": "findTanch" } }
+      ],
+      "hotspots": []
+    },
+    "prologueAfter": {
+      "title": "Urdu Bazaar, spring 1948",
+      "art": "lane1948",
+      "era": "1948",
+      "ambience": "bazaar",
+      "onEnter": [
+        { "say": "narr", "text": "I wrote one word beside it, the way I had fifteen years before. Ghar." },
+        { "say": "noor", "text": "Ghar. Home. Everybody here says that word as if it's heavy." },
+        { "say": "karamOld", "text": "It is heavy. Sit down, Noor. It's a long story, and it starts in the rain." },
+        { "goto": "tanch" }
+      ],
+      "hotspots": []
+    },
+    "tanch": {
+      "title": "Tanch, before dawn",
+      "art": "tanch",
+      "era": "1933",
+      "ambience": "village",
+      "onEnterFirst": [
+        { "chapter": { "id": "ch1", "era": "1933", "day": "Friday, 21 July 1933", "time": 275 } },
+        { "card": { "title": "I. Friday", "sub": "Tanch · 21 July 1933 · before the azaan" } },
+        { "place": "tanch" },
+        { "meet": "karam" },
+        { "say": "narr", "text": "Tanch, before the azaan. The kiln had been banked for the night and was still breathing smoke. Masi Harnam was at the well, as she was every morning since her son joined the lines, because she did not sleep after that." },
+        { "music": "lori" },
+        { "say": "think", "text": "She's humming. The lori she sang to Jagat, and to me when my own mother was at the kiln." },
+        { "lori": "v1" }, { "lori": "v2" }, { "lori": "v3" }
+      ],
+      "hotspots": [
+        { "id": "masi", "label": "Masi Harnam", "x": 905, "y": 455, "w": 150, "h": 270, "do": [
+          { "if": "!flag:talkedMasi", "then": [
+            { "meet": "masi" },
+            { "say": "masi", "text": "Karam? You're early. Or I'm late. I've drawn the water twice already and forgotten I did it." },
+            { "say": "karam", "text": "Sat Sri Akal, Masi. Did he come?" },
+            { "say": "masi", "text": "Jagat? Thursday night, he said. Thursday night with his pay, and he'd mend the roof before the rains finished it. The rains have nearly finished it." },
+            { "clue": "clue-thursday" },
+            { "say": "masi", "text": "He'll come. Soldiers don't own their own feet. Go, go, your letters are waiting. And Karam—" },
+            { "say": "karam", "text": "Ji, Masi?" },
+            { "say": "masi", "text": "If you see him at the lines, tell him his mother wants a letter. He reads the Guru's letters like a granthi. But the angrezi he never learned to write, so he can't even send me an excuse in English." },
+            { "clue": "clue-no-english" },
+            { "set": "talkedMasi" }
+          ], "else": [
+            { "say": "masi", "text": "Go on. And eat something on the way. Ram Lal's jalebis are not food, whatever he tells you." }
+          ] }
+        ] },
+        { "id": "well", "label": "The well", "x": 1080, "y": 520, "w": 230, "h": 230, "do": [
+          { "say": "think", "text": "Tanch's well. Brick-lined, the only lined well this side of the hospital; the Survey men even put it on their map as a little blue dot. The rope is new. Jagat bought it last winter with his first pay and made a speech about it." }
+        ] },
+        { "id": "kiln", "label": "The kiln", "x": 120, "y": 120, "w": 230, "h": 470, "do": [
+          { "say": "think", "text": "Abba fired bricks in that kiln for thirty years. His forearms were a map of it." },
+          { "say": "think", "text": "He used to say: \"Sickness marks you everywhere. Fire marks only where it touches, and burns worst where the cloth holds the sweat.\" He said it about the stokers' burns. I didn't know then that I'd need it." },
+          { "clue": "clue-father-saying" }
+        ] },
+        { "id": "kite", "label": "Jagat's kite", "x": 380, "y": 640, "w": 330, "h": 170, "do": [
+          { "say": "think", "text": "Jagat's kite on the charpai. A green patang with a patched corner. Twenty-two years old, a sepoy of the King, and he still flew kites off the kiln roof on Sundays, and still lost them to the potters' boys from Dhok Kumharan." }
+        ] },
+        { "id": "road", "label": "Tanch Road, to the city", "x": 1360, "y": 560, "w": 240, "h": 300, "cursor": "exit", "do": [
+          { "if": "!flag:talkedMasi", "then": [
+            { "say": "think", "text": "Not without a word to Masi. She'd never forgive me." }
+          ], "else": [
+            { "say": "think", "text": "Tanch Road. More than an hour on foot to my mat in Urdu Bazaar: past the hospital, through Lalkurti and Saddar, over the Lei." },
+            { "place": "lane" },
+            { "map": { "mode": "travel", "hint": "Walk to your mat in Urdu Bazaar. Click it on the map." } }
+          ] }
+        ] }
+      ]
+    },
+    "lane": {
+      "title": "Urdu Bazaar",
+      "art": "lane",
+      "era": "1933",
+      "ambience": "bazaar",
+      "onEnterFirst": [
+        { "say": "narr", "text": "The lane from Bohar Bazaar up to Purana Qila. The British opened the post office here in 1875; the paper-sellers came after it, then the binders, then men like me." },
+        { "say": "bilal", "text": "Munshi ji! Munshi ji! There's a fauji in the Lei! At Ratta, at the planks! They pulled him out and his arms are all—" },
+        { "say": "narr", "text": "He held up his own thin arms and puffed his cheeks, and then he didn't know what face to make." },
+        { "say": "karam", "text": "A f—f— A soldier? Which regiment?" },
+        { "say": "bilal", "text": "How should I know, am I the Laat Sahib? Everyone's going." },
+        { "meet": "bilal" },
+        { "say": "think", "text": "Thursday night, he said. With his pay." },
+        { "place": "bridge" },
+        { "set": "newsHeard" }
+      ],
+      "onEnter": [
+        { "if": ["solved:p04", "solved:p05", "!solved:p03"], "then": [
+          { "say": "narr", "text": "I sat down on my own mat as if it belonged to someone else." },
+          { "say": "think", "text": "Three weeks ago. A Friday. He sat where you're sitting now, Noor, paid me two annas, and wouldn't look at me while I wrote." },
+          { "puzzle": "p03" }
+        ] }
+      ],
+      "hotspots": [
+        { "id": "register", "label": "My register of letters", "x": 640, "y": 610, "w": 300, "h": 170, "do": [
+          { "if": ["solved:p04", "solved:p05", "!solved:p03"], "then": [ { "puzzle": "p03" } ],
+            "else": [ { "if": "solved:p03", "then": [
+              { "say": "think", "text": "30 June. J.S., T. Two annas. I've read that line a hundred times now." }
+            ], "else": [
+              { "say": "think", "text": "My register. Every letter I write gets a line: date, client, language, who it's for, the fee, the first words. Not now. Ratta first." }
+            ] } ] }
+        ] },
+        { "id": "postoffice", "label": "The post office", "x": 80, "y": 230, "w": 360, "h": 420, "do": [
+          { "say": "think", "text": "The postmaster unlocks at seven. Fifty-eight years of letters have gone through that door, and a good number of them through my pen first." }
+        ] },
+        { "id": "pillarbox", "label": "The pillar box", "x": 455, "y": 470, "w": 90, "h": 250, "do": [
+          { "say": "think", "text": "The red pillar box, with the King's cypher on it. People post the letters I write for them and then stand there a moment, as if the box might answer." }
+        ] },
+        { "id": "sharpener", "label": "The knife-sharpener", "x": 1015, "y": 400, "w": 150, "h": 230, "do": [
+          { "say": "think", "text": "The knife-sharpener from Purana Qila, pedalling his wheel. Every morning the sparks come before the sun does. That sound is this lane." }
+        ] },
+        { "id": "jalebi", "label": "Ram Lal's jalebis", "x": 1210, "y": 470, "w": 320, "h": 260, "do": [
+          { "say": "think", "text": "Ram Lal's tawa is already smoking. Masi says his jalebis are not food. Masi is wrong about very little, and about this." }
+        ] },
+        { "id": "sign", "label": "My sign", "x": 560, "y": 300, "w": 470, "h": 120, "do": [
+          { "say": "think", "text": "MUNSHI KARAM ILAHI. Letters written and read. Urdu, Gurmukhi, English. In three scripts, painted by Bashir the sign-painter for the price of four letters to his brother in Basra." }
+        ] },
+        { "id": "toRatta", "label": "To Ratta (map)", "x": 1400, "y": 180, "w": 200, "h": 300, "cursor": "exit", "when": "flag:newsHeard", "do": [
+          { "map": { "mode": "travel", "hint": "Go to the plank bridge at Ratta." } }
+        ] }
+      ]
+    },
+    "bridge": {
+      "title": "The plank bridge at Ratta",
+      "art": "bridge",
+      "era": "1933",
+      "ambience": "river",
+      "onEnterFirst": [
+        { "say": "narr", "text": "The plank bridge at the Ratta ford. Iron girders and deodar planks, and the Lei running high and brown underneath, the colour of tea with too much milk in it." },
+        { "say": "inspector", "text": "Move back, move back, this isn't a mela. You. Munshi. You've got the face of a man who knows him." },
+        { "meet": "inspector" },
+        { "say": "karam", "text": "J—Jagat Singh. Sepoy. From Tanch. My village." },
+        { "say": "inspector", "text": "Then you can save me a constable's walk and tell his mother. Drowned. Doctor sahib says the skin was already bad. Some disease." },
+        { "meet": "nazir" },
+        { "say": "nazir", "text": "Pemphigus, beta. A disease of the skin; the blisters come and go. He must have come down to bathe in the dark and slipped. The water is very strong this week." },
+        { "clue": "clue-pemphigus" },
+        { "say": "nazir", "text": "I am sorry. You were friends?" },
+        { "say": "karam", "text": "Since we were small." },
+        { "say": "nazir", "text": "Then sit with him a minute. Nobody will hurry you. Inspector sahib, the regiment's havildar says they will take him by noon." },
+        { "say": "inspector", "text": "By noon. Everything is by noon." },
+        { "clue": "clue-cremation-noon" },
+        { "say": "think", "text": "Look properly, Karam. You'll only get this one morning." }
+      ],
+      "hotspots": [
+        { "id": "body", "label": "Jagat", "x": 430, "y": 640, "w": 430, "h": 170, "do": [
+          { "if": "solved:p04", "then": [
+            { "say": "think", "text": "Blisters where a uniform sits tight. A face kept clean, as if covered. A round wound that rust made. And they'll burn him by noon." }
+          ], "else": [ { "puzzle": "p04" } ] }
+        ] },
+        { "id": "bolt", "label": "The railing post", "x": 905, "y": 320, "w": 120, "h": 170, "do": [
+          { "say": "think", "text": "A strip of khaki pagri cloth is caught on the bolt of the third railing post, above the water. There's hair on the bolt-head, and a smear like rust." },
+          { "clue": "clue-pagri-bolt" }
+        ] },
+        { "id": "nazir", "label": "Dr Nazir Ahmad", "x": 860, "y": 540, "w": 140, "h": 260, "do": [
+          { "say": "nazir", "text": "Go home when you're ready, beta. Tell his mother he didn't suffer. It's what mothers need to hear." },
+          { "say": "think", "text": "A grey achkan buttoned to the throat, and new Peshawari chappals, very clean for a man who has been standing on a riverbank since first light." },
+          { "set": "sawChappals" }
+        ] },
+        { "id": "inspector", "label": "Inspector Lachhman Das", "x": 1060, "y": 470, "w": 150, "h": 320, "do": [
+          { "say": "inspector", "text": "When the army wants something by noon, Lachhman Das gives it to them by eleven. That is how a man reaches his pension, munshi." }
+        ] },
+        { "id": "dhobi", "label": "Baba Fazlu, dhobi", "x": 1250, "y": 560, "w": 190, "h": 250, "do": [
+          { "meet": "fazlu" },
+          { "say": "fazlu", "text": "Morning, munshi. Bad business. Forty years I've beaten the cantonment's shirts on these stones and I never pulled a man out before." },
+          { "say": "karam", "text": "Could he have gone in upstream, Baba? At the Sardar's garden steps?" },
+          { "say": "fazlu", "text": "Those steps? The Sardar's garden gate is locked at night, and that mali of theirs sleeps across it like a dog. Nobody went down those steps." },
+          { "clue": "clue-garden-locked" }
+        ] },
+        { "id": "chowkidar", "label": "The Ganj Mandi wall (across the water)", "x": 1180, "y": 220, "w": 360, "h": 150, "do": [
+          { "meet": "rehmat" },
+          { "say": "karam", "text": "Chowkidar ji! Were you on the wall all night?" },
+          { "say": "rehmat", "text": "Every night since the market burned in '26! I sat on that wall till the azaan. Nothing went into that water but rain and flowers." },
+          { "clue": "clue-chowkidar" }
+        ] },
+        { "id": "mud", "label": "The mud at the bridge end", "x": 80, "y": 690, "w": 330, "h": 190, "do": [
+          { "if": "solved:p06", "then": [
+            { "say": "think", "text": "Boots, then the city shoe, then bare feet, then the constables, then chappals. Someone in city shoes was here before dawn." }
+          ], "else": [ { "puzzle": "p06" } ] }
+        ] },
+        { "id": "river", "label": "Karam's map: where did he go in?", "x": 230, "y": 430, "w": 520, "h": 150, "do": [
+          { "if": "solved:p05", "then": [
+            { "say": "think", "text": "Here. From the bridge itself." }
+          ], "else": [
+            { "if": ["solved:p04", "clue:clue-garden-locked", "clue:clue-chowkidar", "clue:clue-pagri-bolt"], "then": [
+              { "puzzle": "p05" }
+            ], "else": [
+              { "say": "think", "text": "The Lei comes down from the north, past the Redoubt ford and Ganj Mandi, and goes on round the Idgah loop. They say he slipped in somewhere and the water brought him here. Where? I need to look at him, and at the bridge, and ask the people who were watching the river." }
+            ] }
+          ] }
+        ] },
+        { "id": "leave", "label": "Back to Urdu Bazaar (map)", "x": 1460, "y": 660, "w": 140, "h": 220, "cursor": "exit", "do": [
+          { "if": ["solved:p04", "solved:p05"], "then": [
+            { "say": "think", "text": "He didn't slip while bathing. He went into the water here, from the bridge, with a round iron wound at his temple and blisters where a uniform sits tight. And the doctor called it a disease of the skin." },
+            { "set": "bridgeDone" },
+            { "map": { "mode": "travel", "hint": "Go back to your mat in Urdu Bazaar." } }
+          ], "else": [
+            { "say": "think", "text": "Not yet. They'll take him at noon, and then there will be nothing left to look at." }
+          ] }
+        ] }
+      ]
+    }
+  },
+  "afterRegister": [
+    { "say": "think", "text": "Twelve volumes. Four spoiled by water. The bridge of planks, the dark night before the new moon, when the mail train whistles." },
+    { "say": "think", "text": "It was a letter about books, and it wasn't about books at all." },
+    { "say": "karam", "text": "M—Massey Gate." },
+    { "place": "massey" },
+    { "say": "narr", "text": "I went to Massey Gate that afternoon. But first I walked back down Tanch Road, and told his mother." },
+    { "end": "slice" }
+  ]
+}

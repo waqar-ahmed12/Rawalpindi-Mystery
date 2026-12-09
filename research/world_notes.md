@@ -102,7 +102,7 @@ The game uses the scale to set travel time. Walking speed is about 4.5 km/h, so 
 - A **blue dot** right beside the houses is a **lined well**, according to the map legend.
 - **Adra** (Addara) lies just north. **Chauki Bāzār** and the BMH are about 0.7–1 km east. The **rifle ranges** and the Gora Qabristan are to the south-east, and ravines with a stream run to the south-west.
 - Today the area is known as **Tench Bhatta**, and *bhatta* means brick kiln. The 1929 sheet shows Tanch with its kiln beside it. This is offered as a **likely origin of the name, not a proven one**.
-- Walking from Tanch to Karam's lane via Tanch Road, Chauki Bāzār, Lālkurti, Saddar and the Sadr Road crossing of the Lei measures about **4.6 km on the map, ≈ 1 hour on foot**.
+- Walking from Tanch to Karam's lane via Tanch Road, Chauki Bāzār, Lālkurti, Saddar and the Sadr Road crossing of the Lei measures about **5.8 km on the map, about 75 minutes on foot**.
 
 ### Dhoks: who lived where
 
