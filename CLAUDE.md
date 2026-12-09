@@ -25,36 +25,45 @@ Vite + TypeScript, DOM/SVG UI, a canvas map viewer, Tone.js for audio, Vitest an
 
 Commands: `npm install` · `npm run dev` · `npm test` · `npm run build` · `npm run e2e` · `npm run research` (regenerates the map tiles and gazetteer; needs Python with Pillow and scikit-image).
 
-## Status (9 Dec 2026)
+## Status (9 Dec 2026, evening)
 
-**Phase 0: done** (map tiles, gazetteer, Lei auto-trace, world notes, DESIGN, PUZZLES).
+**Phase 0: done.** Map tiles, gazetteer, Lei auto-trace, world notes, DESIGN and PUZZLES.
 
-**Phase 1 (vertical slice): in progress.** The written parts are not yet wired together.
+**Phase 1, the vertical slice: playable on `main`.**
+- `index.html`, `src/main.ts` and `src/ui/app.ts` wire the engine, map, scenes and puzzles together.
+- The CSS is done.
+- Scenes are redrawn as layered ink and watercolour, with portraits of every character.
+- Puzzles P01 and P03–P06 work.
+- `npm test` passes (20 tests) and `npm run build` passes.
 
-| Area | Files |
-|---|---|
-| Core | `src/core/store.ts` (state + reducer + action log), `save.ts` (3 slots + autosave), `settings.ts`, `dom.ts` |
-| Logic | `src/logic/puzzles.ts` (P01, P03–P06), `travel.ts`, `zoroastrian.ts` |
-| Tests | `tests/logic.test.ts` |
-| Content | `src/content/script.json` (scenes, hotspots and dialogue for the prologue, Tanch, lane and bridge), `places.json`, `routes.json`, `clues.json`, `people.json`, `glossary.json`, `lori.json`, `register.json` |
-| Art | `src/art/kit.ts` (filters, figure silhouettes), `portraits.ts`, `scenes.ts` (`tanch`, `lane` 1933/1948, `bridge`; see `SCENE_ART`) |
-| Audio | `src/audio/audio.ts` (ambience: river, bazaar, village; the lori on bansuri + harmonium; sfx) |
-| UI | `src/ui/mapView.ts` (modes browse / travel / findTanch / entryPoint), `dialogue.ts` (+ Toast), `puzzles.ts` (P03 register, P04 body, P06 footprints, hint widget), `notebook.ts`, `panels.ts` (save/load, settings, debug) |
-| Styles | `src/styles/main.css` |
+**Art and music direction: being chosen on branch `style-lab`.**
+- `lab.html` shows one scene with 5 art styles and 5 musical arrangements.
+- Waqar **rejected all five art styles**. He wants something realistic and "old style Rawalpindi", inspired by modern games set in the past (*Pentiment*, *Sherlock Holmes Chapter One*, *Mafia: Definitive Edition*).
+- The music sounded like one tune five times: same melody, all synthesized.
+- Examples are in `lab/REFERENCES.md`, on that branch.
+- The "ink and watercolour" rule above is therefore under review.
+
+**New direction: local AI models on Waqar's laptop, run in ComfyUI.**
+- Z-Image Turbo for images.
+- ACE-Step 1.5 for instrumental music.
+- Stable Audio 3 Small SFX for ambience.
+- They live outside the repo, in `../image-models/`. Files, sizes, licences and download state are in `../CLAUDE.md`, the local notes kept beside the repo.
+
+**Story v2 drafts** in `design/STORY.md`, `LANGUAGE.md` and `SCRIPT.md` are waiting for Waqar's approval.
 
 ## Next steps
 
-1. **Write `index.html`, `src/main.ts` and `src/ui/app.ts`.** App must:
-   - import the fonts (`@fontsource/...`, Latin plus the script subsets only) and `main.css`
-   - create the layers `#scene`, `#map`, `#dialogue`, `#overlay`, `#card`, `#toast`, `#hud`, and a title screen
-   - run the `script.json` command interpreter: `say`, `if` (conditions like `flag:` / `clue:` / `solved:` / `place:`, `!` to negate, arrays mean AND), `set`, `clue`, `place`, `meet`, `lori`, `letter`, `puzzle` (p03, p04, p06 open panels; p05 opens the map in `entryPoint` mode using `ELIMINATED_BY` for wrong-pick feedback, then adds `clue-entered-bridge`), `map` (findTanch → go to `prologueAfter`; travel → go to the place's scene), `goto`, `card`, `music`, `chapter`, `end`
-   - handle `onEnterFirst` and `onEnter`, and render hotspots from their `x,y,w,h` on a 1600×900 stage
-   - add parallax on `[data-depth]`, autosave on scene change, and keys: N notebook, M map, Esc menu, backtick debug
-   - after P03 is solved, run `afterRegister`; on `end: "slice"`, show an end card plus Then & Now
-2. Add CSS for the map chrome (`.map-banner`, `.map-tip`, `.map-card`, `.map-zoom`, `.map-close`, `.map-credit`, `.map-folds`) and the puzzle panels (`.register`, `.ledger`, `.frags`, `.letter-build`, `.body-puzzle`, `.prints-puzzle`, `.findings`, etc.).
-3. Run `npm test` and `npm run build`. Then write `e2e/chapter1.spec.ts`, a Playwright test that plays the slice from the title through P01 → Tanch → lane → bridge (P04, P05) → lane P03 → end card.
-4. Take screenshots of each scene, judge the art honestly, and improve it. Create `design/ART_TODO.md`.
-5. Turn on GitHub Pages (build to `dist/`, base `./`) so Waqar can play on his phone.
+1. When the downloads finish:
+   - verify the checksums
+   - unpack ComfyUI
+   - point it at `../image-models/models/`
+   - make one test background from old photos (Urdu Bazaar in 1933, morning) and show Waqar
+2. Test instrumental music and ambience. Same rules: no synthetic voices, no azaan or kirtan.
+3. Convert scenes only after Waqar picks a direction.
+4. Still open from the old list:
+   - a committed Playwright test, `e2e/chapter1.spec.ts` (the slice was only checked by ad-hoc scripts)
+   - GitHub Pages, so he can play on his phone
+5. GitHub: `origin` is https://github.com/waqar-ahmed12/Rawalpindi-Mystery, and it is **public**. Push `main` and `style-lab` after every commit.
 
 ## Open questions for Waqar
 
