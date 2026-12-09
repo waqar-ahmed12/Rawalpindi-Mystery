@@ -1,0 +1,40 @@
+/* The style lab: one scene, a small menu. */
+html, body { margin: 0; height: 100%; overflow: hidden; background: #1c1510; }
+#lab-view { position: fixed; inset: 0; display: grid; place-items: center; }
+#lab-frame { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; overflow: clip; background: var(--paper); }
+#lab-frame > .lab-svg { position: absolute; inset: 0; }
+#lab-frame .art { position: absolute; inset: -2%; }
+#lab-frame canvas { position: absolute; inset: 0; width: 100% !important; height: 100% !important; display: block; }
+.lab-tint { position: absolute; inset: 0; mix-blend-mode: multiply; pointer-events: none; transition: opacity 0.5s, background 0.5s; }
+.lab-glow { position: absolute; inset: 0; mix-blend-mode: screen; pointer-events: none; transition: opacity 0.5s; }
+.lab-loading { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--hand); color: #f0e4ca; background: #2a2119; font-size: 22px; }
+
+/* the menu */
+#lab-menu {
+  position: fixed; top: 10px; left: 10px; z-index: 10; width: 300px; padding: 10px 12px 12px; background: rgba(243, 234, 214, 0.94);
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.45); font-family: var(--serif); font-size: 14px; color: var(--ink); line-height: 1.3;
+}
+#lab-menu.hidden { display: none; }
+#lab-menu h1 { font-family: var(--print); font-weight: normal; font-size: 18px; margin: 0 0 2px; }
+#lab-menu .sub { font-family: var(--hand); color: var(--ink-soft); font-size: 13px; margin-bottom: 8px; }
+#lab-menu h2 { font-family: var(--print); font-weight: normal; font-size: 14px; margin: 10px 0 4px; color: var(--red); letter-spacing: 0.05em; text-transform: uppercase; }
+#lab-menu .opts { display: flex; flex-direction: column; gap: 2px; }
+#lab-menu button.opt { text-align: left; border: 0; background: transparent; padding: 3px 6px; cursor: pointer; font: inherit; color: inherit; border-left: 3px solid transparent; }
+#lab-menu button.opt:hover { background: rgba(44, 58, 87, 0.08); }
+#lab-menu button.opt.on { border-left-color: var(--red); background: rgba(165, 67, 47, 0.1); }
+#lab-menu button.opt kbd { font-family: var(--type); font-size: 12px; display: inline-block; width: 18px; color: var(--indigo); }
+#lab-menu .row { display: grid; grid-template-columns: 84px 1fr; align-items: center; gap: 6px; margin: 3px 0; }
+#lab-menu input[type='range'] { width: 100%; accent-color: var(--red); }
+#lab-menu .ticks { display: flex; justify-content: space-between; font-family: var(--hand); font-size: 12px; color: var(--ink-soft); margin: -2px 0 2px 90px; }
+#lab-menu .foot { margin-top: 8px; font-family: var(--hand); font-size: 12px; color: var(--ink-soft); }
+#lab-menu .fps { font-family: var(--type); font-size: 12px; color: var(--indigo); }
+
+/* pop-up book */
+.popup { position: absolute; inset: 0; perspective: 1700px; perspective-origin: 50% 44%; animation: popcam 16s ease-in-out infinite; background: #3a2c1f; overflow: hidden; }
+@keyframes popcam { 0%, 100% { perspective-origin: 43% 41%; } 50% { perspective-origin: 57% 47%; } }
+.popup-world { position: absolute; inset: 0; transform-style: preserve-3d; }
+.popup-floor { position: absolute; left: -40%; width: 180%; top: 71%; height: 140%; background-size: cover; background-position: 52% 44%; transform-origin: 50% 0; transform: rotateX(84deg); filter: sepia(0.25) brightness(0.9); box-shadow: inset 0 40px 60px rgba(0, 0, 0, 0.35); }
+.popup-flat { position: absolute; inset: -2%; transform-style: preserve-3d; }
+.popup-flat > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block;
+  filter: drop-shadow(0 0 0.7px #fbf3e2) drop-shadow(0 0 0.7px #fbf3e2) drop-shadow(var(--sx, -6px) 2px 0 #b59c74) drop-shadow(calc(var(--sx, -6px) * 2.4) 13px 9px rgba(32, 20, 10, 0.38)); }
+html.reduce-motion .popup { animation: none; }
