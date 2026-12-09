@@ -9,6 +9,7 @@ import type { MapView } from './mapView';
 import register from '../content/register.json';
 import * as L from '../logic/puzzles';
 import { sfxPlay } from '../audio/audio';
+import { smooth } from '../art/kit';
 
 export const HINTS: Record<string, string[]> = {
   p03: [
@@ -235,16 +236,35 @@ export function bodyPuzzle(store: Store, overlay: HTMLElement): Promise<boolean>
     const fig = document.createElementNS(svgNS, 'svg');
     fig.setAttribute('viewBox', '0 0 400 560');
     fig.classList.add('bodyfig');
+    // a plain outline, the way a doctor's casebook draws a body: no wounds pictured, only where to look
+    const outline = smooth([
+      [184, 150], [146, 164], [128, 180], [118, 214], [108, 262], [98, 320], [92, 338], [84, 350], [86, 366], [96, 376], [104, 368], [106, 352], [104, 340],
+      [110, 318], [118, 282], [128, 248], [138, 222], [150, 200], [152, 240], [156, 280], [158, 300], [152, 318], [150, 360], [151, 412], [154, 450], [157, 490], [158, 522],
+      [156, 532], [162, 540], [184, 541], [186, 532], [182, 522], [186, 490], [190, 450], [194, 412], [198, 372], [200, 346],
+      [202, 372], [206, 412], [210, 450], [214, 490], [218, 522], [214, 532], [216, 541], [238, 540], [244, 532], [242, 522], [243, 490], [246, 450], [249, 412], [250, 360], [248, 318],
+      [242, 300], [244, 280], [248, 240], [250, 200], [262, 222], [272, 248], [282, 282], [290, 318], [296, 340], [294, 352], [296, 368], [304, 376], [314, 366], [316, 350], [308, 338],
+      [302, 320], [292, 262], [282, 214], [272, 180], [254, 164], [216, 150],
+    ]);
     fig.innerHTML = `
-      <g fill="none" stroke="#4a3424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" opacity=".9">
-        <ellipse cx="200" cy="86" rx="38" ry="46" fill="#efe6d2"/>
-        <path d="M184 130 L184 150 M216 130 L216 150"/>
-        <path d="M184 150 C150 154, 130 166, 126 190 L 104 300 L 92 360 M216 150 C250 154, 270 166, 274 190 L 296 300 L 308 360" />
-        <path d="M150 190 L148 312 L170 312 M250 190 L252 312 L230 312 M148 312 C160 318, 240 318, 252 312"/>
-        <path d="M156 314 L150 430 L146 520 M244 314 L250 430 L254 520 M190 330 L184 520 M210 330 L216 520"/>
-        <path d="M138 410 L262 410" stroke-dasharray="4 4" opacity=".5"/>
+      <rect x="0" y="0" width="400" height="560" fill="#f4ecda"/>
+      <path d="M20 40 L380 40 M20 520 L380 520" stroke="#a5432f" stroke-width="0.8" opacity=".35"/>
+      <g stroke="#4a3424" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="${outline}" fill="#efe4cc"/>
+        <ellipse cx="200" cy="88" rx="36" ry="44" fill="#efe4cc"/>
+        <path d="M187 130 L185 150 M213 130 L215 150" fill="none"/>
+        <path d="M164 92 C 158 88, 158 100, 164 104 M236 92 C 242 88, 242 100, 236 104" fill="none" stroke-width="1.5"/>
       </g>
-      <text x="270" y="415" font-family="Kalam" font-size="14" fill="#6b5238">shorts end</text>`;
+      <g fill="none" stroke="#4a3424" stroke-width="1.2" stroke-linecap="round" opacity=".7">
+        <path d="M176 162 C 184 166, 192 166, 198 163 M224 162 C 216 166, 208 166, 202 163"/>
+        <path d="M178 148 C 188 158, 212 158, 222 148" stroke-dasharray="3 3"/>
+        <path d="M156 304 C 180 312, 220 312, 246 304"/>
+        <path d="M200 312 L 200 346 M172 450 q6 4 12 0 M216 450 q6 4 12 0"/>
+        <path d="M88 360 l-2 8 M92 363 l-1 9 M97 364 l0 9 M300 364 l0 9 M305 363 l1 9 M310 360 l2 8"/>
+      </g>
+      <path d="M138 410 L262 410" stroke="#4a3424" stroke-dasharray="4 4" opacity=".5"/>
+      <text x="270" y="415" font-family="Kalam" font-size="14" fill="#6b5238">shorts end</text>
+      <text x="320" y="308" font-family="Kalam" font-size="13" fill="#6b5238" opacity=".8">waistband</text><path d="M252 306 L316 304" stroke="#6b5238" stroke-width="0.7" stroke-dasharray="2 3" opacity=".6"/>
+      <text x="262" y="140" font-family="Kalam" font-size="13" fill="#6b5238" opacity=".8">collar</text>`;
     const marks = document.createElementNS(svgNS, 'g');
     fig.append(marks);
     const drawMarks = () => {
@@ -434,25 +454,57 @@ export function footprintsPuzzle(store: Store, overlay: HTMLElement): Promise<bo
   });
 }
 
-/** The mud, drawn as overlapping trails. Later prints are drawn over earlier ones. */
+/**
+ * The mud at the Ratta end of the bridge. The prints are opaque impressions,
+ * drawn oldest set first, so where two cross the newer one visibly covers the
+ * older. The crossings are placed to show the overlaps in L.OVERLAPS (brogue
+ * over boots, bare feet over brogue, police over both, chappals over police);
+ * see design/PUZZLES.md, P06.
+ */
 function mudSvg(): string {
-  const boot = (x: number, y: number, a: number) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-9 -20 C -11 -6, -10 10, -6 20 L 6 20 C 10 10, 11 -6, 9 -20 C 4 -26, -4 -26, -9 -20 Z" fill="#3c3a37" opacity=".55"/>${[-12, -6, 0, 6, 12].map((dy) => `<circle cx="-3" cy="${dy}" r="1.3" fill="#1d1712"/><circle cx="3" cy="${dy}" r="1.3" fill="#1d1712"/>`).join('')}</g>`;
-  const brogue = (x: number, y: number, a: number) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-8 -22 C -10 -6, -9 8, -6 18 L 6 18 C 9 8, 10 -6, 8 -22 C 4 -28, -4 -28, -8 -22 Z" fill="#7a2a1e" opacity=".5"/><path d="M-6 10 L6 10 M-6 10 L-6 18 L6 18 L6 10" stroke="#4a1a12" fill="none" stroke-width="1"/>${[[-4, 12], [0, 12], [4, 12], [-4, 16], [0, 16]].map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="1.2" fill="#2f110b"/>`).join('')}<circle cx="4" cy="16" r="1.6" fill="none" stroke="#2f110b" stroke-width=".7" stroke-dasharray="1 1"/></g>`;
-  const bare = (x: number, y: number, a: number) => `<g transform="translate(${x} ${y}) rotate(${a})"><ellipse cx="0" cy="4" rx="7" ry="14" fill="#8a6a4f" opacity=".5"/>${[-6, -2, 2, 6].map((cx, i) => `<circle cx="${cx}" cy="${-13 - (i === 0 ? 2 : 0)}" r="2.2" fill="#8a6a4f" opacity=".6"/>`).join('')}</g>`;
-  const police = (x: number, y: number, a: number) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-9 -21 C -11 -6, -10 10, -6 21 L 6 21 C 10 10, 11 -6, 9 -21 C 4 -27, -4 -27, -9 -21 Z" fill="#5b6a3a" opacity=".5"/><path d="M-7 -10 L7 -10 M-7 -2 L7 -2 M-7 6 L7 6" stroke="#2e3818" stroke-width="1.2"/></g>`;
-  const chappal = (x: number, y: number, a: number) => `<g transform="translate(${x} ${y}) rotate(${a})"><path d="M-9 -22 C -12 -4, -10 12, -6 22 L 6 22 C 10 12, 12 -4, 9 -22 C 4 -28, -4 -28, -9 -22 Z" fill="#2c3a57" opacity=".45"/><path d="M-9 -6 L9 -2 M-9 2 L9 6" stroke="#1a2440" stroke-width="2"/></g>`;
-  const trail = (f: (x: number, y: number, a: number) => string, x0: number, y0: number, dx: number, dy: number, n: number, a: number, cls: string) =>
-    `<g class="set ${cls}">${Array.from({ length: n }, (_, i) => f(x0 + dx * i + (i % 2 ? 14 : -14), y0 + dy * i, a)).join('')}</g>`;
+  const toe = (x: number, y: number, r: number) => `M${x - r} ${y} a${r} ${r} 0 1 0 ${2 * r} 0 a${r} ${r} 0 1 0 ${-2 * r} 0 Z`;
+  const SOLE: Record<L.PrintSet, string> = {
+    boots: 'M-9.5 -21 C -11.5 -6, -10.5 10, -6.5 21 L 6.5 21 C 10.5 10, 11.5 -6, 9.5 -21 C 4.5 -27, -4.5 -27, -9.5 -21 Z',
+    brogue: 'M-7.5 -25 C -9.5 -11, -8.5 1, -6 6 L 6 6 C 8.5 1, 9.5 -11, 7.5 -25 C 4 -31, -4 -31, -7.5 -25 Z M-6.5 10 L 6.5 10 L 6.5 21 L -6.5 21 Z',
+    bare: 'M-5.5 -9 C -8.5 0, -7.5 11, -4.5 18 C -2 22.5, 4 22.5, 5.5 16 C 7.5 8, 7.5 -3, 5.5 -9 C 3 -14, -3 -14, -5.5 -9 Z ' + toe(-5, -14.5, 2.6) + toe(-1, -17.4, 2.1) + toe(2.6, -17, 1.9) + toe(5.6, -14.6, 1.6),
+    police: 'M-9.5 -22 C -11.5 -6, -10.5 10, -6.5 22 L 6.5 22 C 10.5 10, 11.5 -6, 9.5 -22 C 4.5 -28, -4.5 -28, -9.5 -22 Z',
+    chappal: 'M-9.5 -23 C -12.5 -4, -10.5 12, -6.5 23 L 6.5 23 C 10.5 12, 12.5 -4, 9.5 -23 C 4.5 -29, -4.5 -29, -9.5 -23 Z',
+  };
+  const TONE: Record<L.PrintSet, string> = { boots: '#4b4338', brogue: '#5c382c', bare: '#6e5541', police: '#4b5034', chappal: '#3e4556' };
+  const dots = (pts: number[][], r: number, c: string) => pts.map(([x, y]) => `<circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/>`).join('');
+  const DETAIL: Record<L.PrintSet, string> = {
+    // hobnails in rows, an iron heel plate
+    boots: dots([-14, -8, -2, 4].flatMap((y) => [[-4, y], [0, y], [4, y]]), 1.25, '#1b1611') + '<path d="M-6 14 C -3 19, 3 19, 6 14" stroke="#1b1611" stroke-width="1.6" fill="none"/>',
+    // a brogue's punched toe-cap, and five heel nails with a gap where the sixth should be
+    brogue: dots([[-4, -20], [-1.3, -21.5], [1.3, -21.5], [4, -20]], 0.8, '#2a130d') + dots([[-4, 13], [0, 13], [4, 13], [-4, 18], [0, 18]], 1.3, '#1e0b07') + '<circle cx="4" cy="18" r="1.7" fill="none" stroke="#e8d6b4" stroke-width="0.7" stroke-dasharray="1 1"/>',
+    bare: '<path d="M-3 6 C -1 9, 2 9, 4 6" stroke="#4a3828" stroke-width="0.8" fill="none" opacity="0.7"/>',
+    // a police boot: a barred sole
+    police: '<path d="M-8 -14 L8 -14 M-8.5 -6 L8.5 -6 M-8.5 2 L8.5 2 M-7.5 10 L7.5 10 M-6.5 17 L6.5 17" stroke="#262a17" stroke-width="1.5"/>',
+    // a Peshawari chappal: the straps pressed in, the toe loop
+    chappal: '<path d="M-9 -7 L9 -3 M-9 1 L9 5" stroke="#262c3a" stroke-width="2.4"/><circle cx="0" cy="-15" r="3" fill="none" stroke="#262c3a" stroke-width="1.4"/>',
+  };
+  const print = (k: L.PrintSet, [x, y, a]: L.Print) =>
+    `<g transform="translate(${x} ${y}) rotate(${a}) scale(0.76)"><path d="${SOLE[k]}" fill="none" stroke="#c9b493" stroke-width="3.4" stroke-linejoin="round"/><path d="${SOLE[k]}" fill="${TONE[k]}" stroke="#2b2118" stroke-width="0.9"/>${DETAIL[k]}</g>`;
+  let pebbles = '';
+  for (let k = 0; k < 60; k++) {
+    const x = (k * 97) % 560, y = 70 + ((k * 53) % 350);
+    pebbles += `<ellipse cx="${x}" cy="${y}" rx="${1.5 + (k % 3)}" ry="${1 + (k % 2)}" fill="#7d6a52" opacity="0.7"/>`;
+  }
   return `<svg viewBox="0 0 560 420" xmlns="http://www.w3.org/2000/svg">
-    <defs><filter id="mudw"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter></defs>
-    <rect width="560" height="420" fill="#a08c6c"/>
-    <rect width="560" height="420" fill="#8c7a5e" filter="url(#mudw)" opacity=".5"/>
-    <path d="M0 0 L560 0 L560 40 L0 70 Z" fill="#6f6250" opacity=".6"/><text x="16" y="28" font-family="Kalam" font-size="16" fill="#efe3c8">to the bridge planks ↑</text>
-    <text x="400" y="404" font-family="Kalam" font-size="15" fill="#3a2c20">Ratta Road (to Sadr) →</text>
-    ${trail(boot, 120, 380, 22, -48, 8, -24, 'boots')}
-    ${trail(brogue, 300, 80, 40, 42, 8, 136, 'brogue')}
-    ${trail(bare, 60, 140, 60, 26, 8, 70, 'bare')}
-    ${trail(police, 470, 380, -40, -40, 8, 228, 'police')}
-    ${trail(chappal, 520, 120, -50, 30, 8, 250, 'chappal')}
+    <defs>
+      <filter id="mudw"><feTurbulence type="fractalNoise" baseFrequency=".03" numOctaves="3" seed="4"/><feDisplacementMap in="SourceGraphic" scale="14"/></filter>
+      <filter id="mudg"><feTurbulence type="fractalNoise" baseFrequency=".7" numOctaves="2" seed="7"/><feColorMatrix values="0 0 0 0 0.3  0 0 0 0 0.24  0 0 0 0 0.17  0 0 0 -1.4 1.1"/></filter>
+    </defs>
+    <rect width="560" height="420" fill="#a38f6f"/>
+    <rect width="560" height="420" fill="#8a775b" filter="url(#mudw)" opacity=".55"/>
+    <path d="M0 330 C 120 316, 200 350, 330 340 C 420 334, 500 356, 560 350 L 560 420 L 0 420 Z" fill="#7f6d55" opacity="0.4"/>
+    <path d="M60 120 C 90 110, 140 118, 150 130 C 130 140, 80 138, 60 120 Z M430 240 C 460 232, 520 236, 530 248 C 500 258, 450 256, 430 240 Z" fill="#9aa3a3" opacity="0.55"/>
+    ${pebbles}
+    <path d="M0 0 L560 0 L560 46 L0 70 Z" fill="#6d5438"/>
+    <path d="M0 12 L560 6 M0 26 L560 18 M0 40 L560 30 M0 54 L560 42 M90 2 L90 64 M230 2 L232 56 M380 2 L380 50" stroke="#3b2a1c" stroke-width="1.2" opacity="0.7"/>
+    <text x="16" y="32" font-family="Kalam" font-size="16" fill="#efe3c8">to the bridge planks ↑</text>
+    ${L.PRINT_ORDER.map((k) => `<g class="set ${k}">${L.PRINT_TRAILS[k].map((t) => print(k, t)).join('')}</g>`).join('')}
+    <rect x="386" y="394" width="170" height="22" fill="#a38f6f" opacity="0.9"/><text x="394" y="410" font-family="Kalam" font-size="15" fill="#3a2c20">Ratta Road (to Sadr) →</text>
+    <rect width="560" height="420" filter="url(#mudg)" opacity="0.35" pointer-events="none"/>
   </svg>`;
 }

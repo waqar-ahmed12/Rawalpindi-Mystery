@@ -84,6 +84,10 @@ describe('P06 footprints', () => {
   it('a wrong order breaks an overlap', () => {
     expect(P.consistentWithOverlaps(['brogue', 'boots', 'bare', 'police', 'chappal'])).toBe(false);
   });
+  it('the mud drawing really shows every overlap the solution needs', () => {
+    const drawn = P.drawnOverlaps().map((o) => o.join('>'));
+    for (const [top, under] of P.OVERLAPS) expect(drawn).toContain(`${top}>${under}`);
+  });
   it('the solution is the only order consistent with the overlaps', () => {
     const perms = (a: string[]): string[][] => (a.length <= 1 ? [a] : a.flatMap((x, i) => perms([...a.slice(0, i), ...a.slice(i + 1)]).map((p) => [x, ...p])));
     const ok = perms([...P.PRINT_SETS]).filter(P.consistentWithOverlaps);

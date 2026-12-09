@@ -106,8 +106,7 @@ export function lane(p = 'ln', era: '1933' | '1948' = '1933'): string {
   }
   // the shutters, down at this hour, and their padlock
   const sh = poly([[540, 438], [1040, 438], [1040, BASE], [540, BASE]]);
-  fac += wash(sh, '#5d3f29', 0.97);
-  let shInk = ink(sh, 1.4);
+  let shInk = inked(sh, '#5d3f29', 1.4);
   for (let x = 560; x < 1040; x += 26) shInk += ink(`M${x} 440 L${x + (r() - 0.5) * 2} ${BASE}`, 0.9, '#2a1d14', 'opacity="0.8"');
   shInk += ink('M540 452 L1040 452 M540 626 L1040 626', 1.2, '#2a1d14') + ink('M782 520 l16 0 l0 14 l-16 0 Z M786 520 q4 -10 8 0', 1.4, '#2a2520');
   facInk += shInk;

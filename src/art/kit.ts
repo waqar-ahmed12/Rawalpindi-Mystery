@@ -235,7 +235,7 @@ export function paperBase(tone = C.paper): string {
 }
 
 /* ------------------------------------------------------------ figures --- */
-export type Pose = 'stand' | 'walk' | 'stoop' | 'pull' | 'kneel' | 'sit' | 'lean';
+export type Pose = 'stand' | 'walk' | 'stoop' | 'pull' | 'kneel' | 'crouch' | 'sit' | 'lean';
 export type Dress = 'kurta' | 'kameez' | 'achkan' | 'uniform' | 'dhoti' | 'vest';
 export type Head = 'pagri' | 'turban' | 'police' | 'fez' | 'cap' | 'topi' | 'safa' | 'dupatta' | 'bare';
 
@@ -293,6 +293,11 @@ const SKEL: Record<Pose, Skel> = {
     head: [11, -73], neck: [8, -67], sh: [[-1, -63], [14, -62]], chest: [5, -55], waist: [2, -43],
     hip: [[-4, -35], [7, -35]], kn: [[-10, -3], [18, -21]], an: [[-26, -2.5], [17, -2.5]], toe: [[-31, -0.6], [24, -0.6]],
     el: [[12, -47], [22, -47]], ha: [[24, -37], [31, -36]], hem: [[-12, -17], [16, -22]],
+  },
+  crouch: {
+    head: [15, -66], neck: [11, -60], sh: [[1, -57], [15, -55]], chest: [7, -49], waist: [1, -38],
+    hip: [[-6, -27], [5, -27]], kn: [[4, -37], [13, -32]], an: [[-6, -3], [3, -3]], toe: [[0, -0.6], [9, -0.6]],
+    el: [[15, -42], [22, -40]], ha: [[23, -33], [30, -31]], hem: [[-12, -15], [12, -17]],
   },
   sit: {
     head: [2, -59], neck: [1.5, -52], sh: [[-8, -48], [10, -47.5]], chest: [1.5, -40], waist: [1, -26],
@@ -394,7 +399,9 @@ export function person(o: PersonOpts): string {
   if (o.beard && o.beard !== 'none') {
     const bc = o.beard === 'white' ? '#e9e2d2' : o.beard === 'stubble' ? shade(skin, 0.7) : '#2b211a';
     const by = o.beard === 'full' ? 6.5 : o.beard === 'white' ? 5.5 : 3.6;
-    headS += `<path d="M${f(hx - 3.6)} ${f(hy + 0.5)} Q${f(hx - 2)} ${f(hy + by + 3)} ${f(hx + 2.5)} ${f(hy + by + 2)} Q${f(hx + 6)} ${f(hy + by)} ${f(hx + 6)} ${f(hy + 2.2)} L${f(hx + 3.5)} ${f(hy + 2.6)} Q${f(hx)} ${f(hy + 2)} ${f(hx - 3.6)} ${f(hy + 0.5)} Z" fill="${bc}" stroke="${ink}" stroke-width="${sw(0.8)}" opacity="${o.beard === 'stubble' ? 0.5 : 0.96}"/>`;
+    // along the jaw to the chin and back under the mouth: the top edge sags, so it never reads as a grin
+    headS += `<path d="M${f(hx - 4.2)} ${f(hy + 0.2)} Q${f(hx - 3)} ${f(hy + by + 2)} ${f(hx + 1.5)} ${f(hy + by + 1.6)} Q${f(hx + 5.6)} ${f(hy + by)} ${f(hx + 6.2)} ${f(hy + 3)} L${f(hx + 3.8)} ${f(hy + 4.4)} Q${f(hx + 1)} ${f(hy + 4.8)} ${f(hx - 1)} ${f(hy + 3.2)} Q${f(hx - 2.8)} ${f(hy + 2)} ${f(hx - 4.2)} ${f(hy + 0.2)} Z" fill="${bc}" stroke="${ink}" stroke-width="${sw(0.8)}" opacity="${o.beard === 'stubble' ? 0.5 : 0.96}"/>`;
+    if (o.beard !== 'stubble') headS += `<path d="M${f(hx + 3)} ${f(hy + 2.7)} q1.7 -0.9 3.4 0" stroke="${bc}" stroke-width="1.5" fill="none" stroke-linecap="round"/>`;
   } else {
     headS += `<path d="M${f(hx + 3)} ${f(hy + 3.4)} q1.4 0.5 2.4 -0.2" stroke="${ink}" stroke-width="${sw(0.8)}" fill="none" opacity="0.7"/>`;
   }

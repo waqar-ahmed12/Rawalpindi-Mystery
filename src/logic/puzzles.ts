@@ -104,6 +104,39 @@ export function checkPrintOrder(order: string[]): { correct: boolean; rightPlace
   return { correct: rightPlaces === PRINT_ORDER.length && order.length === PRINT_ORDER.length, rightPlaces };
 }
 
+/** One print in the mud drawing: x, y on a 560 x 420 card, heading in degrees (0 = toe up the page). */
+export type Print = [number, number, number];
+const along = (pts: [number, number][], a: number): Print[] => pts.map(([x, y]) => [x, y, a]);
+
+/** Where each set's prints lie. The drawing puts the sets down oldest first, so a newer print covers an older one where they cross. */
+export const PRINT_TRAILS: Record<PrintSet, Print[]> = {
+  // Jagat's boots, up from the bank onto the planks
+  boots: along([[104, 389], [139, 352], [150, 303], [185, 267], [195, 217], [230, 181], [241, 132], [276, 95]], 30),
+  // the city shoe comes off the bridge, its first step on Jagat's last, and away towards Ratta Road
+  brogue: along([[281, 99], [304, 140], [338, 171], [347, 216], [381, 248], [391, 293], [425, 324], [434, 369], [468, 401]], 150),
+  // the men coming down for wazu at first light, across from the left; the last one treads on the city shoe
+  bare: along([[40, 251], [83, 265], [126, 251], [170, 265], [213, 251], [256, 265], [300, 251], [343, 265], [386, 252]], 90),
+  // two constables up from the road, over the city shoe and the bare feet
+  police: [
+    ...along([[508, 394], [480, 355], [436, 339], [396, 297], [364, 285], [336, 247], [292, 231], [264, 192]], -53),
+    ...along([[484, 404], [456, 372], [412, 356], [384, 318], [340, 303], [305, 255], [268, 250]], -53),
+  ],
+  // chappals, last of all, one of them on a constable's print
+  chappal: along([[550, 157], [502, 153], [462, 177], [414, 173], [374, 197], [326, 193], [297, 235], [238, 213]], -100),
+};
+
+/** Which sets visibly cross in the drawing, as [newer on top, older underneath]: centres closer than a print is wide. */
+export function drawnOverlaps(reach = 14): [PrintSet, PrintSet][] {
+  const out: [PrintSet, PrintSet][] = [];
+  PRINT_ORDER.forEach((newer, i) =>
+    PRINT_ORDER.slice(0, i).forEach((older) => {
+      const crosses = PRINT_TRAILS[newer].some(([x, y]) => PRINT_TRAILS[older].some(([u, v]) => Math.hypot(x - u, y - v) < reach));
+      if (crosses) out.push([newer, older]);
+    }),
+  );
+  return out;
+}
+
 /** Is a proposed order consistent with every overlap the player can see? */
 export function consistentWithOverlaps(order: string[]): boolean {
   return OVERLAPS.every(([top, under]) => order.indexOf(top) > order.indexOf(under));

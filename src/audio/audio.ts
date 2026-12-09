@@ -4,21 +4,27 @@
  * words appear on screen. The azaan and kirtan are shown as captions and are
  * listed in ART_TODO.md for real field recordings later.
  */
-import * as Tone from 'tone';
+import type * as ToneNS from 'tone';
 import { settings, onSettings } from '../core/settings';
 
 let ready = false;
-let failed = false;
-let music: Tone.Volume, amb: Tone.Volume, sfx: Tone.Volume, reverb: Tone.Reverb;
+/** Tone.js is loaded on the first click: browsers refuse sound before one anyway, and the first load stays light. */
+let Tone: typeof ToneNS;
+let starting: Promise<void> | null = null;
+let music: ToneNS.Volume, amb: ToneNS.Volume, sfx: ToneNS.Volume, reverb: ToneNS.Reverb;
 let ambNodes: { stop: () => void } | null = null;
 let ambName = '';
 let musicPart: { stop: () => void } | null = null;
 
 const db = (v: number) => (v <= 0.001 ? -Infinity : 20 * Math.log10(v));
 
-export async function unlockAudio() {
-  if (ready || failed) return;
+export function unlockAudio(): Promise<void> {
+  return (starting ??= start());
+}
+
+async function start() {
   try {
+    Tone = await import('tone');
     await Tone.start();
     reverb = new Tone.Reverb({ decay: 3.2, wet: 0.28 }).toDestination();
     music = new Tone.Volume(db(settings().music) - 6).connect(reverb);
@@ -32,7 +38,7 @@ export async function unlockAudio() {
     ready = true;
     if (ambName) setAmbience(ambName, true);
   } catch {
-    failed = true;
+    /* no sound on this browser; the game plays silently */
   }
 }
 
@@ -52,7 +58,7 @@ export function setAmbience(name: string, force = false) {
   }
 }
 
-function fadeOutAll(nodes: Tone.ToneAudioNode[], gain: Tone.Gain, extra: () => void = () => {}) {
+function fadeOutAll(nodes: ToneNS.ToneAudioNode[], gain: ToneNS.Gain, extra: () => void = () => {}) {
   return {
     stop: () => {
       gain.gain.rampTo(0, 1.2);

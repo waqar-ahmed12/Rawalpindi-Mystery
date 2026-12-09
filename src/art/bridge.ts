@@ -84,7 +84,7 @@ export function bridge(p = 'br'): string {
   /* ---- the near bank: mud, reeds, the footprints ---- */
   let bank = '', bankInk = '';
   bank += fill('M-60 618 C 200 608, 400 640, 600 632 C 900 622, 1200 640, 1660 612 L 1660 960 L -60 960 Z', '#9f8a6c');
-  bank += fill('M-60 680 C 120 668, 300 690, 440 684 L 440 960 L -60 960 Z', '#86735a', 0.7);
+  bank += fill('M-60 680 C 120 668, 300 690, 430 690 C 480 740, 470 860, 430 960 L -60 960 Z', '#86735a', 0.7);
   bank += fill('M1460 900 C 1480 820, 1520 740, 1600 660 L 1680 660 L 1680 960 L 1440 960 Z', '#b29a76', 0.8); // the path up to Ratta Road
   for (let k = 0; k < 9; k++) {
     const x = 120 + k * 30 + (k % 2) * 8, y = 770 + (k % 2 ? 0 : 16) - k * 6;
@@ -109,7 +109,7 @@ export function bridge(p = 'br'): string {
   const people =
     person({ x: 300, y: 640, h: 196, head: 'police', dress: 'uniform', top: C.khaki, face: 1 }) +
     person({ x: 352, y: 646, h: 192, head: 'police', dress: 'uniform', top: '#9c8a62', face: 1, extra: '<path d="M16 -48 L26 2" stroke="#5a4330" stroke-width="2.4"/>' }) +
-    person({ x: 936, y: 792, h: 232, pose: 'kneel', head: 'fez', dress: 'achkan', top: '#7c7f86', bottom: '#e8e1d0', beard: 'short', face: -1, feet: 'chappal' }) +
+    person({ x: 924, y: 794, h: 236, pose: 'crouch', head: 'fez', dress: 'achkan', top: '#7c7f86', bottom: '#e8e1d0', beard: 'short', face: -1, feet: 'chappal' }) +
     person({ x: 1136, y: 792, h: 318, head: 'police', dress: 'uniform', top: C.khaki, face: -1, extra: '<path d="M14 -50 L26 2" stroke="#5a4330" stroke-width="2.6"/>' }) +
     person({ x: 1330, y: 800, h: 246, pose: 'stoop', head: 'safa', top: '#e6dfcd', bottom: '#d9d0bb', beard: 'white', face: -1, old: true });
   const bundles = wash('M1370 800 C 1360 770, 1420 760, 1440 790 C 1450 806, 1380 812, 1370 800 Z M1236 800 C 1230 784, 1280 776, 1296 796 C 1300 808, 1244 812, 1236 800 Z', '#d4cbb6', 0.95) +
