@@ -1,5 +1,5 @@
 {
-  "_help": "Scenes, hotspots and dialogue for the Phase 1 slice. Speakers: narr = old Karam narrating (handwriting), think = young Karam's thoughts, or a person id from people.json. Conditions: 'flag:x', 'clue:x', 'solved:p04', 'place:x', prefix '!' to negate; a list means all must hold. Hotspot boxes are x,y,w,h on a 1600x900 scene.",
+  "_help": "Scenes, hotspots and dialogue for the Phase 1 slice. Steps: say (with text), clue, place, meet, set, lori, music, chapter, card, map, puzzle, goto, if (with then/else), end. Speakers: narr = old Karam narrating (handwriting), think = young Karam's thoughts, or a person id from people.json. Conditions: 'flag:x', 'clue:x', 'solved:p04', 'place:x', prefix '!' to negate; a list means all must hold. Hotspot boxes are x,y,w,h on a 1600x900 scene. 'after' holds the lines that run once a puzzle is solved.",
   "start": "prologue",
   "scenes": {
     "prologue": {
@@ -22,7 +22,8 @@
         { "say": "karamOld", "text": "If it's my map, I can show you where I'm from without looking at the corner." },
         { "say": "noor", "text": "Go on, then. Show me." },
         { "meet": "noor" },
-        { "map": { "mode": "findTanch" } }
+        { "map": { "mode": "findTanch" } },
+        { "goto": "prologueAfter" }
       ],
       "hotspots": []
     },
@@ -225,12 +226,29 @@
       ]
     }
   },
-  "afterRegister": [
-    { "say": "think", "text": "Twelve volumes. Four spoiled by water. The bridge of planks, the dark night before the new moon, when the mail train whistles." },
-    { "say": "think", "text": "It was a letter about books, and it wasn't about books at all." },
-    { "say": "karam", "text": "M—Massey Gate." },
-    { "place": "massey" },
-    { "say": "narr", "text": "I went to Massey Gate that afternoon. But first I walked back down Tanch Road, and told his mother." },
-    { "end": "slice" }
-  ]
+  "after": {
+    "p04": [
+      { "say": "think", "text": "Blisters where a uniform sits tight, and nowhere else. A round dent that iron made. And not one graze on him, though the doctor says the river carried him here." },
+      { "if": ["clue:clue-garden-locked", "clue:clue-chowkidar", "clue:clue-pagri-bolt"], "then": [
+        { "say": "think", "text": "Then where did he go into the water? I've heard enough to put it to my map." }
+      ], "else": [
+        { "say": "think", "text": "Then where did he go into the water? Ask the people who watch this river, and look hard at the bridge itself." }
+      ] }
+    ],
+    "p05": [
+      { "say": "think", "text": "The bridge itself. Not the ford, not the garden steps, not the market wall. He went over these railings, where his pagri caught on the bolt." },
+      { "say": "think", "text": "Nobody slips off a bridge while bathing." }
+    ],
+    "p06": [
+      { "say": "think", "text": "A man in city shoes stood here after Jagat and before the bathers, then walked off towards Sadr. One heel nail missing. I'd know that print again." }
+    ],
+    "p03": [
+      { "say": "think", "text": "Twelve volumes. Four spoiled by water. The bridge of planks, the dark night before the new moon, when the mail train whistles." },
+      { "say": "think", "text": "It was a letter about books, and it wasn't about books at all." },
+      { "say": "karam", "text": "M—Massey Gate." },
+      { "place": "massey" },
+      { "say": "narr", "text": "I went to Massey Gate that afternoon. But first I walked back down Tanch Road, and told his mother." },
+      { "end": "slice" }
+    ]
+  }
 }

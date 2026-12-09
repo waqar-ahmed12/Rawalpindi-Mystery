@@ -26,11 +26,9 @@ export class Dialogue {
     const pid = who === 'think' ? 'think' : who;
     const name = kind === 'narr' ? '' : kind === 'think' ? 'Karam (thinking)' : PEOPLE[who]?.name ?? who;
     const textEl = h('div.text');
-    this.box.append(
-      showPortrait ? h('div.portrait', { html: portrait(pid, pid + Math.random().toString(36).slice(2, 6)) }) : null,
-      h('div.body', {}, name ? h('div.who', {}, name) : null, textEl),
-      h('div.more', {}, 'click ▸'),
-    );
+    // DOM append() would print a null as the text "null", so the portrait is added only when there is one
+    if (showPortrait) this.box.append(h('div.portrait', { html: portrait(pid, pid + Math.random().toString(36).slice(2, 6)) }));
+    this.box.append(h('div.body', {}, name ? h('div.who', {}, name) : null, textEl), h('div.more', {}, 'click ▸'));
     this.el.classList.add('on');
     await this.type(textEl, text);
     this.box.classList.add('done');

@@ -26,8 +26,8 @@ export function openMenu(store: Store, overlay: HTMLElement, onLoad: (s: GameSta
       if (t === 'save') {
         const metas = listSaves();
         const names: Record<Slot, string> = { auto: 'Autosave', 1: 'Slot 1', 2: 'Slot 2', 3: 'Slot 3' } as any;
+        if (!isPersistent()) content.append(h('p.hand', {}, 'This browser is not letting the game store saves, so saves last only until you close the page.'));
         content.append(
-          isPersistent() ? null : h('p.hand', {}, 'This browser is not letting the game store saves, so saves last only until you close the page.'),
           h('div.slots', {}, (['auto', '1', '2', '3'] as Slot[]).map((slot, i) => {
             const m = metas[i];
             return h('div.slotrow', {},
@@ -41,7 +41,7 @@ export function openMenu(store: Store, overlay: HTMLElement, onLoad: (s: GameSta
         );
       } else if (t === 'settings') {
         const st = settings();
-        const seg = (key: keyof typeof st, opts: [any, string][]) => h('div.seg', {}, opts.map(([v, l]) => h('button' + (st[key] === v ? '.on' : ''), { onclick: () => { updateSettings({ [key]: v } as any); show('settings'); } }, l)));
+        const seg = (key: keyof typeof st, opts: [any, string][]) => h('div.seg', {}, opts.map(([v, l]) => h((st[key] === v ? 'button.on' : 'button') as 'button', { onclick: () => { updateSettings({ [key]: v } as any); show('settings'); } }, l)));
         const range = (key: 'music' | 'ambience' | 'effects') => h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: st[key], oninput: (e: any) => updateSettings({ [key]: Number(e.target.value) } as any) });
         content.append(h('div.set', {},
           h('label', {}, 'Text size'), seg('textSize', [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large'], ['xlarge', 'Very large']]),

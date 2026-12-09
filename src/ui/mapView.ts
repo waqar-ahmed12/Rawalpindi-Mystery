@@ -17,7 +17,7 @@ import { settings } from '../core/settings';
 
 type PlaceId = keyof typeof places;
 const PLACES = places as Record<string, any>;
-const ROUTES = routes as Record<string, { points: Pt[] }>;
+const ROUTES = routes as unknown as Record<string, { points: Pt[] }>;
 
 interface Pyramid {
   tileSize: number;
@@ -80,13 +80,15 @@ export class MapView {
       this.canvas,
       h('div.map-folds'),
       this.banner,
-      h('div.map-zoom', zoomIn, zoomOut),
+      h('div.map-zoom', {}, zoomIn, zoomOut),
       close,
       this.tip,
       this.card,
-      h('div.map-credit.print', 'Survey of India · Rāwalpindi Guide Map · 1929 · 3 inches to a mile · John R. Borchert Map Library, University of Minnesota'),
+      h('div.map-credit.print', {}, 'Survey of India · Rāwalpindi Guide Map · 1929 · 3 inches to a mile · John R. Borchert Map Library, University of Minnesota'),
     );
     this.bind();
+    // the ink shows the store (places, roads walked, clues, time), so redraw when it changes
+    store.subscribe(() => (this.dirty = true));
     fetch(this.base + 'pyramid.json')
       .then((r) => r.json())
       .then((p: Pyramid) => {
@@ -111,7 +113,8 @@ export class MapView {
   open(opts: MapOpenOpts): Promise<MapResult> {
     this.mode = opts;
     this.el.style.display = 'block';
-    this.el.classList.toggle('closable', opts.mode === 'browse');
+    // only the tutorial must be finished; a walk or a puzzle can be put aside
+    this.el.classList.toggle('closable', opts.mode !== 'findTanch');
     this.card.style.display = 'none';
     this.resize();
     const s = this.store.state;
@@ -121,7 +124,17 @@ export class MapView {
     if (opts.focus) this.cam = { x: opts.focus[0], y: opts.focus[1], z: opts.focus[2] };
     else if (opts.mode === 'findTanch') this.cam = { x: 3000, y: 2200, z: fit * 1.35 };
     else if (opts.mode === 'entryPoint') this.cam = { x: 3090, y: 1700, z: 0.62 };
-    else if (here) this.cam = { x: (here.x + 3100) / 2, y: (here.y + 2300) / 2, z: Math.max(fit * 2.2, 0.32) };
+    else if (this.knownPlaces().length) {
+      // frame every place Karam knows, with room for the banner and the place cards
+      const ps = this.knownPlaces().map((id) => PLACES[id]);
+      const xs = ps.map((p) => p.x);
+      const ys = ps.map((p) => p.y);
+      const H = this.canvas.clientHeight || 900;
+      const w = Math.max(...xs) - Math.min(...xs) + 900;
+      const hh = Math.max(...ys) - Math.min(...ys) + 700;
+      const z = Math.max(this.minZ(), Math.min(0.9, W / w, (H - 120) / hh));
+      this.cam = { x: (Math.max(...xs) + Math.min(...xs)) / 2, y: (Math.max(...ys) + Math.min(...ys)) / 2 - 50 / z, z };
+    } else if (here) this.cam = { x: (here.x + 3100) / 2, y: (here.y + 2300) / 2, z: Math.max(fit * 2.2, 0.32) };
     this.target = null;
     const tips: Record<string, string> = {
       findTanch: 'Find where you were born. Drag to move the map, scroll to zoom, then click the printed word.',
@@ -132,12 +145,21 @@ export class MapView {
     this.banner.innerHTML = '';
     this.banner.append(h('span', {}, tips[opts.mode]), h('span.time', {}, `${s.dayLabel} · ${formatTime(s.time)}`));
     this.dirty = true;
+    cancelAnimationFrame(this.raf);
     this.loop();
     return new Promise((res) => (this.resolve = res));
   }
 
+  /** Hide without a result (title screen, debug jumps). */
+  close() {
+    this.el.style.display = 'none';
+    cancelAnimationFrame(this.raf);
+    this.resolve = null;
+    this.walking = null;
+  }
+
   private finish(r: MapResult) {
-    if (r.kind === 'closed' && this.mode.mode !== 'browse') return;
+    if (r.kind === 'closed' && this.mode.mode === 'findTanch') return;
     this.el.style.display = 'none';
     cancelAnimationFrame(this.raf);
     const res = this.resolve;
@@ -623,7 +645,7 @@ export class MapView {
       const sp = this.toScreen(3062, 1985);
       ctx.fillStyle = '#7a2a1e';
       ctx.font = `${fontPx * 0.9}px Kalam, cursive`;
-      ctx.fillText('He went in here, ~3:25?', sp.x - 20, sp.y + 46);
+      ctx.fillText('He went in here.', sp.x - 20, sp.y + 46); // the time (~3:25) is only worked out in P13
     }
     // entry-point marks (pencil)
     if (this.mode.mode === 'entryPoint') {

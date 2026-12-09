@@ -106,7 +106,7 @@ export interface FigureOpts {
   y: number; // ground line
   h: number; // standing height in px
   pose?: 'stand' | 'sit' | 'kneel' | 'stoop';
-  head?: 'pagri' | 'dupatta' | 'police' | 'fez' | 'cap' | 'safa' | 'bare';
+  head?: 'pagri' | 'turban' | 'dupatta' | 'police' | 'fez' | 'cap' | 'safa' | 'bare';
   top?: string; // kurta / shirt colour
   bottom?: string;
   face?: 1 | -1; // facing right (1) or left (-1)
@@ -151,6 +151,12 @@ export function figure(p: string, o: FigureOpts): string {
     case 'pagri':
       head = `<path d="M${hx - 9} ${hy - 2} Q${hx - 10} ${hy - 15} ${hx} ${hy - 16} Q${hx + 10} ${hy - 15} ${hx + 9} ${hy - 2} Q${hx} ${hy - 6} ${hx - 9} ${hy - 2} Z" fill="${C.white}" stroke="${ink}" stroke-width="0.8"/>
               <path d="M${hx + 2} ${hy - 16} q4 -6 9 -7 q-2 5 -6 9" fill="${C.white}" stroke="${ink}" stroke-width="0.7"/>`;
+      break;
+    case 'turban':
+      // a big wrapped turban with its tail (shamla) hanging behind, as the chowkidar wears it
+      head = `<path d="M${hx - 11} ${hy - 1} Q${hx - 13} ${hy - 18} ${hx} ${hy - 19} Q${hx + 13} ${hy - 18} ${hx + 11} ${hy - 1} Q${hx} ${hy - 5} ${hx - 11} ${hy - 1} Z" fill="#c8a86a" stroke="${ink}" stroke-width="0.8"/>
+              <path d="M${hx - 10} ${hy - 7} Q${hx} ${hy - 12} ${hx + 10} ${hy - 7} M${hx - 8} ${hy - 13} Q${hx} ${hy - 17} ${hx + 8} ${hy - 13}" stroke="${ink}" stroke-width="0.6" fill="none" opacity="0.55"/>
+              <path d="M${hx - 10} ${hy - 2} q-5 9 -2 20" stroke="#c8a86a" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
       break;
     case 'police':
       head = `<path d="M${hx - 9} ${hy - 2} Q${hx - 10} ${hy - 15} ${hx} ${hy - 16} Q${hx + 10} ${hy - 15} ${hx + 9} ${hy - 2} Z" fill="${C.red}" stroke="${ink}" stroke-width="0.8"/>

@@ -5,6 +5,7 @@
  */
 import { h, sleep } from '../core/dom';
 import type { Store } from '../core/store';
+import type { MapView } from './mapView';
 import register from '../content/register.json';
 import * as L from '../logic/puzzles';
 import { sfxPlay } from '../audio/audio';
@@ -325,6 +326,42 @@ export function bodyPuzzle(store: Store, overlay: HTMLElement): Promise<boolean>
     if (L.bodyFullyExamined([...seen])) showQuestions();
     hintWidget(store, 'p04', root);
   });
+}
+
+/* =============================================================== P05 ===== */
+/** Why each wrong mark can't be it; every reason comes from a clue gained at the bridge. */
+const NOT_HERE: Record<L.EntryPoint, string> = {
+  A: "Not the Redoubt ford. That's knee-deep water over stones. Anything that came down through it would be scraped raw, and there isn't a graze on him.",
+  B: "Not the garden steps. The Sardar's gate is locked at night and the mali sleeps across it. Baba Fazlu is sure nobody went down.",
+  C: 'Not the Ganj Mandi wall. Chaudhri Rehmat sat on it all night and saw nothing go into the water but rain and flowers.',
+  D: '',
+};
+
+/** P05 is played on the map itself: pick one of four pencil marks on the Lei. */
+export async function currentPuzzle(store: Store, map: MapView, think: (text: string) => Promise<void>): Promise<boolean> {
+  const host = h('div.map-hints');
+  map.el.append(host);
+  hintWidget(store, 'p05', host);
+  let solved = false;
+  await map.open({
+    mode: 'entryPoint',
+    onEntryPick: async (p) => {
+      store.dispatch({ type: 'attempt', puzzle: 'p05' });
+      if (L.checkEntryPoint(p)) {
+        solved = true;
+        store.dispatch({ type: 'solve', puzzle: 'p05', data: p });
+        store.dispatch({ type: 'addClue', id: 'clue-entered-bridge' });
+        sfxPlay('stamp');
+        await sleep(1100);
+        return true;
+      }
+      sfxPlay('wrong');
+      await think(NOT_HERE[p]);
+      return false;
+    },
+  });
+  host.remove();
+  return solved;
 }
 
 /* =============================================================== P06 ===== */
