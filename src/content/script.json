@@ -1,5 +1,5 @@
 {
-  "_help": "Scenes, hotspots and dialogue for the Phase 1 slice. Steps: say (with text), clue, place, meet, set, lori, music, chapter, card, map, puzzle, goto, if (with then/else), end. Speakers: narr = old Karam narrating (handwriting), think = young Karam's thoughts, or a person id from people.json. Conditions: 'flag:x', 'clue:x', 'solved:p04', 'place:x', prefix '!' to negate; a list means all must hold. Hotspot boxes are x,y,w,h on a 1600x900 scene. 'after' holds the lines that run once a puzzle is solved.",
+  "_help": "Scenes, hotspots and dialogue for the Phase 1 slice. Steps: say (with text), clue, place, meet, set, lori, music, chapter, card, map, puzzle, goto, if (with then/else), end. Speakers: narr = old Karam narrating (handwriting), think = young Karam's thoughts, or a person id from people.json. Conditions: 'flag:x', 'clue:x', 'solved:p04', 'place:x', prefix '!' to negate; a list means all must hold. Hotspot boxes are x,y,w,h on a 1600x900 scene. 'after' holds the lines that run once a puzzle is solved. Every say and card has English in text/title/sub and Apni Boli in 'ab' (cards: ab:{title,sub}); an optional 'id' marks lines whose Pothohari needs checking.",
   "start": "prologue",
   "scenes": {
     "prologue": {
@@ -8,22 +8,116 @@
       "era": "1948",
       "ambience": "bazaar",
       "onEnter": [
-        { "chapter": { "id": "prologue", "era": "1948", "day": "Spring, 1948", "time": 510 } },
-        { "card": { "title": "The Silent City", "sub": "Rawalpindi · spring, 1948" } },
-        { "say": "narr", "text": "Spring, 1948. The same lane by the old post office, the same mat. The sign above it was painted in three scripts once. Last year somebody whitewashed the Gurmukhi. You can still read it when the light is low." },
-        { "say": "noor", "text": "Munshi ji? Are you Munshi Karam Ilahi?" },
-        { "say": "karamOld", "text": "Depends who's asking, and what they want written." },
-        { "say": "noor", "text": "Nothing written. Something read. This was in the wall of our house, behind a loose brick." },
-        { "say": "narr", "text": "She unfolded it on my mat the way you open a letter from a dead man: slowly, and not quite touching it. Survey of India. Rawalpindi Guide Map. Cloth-backed, foxed at the folds, and covered in my ink." },
-        { "say": "noor", "text": "Your name is in the corner. And all these circles and words. Is it yours?" },
-        { "say": "karamOld", "text": "Where is your house, beti?" },
-        { "say": "noor", "text": "Tanch. They gave it to us when we came from Jalandhar. The old lady's house, the one with the well right outside the door." },
-        { "say": "narr", "text": "Masi Harnam's house." },
-        { "say": "karamOld", "text": "If it's my map, I can show you where I'm from without looking at the corner." },
-        { "say": "noor", "text": "Go on, then. Show me." },
-        { "meet": "noor" },
-        { "map": { "mode": "findTanch" } },
-        { "goto": "prologueAfter" }
+        {
+          "chapter": {
+            "id": "prologue",
+            "era": "1948",
+            "day": "Spring, 1948",
+            "time": 510
+          }
+        },
+        {
+          "card": {
+            "title": "The Silent City",
+            "sub": "Rawalpindi · spring, 1948",
+            "ab": {
+              "title": "Chann Tanch Da",
+              "sub": "Rawalpindi · bahaar, 1948"
+            }
+          }
+        },
+        {
+          "say": "narr",
+          "text": "Spring, 1948. The same lane by the old post office. The same mat. My sign was painted in three scripts once. Last autumn somebody whitewashed the Gurmukhi. When the light is low, you can still read it through the lime.",
+          "ab": "Bahaar, 1948. Wohi purane daakkhaane wali gali, wohi chatai. Mera board kabhi teen khatton mein likha tha. Pichhli khizaan mein kisi ne Gurmukhi par safedi pher di. Roshni dheemi ho to choone ke neeche se ab bhi parhi jaati hai."
+        },
+        {
+          "say": "noor",
+          "text": "Munshi ji? Are you Munshi Karam Ilahi?",
+          "ab": "Munshi ji? Tusi Munshi Karam Ilahi o?",
+          "id": "pro-1"
+        },
+        {
+          "say": "karamOld",
+          "text": "Depends who's asking, and what they want written.",
+          "ab": "Pehlaan eh dasso: puchh kaun reha ae, te likhwauna ki ae.",
+          "id": "pro-2"
+        },
+        {
+          "say": "noor",
+          "text": "I'm Noor. Nothing to write. Something to read. This was in the wall of our house, behind a loose brick.",
+          "ab": "Main Noor aan. Likhwauna kujh nahin, parhwauna ae. Eh saade ghar di kandh vich si, ikk dhilli itt de pichhe.",
+          "id": "pro-3"
+        },
+        {
+          "say": "narr",
+          "text": "She unfolded it on my mat the way you open a letter from a dead man: slowly, and not quite touching it. Survey of India. Rawalpindi Guide Map. Cloth-backed, foxed at the folds, and covered in my ink.",
+          "ab": "Usne meri chatai par use yun khola jaise kisi marhoom ka khatt kholte hain: aahista, aur ungliyon ke pooron se bhi bach bach kar. Survey of India. Rawalpindi Guide Map. Kapre ki pusht, tahon par peele dhabbe, aur har taraf meri siyahi."
+        },
+        {
+          "say": "noor",
+          "text": "Your name's in the corner. And all these circles and words. Is it yours?",
+          "ab": "Kone vich tuhada naa likhya ae. Te eh saare gol daire, eh lafz. Eh tuhada ae?",
+          "id": "pro-4"
+        },
+        {
+          "say": "noor",
+          "text": "There were papers with it, wrapped in oilcloth. In letters I can't read. Sikh letters.",
+          "ab": "Naal kujh kaagaz vi san, momjaame vich lapete hoye. Ajehe akkhar jo mainu parhne nahin aunde. Sikhaan wale akkhar.",
+          "id": "pro-5"
+        },
+        {
+          "say": "karamOld",
+          "text": "Gurmukhi.",
+          "ab": "Gurmukhi.",
+          "id": "pro-6"
+        },
+        {
+          "say": "noor",
+          "text": "Ammi says burn them. She says papers like that bring trouble. I said I'd ask the man whose name is on the map first.",
+          "ab": "Ammi aakhdi ae, saarh deo. Aakhdi ae ajehe kaagaz musibat liaunde ne. Main aakhya, pehlaan us bande nu puchh lavaan jihda naa naqshe te ae.",
+          "id": "pro-7"
+        },
+        {
+          "say": "karamOld",
+          "text": "Where is your house, beti?",
+          "ab": "Tera ghar kithe ae, dhiye?",
+          "id": "pro-8"
+        },
+        {
+          "say": "noor",
+          "text": "Tanch. They gave it to us when we came from Jalandhar. The old lady's house, the one with the well outside the door.",
+          "ab": "Tanch. Jalandharon aaye taan saanu eh alaat hoya. Ikk buddhi maai da ghar si, jihde boohe de baahar khooh ae.",
+          "id": "pro-9"
+        },
+        {
+          "say": "narr",
+          "text": "Masi Harnam's house.",
+          "ab": "Masi Harnam ka ghar."
+        },
+        {
+          "say": "karamOld",
+          "text": "If it's my map, I can show you where I'm from without looking at the corner.",
+          "ab": "Je naqsha mera ae, taan main kona vekhe bina dass sakda aan ke main kithon aan.",
+          "id": "pro-10"
+        },
+        {
+          "say": "noor",
+          "text": "Go on, then. Show me.",
+          "ab": "Achha? Taan dasso fer.",
+          "id": "pro-11"
+        },
+        {
+          "meet": "noor"
+        },
+        {
+          "map": {
+            "mode": "findTanch"
+          }
+        },
+        {
+          "goto": "prologueAfter"
+        }
       ],
       "hotspots": []
     },
@@ -33,10 +127,26 @@
       "era": "1948",
       "ambience": "bazaar",
       "onEnter": [
-        { "say": "narr", "text": "I wrote one word beside it, the way I had fifteen years before. Ghar." },
-        { "say": "noor", "text": "Ghar. Home. Everybody here says that word as if it's heavy." },
-        { "say": "karamOld", "text": "It is heavy. Sit down, Noor. It's a long story, and it starts in the rain." },
-        { "goto": "tanch" }
+        {
+          "say": "narr",
+          "text": "I wrote one word beside it, the way I had fifteen years before. Ghar.",
+          "ab": "Maine uske paas ek lafz likha, bilkul waise jaise pandrah baras pehle likha tha. Ghar."
+        },
+        {
+          "say": "noor",
+          "text": "Ghar. Home. Everyone here says that word as if it's heavy.",
+          "ab": "Ghar. Ethe har koi eh lafz inj bolda ae jiven bhaara hove.",
+          "id": "pro-12"
+        },
+        {
+          "say": "karamOld",
+          "text": "It is heavy. Sit down, Noor. It's a long story, and it starts in the rain.",
+          "ab": "Bhaara hi ae. Bah ja, Noor. Lammi gall ae, te meenh ton shuru hundi ae.",
+          "id": "pro-13"
+        },
+        {
+          "goto": "tanch"
+        }
       ],
       "hotspots": []
     },
@@ -46,52 +156,237 @@
       "era": "1933",
       "ambience": "village",
       "onEnterFirst": [
-        { "chapter": { "id": "ch1", "era": "1933", "day": "Friday, 21 July 1933", "time": 275 } },
-        { "card": { "title": "I. Friday", "sub": "Tanch · 21 July 1933 · before the azaan" } },
-        { "place": "tanch" },
-        { "meet": "karam" },
-        { "say": "narr", "text": "Tanch, before the azaan. The kiln had been banked for the night and was still breathing smoke. Masi Harnam was at the well, as she was every morning since her son joined the lines, because she did not sleep after that." },
-        { "music": "lori" },
-        { "say": "think", "text": "She's humming. The lori she sang to Jagat, and to me when my own mother was at the kiln." },
-        { "lori": "v1" }, { "lori": "v2" }, { "lori": "v3" }
+        {
+          "chapter": {
+            "id": "ch1",
+            "era": "1933",
+            "day": "Friday, 21 July 1933",
+            "time": 275
+          }
+        },
+        {
+          "card": {
+            "title": "I. Friday",
+            "sub": "Tanch · 21 July 1933 · before the azaan",
+            "ab": {
+              "title": "I. Juma",
+              "sub": "Tanch · 21 July 1933 · azaan ton pehlaan"
+            }
+          }
+        },
+        {
+          "place": "tanch"
+        },
+        {
+          "meet": "karam"
+        },
+        {
+          "say": "narr",
+          "text": "Tanch, before the azaan. The kiln had been banked for the night and was still breathing smoke. Masi Harnam was at the well, as she had been every morning since her son joined the lines. She said the water was sweeter before the sun touched it. I think she had stopped sleeping.",
+          "ab": "Tanch, azaan se pehle. Bhatta raat bhar ke liye dhaanp diya gaya tha, magar dhuaan ab bhi saans ki tarah nikal raha tha. Masi Harnam kunwein par thi, jaise har subah hoti thi jab se uska beta paltan mein gaya tha. Kehti thi, dhoop chhoone se pehle paani meetha hota hai. Mera khayal hai woh soti hi nahin thi."
+        },
+        {
+          "music": "lori"
+        },
+        {
+          "say": "think",
+          "text": "She's humming. The lori she sang to Jagat, and to me when my own mother was at the kiln.",
+          "ab": "Gunguna rahi hain. Wohi lori jo Jagat ko sunaati theen, aur mujhe bhi, jab meri amma bhatte par hoti theen."
+        },
+        {
+          "lori": "v1"
+        },
+        {
+          "lori": "v2"
+        },
+        {
+          "lori": "v3"
+        }
       ],
       "hotspots": [
-        { "id": "masi", "label": "Masi Harnam", "x": 905, "y": 455, "w": 150, "h": 270, "do": [
-          { "if": "!flag:talkedMasi", "then": [
-            { "meet": "masi" },
-            { "say": "masi", "text": "Karam? You're early. Or I'm late. I've drawn the water twice already and forgotten I did it." },
-            { "say": "karam", "text": "Sat Sri Akal, Masi. Did he come?" },
-            { "say": "masi", "text": "Jagat? Thursday night, he said. Thursday night with his pay, and he'd mend the roof before the rains finished it. The rains have nearly finished it." },
-            { "clue": "clue-thursday" },
-            { "say": "masi", "text": "He'll come. Soldiers don't own their own feet. Go, go, your letters are waiting. And Karam—" },
-            { "say": "karam", "text": "Ji, Masi?" },
-            { "say": "masi", "text": "If you see him at the lines, tell him his mother wants a letter. He reads the Guru's letters like a granthi. But the angrezi he never learned to write, so he can't even send me an excuse in English." },
-            { "clue": "clue-no-english" },
-            { "set": "talkedMasi" }
-          ], "else": [
-            { "say": "masi", "text": "Go on. And eat something on the way. Ram Lal's jalebis are not food, whatever he tells you." }
-          ] }
-        ] },
-        { "id": "well", "label": "The well", "x": 1080, "y": 520, "w": 230, "h": 230, "do": [
-          { "say": "think", "text": "Tanch's well. Brick-lined, the only lined well this side of the hospital; the Survey men even put it on their map as a little blue dot. The rope is new. Jagat bought it last winter with his first pay and made a speech about it." }
-        ] },
-        { "id": "kiln", "label": "The kiln", "x": 120, "y": 120, "w": 230, "h": 470, "do": [
-          { "say": "think", "text": "Abba fired bricks in that kiln for thirty years. His forearms were a map of it." },
-          { "say": "think", "text": "He used to say: \"Sickness marks you everywhere. Fire marks only where it touches, and burns worst where the cloth holds the sweat.\" He said it about the stokers' burns. I didn't know then that I'd need it." },
-          { "clue": "clue-father-saying" }
-        ] },
-        { "id": "kite", "label": "Jagat's kite", "x": 380, "y": 640, "w": 330, "h": 170, "do": [
-          { "say": "think", "text": "Jagat's kite on the charpai. A green patang with a patched corner. Twenty-two years old, a sepoy of the King, and he still flew kites off the kiln roof on Sundays, and still lost them to the potters' boys from Dhok Kumharan." }
-        ] },
-        { "id": "road", "label": "Tanch Road, to the city", "x": 1360, "y": 560, "w": 240, "h": 300, "cursor": "exit", "do": [
-          { "if": "!flag:talkedMasi", "then": [
-            { "say": "think", "text": "Not without a word to Masi. She'd never forgive me." }
-          ], "else": [
-            { "say": "think", "text": "Tanch Road. More than an hour on foot to my mat in Urdu Bazaar: past the hospital, through Lalkurti and Saddar, over the Lei." },
-            { "place": "lane" },
-            { "map": { "mode": "travel", "hint": "Walk to your mat in Urdu Bazaar. Click it on the map." } }
-          ] }
-        ] }
+        {
+          "id": "masi",
+          "label": "Masi Harnam",
+          "x": 905,
+          "y": 455,
+          "w": 150,
+          "h": 270,
+          "do": [
+            {
+              "if": "!flag:talkedMasi",
+              "then": [
+                {
+                  "meet": "masi"
+                },
+                {
+                  "say": "masi",
+                  "text": "Karam? You're early. Or I'm late. I've drawn the water twice already and forgotten I did it.",
+                  "ab": "Karam? Tu ajj fajre aa gya ain, ke main ee pichhe reh gai aan? Do vaari paani kaddh chhoddya, te chete hi nahin rahya.",
+                  "id": "ch1-masi-1"
+                },
+                {
+                  "say": "karam",
+                  "text": "Sat Sri Akal, Masi. Did he come?",
+                  "ab": "Sat Sri Akal, Masi. Oh aaya?",
+                  "id": "ch1-karam-1"
+                },
+                {
+                  "say": "masi",
+                  "text": "Jagat? Thursday night, he said. Thursday night with his pay, and he'd mend the roof before the rains finished it. The rains have nearly finished it.",
+                  "ab": "Jagat? Veervaar di raat, aakhya si. Veervaar raat tankhaah ghin ke aasi, te meenh ton pehlaan chhatt theek karsi. Meenh ne taan chhatt lagbhag muka chhoddi ae.",
+                  "id": "ch1-masi-2"
+                },
+                {
+                  "clue": "clue-thursday"
+                },
+                {
+                  "say": "masi",
+                  "text": "His sister's here for her first baby, did you know? Satto. He came on Sunday and sang the little one to sleep with my lori, and got every word wrong. Kites in his head, that boy.",
+                  "ab": "Ohdi bhain Satto aai hoi ae, pehle bacche layi. Aitwaar aaya si, kaake nu meri lori sunaa ke sulaaya, te har lafz ulta-pulta. Sir vich guddiyaan, us mundde de.",
+                  "id": "ch1-masi-3"
+                },
+                {
+                  "say": "masi",
+                  "text": "He'll come. Soldiers don't own their own feet. Go, go, your letters are waiting. And Karam—",
+                  "ab": "Aa jaasi. Fauji apne pairaan de maalik nahin hunde. Ja, ja, tere khatt udeekde ne. Te Karam—",
+                  "id": "ch1-masi-4"
+                },
+                {
+                  "say": "karam",
+                  "text": "Ji, Masi?",
+                  "ab": "Ji, Masi?",
+                  "id": "ch1-karam-2"
+                },
+                {
+                  "say": "masi",
+                  "text": "If you see him at the lines, tell him his mother wants a letter. He reads Gurmukhi like a granthi, my Jagat. Only angrezi he never learned to write, and good riddance to it.",
+                  "ab": "Je paltan vich disse taan aakhin, maa khatt mangdi ae. Gurmukhi taan granthi vaangu parhda ae mera Jagat. Bas angrezi likhni kadi na sikhi, te changa hoya.",
+                  "id": "ch1-masi-5"
+                },
+                {
+                  "clue": "clue-no-english"
+                },
+                {
+                  "set": "talkedMasi"
+                }
+              ],
+              "else": [
+                {
+                  "say": "masi",
+                  "text": "Go on. And eat something on the way. Ram Lal's jalebis are not food, whatever he tells you.",
+                  "ab": "Ja hun. Te raah vich kujh kha laeen. Ram Lal diyaan jalebiyaan roti nahin, oh jo marzi aakhe.",
+                  "id": "ch1-masi-6"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "well",
+          "label": "The well",
+          "x": 1080,
+          "y": 520,
+          "w": 230,
+          "h": 230,
+          "do": [
+            {
+              "say": "think",
+              "text": "Tanch's well. Brick-lined, the only lined well this side of the hospital; the Survey men even put it on their map as a little blue dot. The rope is new. Jagat bought it last winter with his first pay and made a speech about it.",
+              "ab": "Tanch ka kunwaan. Pakki eenton wala, hospital ki is taraf akela pakka kunwaan; survey walon ne apne naqshe par ise ek chhota sa neela nuqta bana diya. Rassi nayi hai. Jagat ne pichhli sardiyon mein apni pehli tankhaah se khareedi thi, aur us par poori taqreer ki thi."
+            }
+          ]
+        },
+        {
+          "id": "kiln",
+          "label": "The kiln",
+          "x": 120,
+          "y": 120,
+          "w": 230,
+          "h": 470,
+          "do": [
+            {
+              "say": "think",
+              "text": "Abba fired bricks in that kiln for thirty years. His forearms were a map of it.",
+              "ab": "Abba ne tees baras is bhatte mein eentein pakaayin. Unki kalaaiyan is ka naqsha theen."
+            },
+            {
+              "say": "think",
+              "text": "He used to say: \"Sickness marks you everywhere. Fire marks only where it touches, and burns worst where the cloth holds the sweat.\" He said it about the stokers' burns. I didn't know then that I'd need it.",
+              "ab": "Woh kehte the: \"Bimaari saare jusse te nishaan chhaddi ae. Agg sirf othe, jithe chhohndi ae, te sab ton vadh othe saarhdi ae jithe kapra mudhka rakhda ae.\" Bhatta jhonkne walon ke jalne par kehte the. Tab kya pata tha ke mujhe iski zaroorat paregi.",
+              "id": "ch1-kiln-1"
+            },
+            {
+              "clue": "clue-father-saying"
+            },
+            {
+              "say": "think",
+              "text": "On the east side are the old fire-mouths, bricked up since the kiln was rebuilt. Jagat and I hid our kites in them, so our fathers wouldn't find them.",
+              "ab": "Mashriqi taraf purane moonh hain, jab se bhatta naye sire se bana, eenton se band. Main aur Jagat apni patangein un mein chhupaate the, taake abba logon ko na milein."
+            }
+          ]
+        },
+        {
+          "id": "kite",
+          "label": "Jagat's kite",
+          "x": 380,
+          "y": 640,
+          "w": 330,
+          "h": 170,
+          "do": [
+            {
+              "say": "think",
+              "text": "Jagat's kite on the charpai. A green patang with a patched corner. Twenty-two years old, a sepoy of the King, and he still flew kites off the kiln roof on Sundays, and still lost them to the potters' boys from Dhok Kumharan.",
+              "ab": "Charpai par Jagat ki patang. Hari patang, kona joda hua. Baais baras ka, Badshah ka sipahi, aur ab bhi har Itwaar bhatte ki chhat se patang urata tha, aur ab bhi Dhok Kumharan ke kumharon ke larkon se katwa baithta tha."
+            }
+          ]
+        },
+        {
+          "id": "road",
+          "label": "Tanch Road, to the city",
+          "x": 1360,
+          "y": 560,
+          "w": 240,
+          "h": 300,
+          "cursor": "exit",
+          "do": [
+            {
+              "if": "!flag:talkedMasi",
+              "then": [
+                {
+                  "say": "think",
+                  "text": "Not without a word to Masi. She'd never forgive me.",
+                  "ab": "Masi se baat kiye baghair nahin. Woh kabhi maaf na kartin."
+                }
+              ],
+              "else": [
+                {
+                  "say": "think",
+                  "text": "Tanch Road. More than an hour on foot to my mat in Urdu Bazaar: past the hospital, through Lalkurti and Saddar, over the Lei.",
+                  "ab": "Tanch Road. Urdu Bazaar mein apni chatai tak paidal ghante se zyada: hospital ke aage se, Lalkurti aur Saddar se hote hue, Lei ke paar."
+                },
+                {
+                  "say": "narr",
+                  "text": "[The azaan rises from the little mosque behind the well.]",
+                  "ab": "[Kunwein ke peeche chhoti masjid se azaan buland hoti hai.]"
+                },
+                {
+                  "say": "narr",
+                  "text": "I prayed, and set out. Past the hospital, where the lane turns down to the Christian cemetery, a motor car stood in the dark with its lamps out. Sahibs' business. I didn't look twice. I should have.",
+                  "ab": "Maine namaz parhi aur chal para. Hospital se aage, jahan gali Isaaiyon ke qabristan ki taraf murti hai, andhere mein ek motor khari thi, battiyan bujhi hui. Sahibon ka kaam. Maine dobara nahin dekha. Dekhna chahiye tha."
+                },
+                {
+                  "place": "lane"
+                },
+                {
+                  "map": {
+                    "mode": "travel",
+                    "hint": "Walk to your mat in Urdu Bazaar. Click it on the map."
+                  }
+                }
+              ]
+            }
+          ]
+        }
       ]
     },
     "lane": {
@@ -100,50 +395,208 @@
       "era": "1933",
       "ambience": "bazaar",
       "onEnterFirst": [
-        { "say": "narr", "text": "The lane from Bohar Bazaar up to Purana Qila. The British opened the post office here in 1875; the paper-sellers came after it, then the binders, then men like me." },
-        { "say": "bilal", "text": "Munshi ji! Munshi ji! There's a fauji in the Lei! At Ratta, at the planks! They pulled him out and his arms are all—" },
-        { "say": "narr", "text": "He held up his own thin arms and puffed his cheeks, and then he didn't know what face to make." },
-        { "say": "karam", "text": "A f—f— A soldier? Which regiment?" },
-        { "say": "bilal", "text": "How should I know, am I the Laat Sahib? Everyone's going." },
-        { "meet": "bilal" },
-        { "say": "think", "text": "Thursday night, he said. With his pay." },
-        { "place": "bridge" },
-        { "set": "newsHeard" }
+        {
+          "say": "narr",
+          "text": "The lane from Bohar Bazaar up to Purana Qila. The British opened the post office here in 1875; the paper-sellers came after it, then the binders, then men like me.",
+          "ab": "Bohar Bazaar se Purane Qile tak jaati gali. Angrezon ne 1875 mein yahan daakkhaana khola; uske peechhe kaaghaz wale aaye, phir jild-saaz, phir mujh jaise log."
+        },
+        {
+          "say": "bilal",
+          "text": "Munshi ji! Munshi ji! There's a fauji in the Lei! At Ratta, at the planks! They pulled him out and his arms are all—",
+          "ab": "Munshi ji! Munshi ji! Lei vich ikk fauji! Ratte, phattiyaan aale pull te! Kaddh leya ne, te ohdiyaan baanhaan saariyaan—",
+          "id": "ch1-bilal-1"
+        },
+        {
+          "say": "narr",
+          "text": "He held up his own thin arms and puffed his cheeks, and then he didn't know what face to make.",
+          "ab": "Usne apne patle patle baazoo upar kiye, gaal phulaaye, aur phir use samajh na aaya ke kaisa munh banaye."
+        },
+        {
+          "say": "karam",
+          "text": "A f—f— A soldier? Which regiment?",
+          "ab": "F—f— Fauji? Kehri paltan da?",
+          "id": "ch1-karam-3"
+        },
+        {
+          "say": "bilal",
+          "text": "How should I know, am I the Laat Sahib? Everyone's going.",
+          "ab": "Mainu ki pata, main koi Laat Sahib aan? Saare ja rahe ne.",
+          "id": "ch1-bilal-2"
+        },
+        {
+          "meet": "bilal"
+        },
+        {
+          "say": "think",
+          "text": "Thursday night, Masi said. With his pay.",
+          "ab": "Jumeraat ki raat, Masi ne kaha tha. Tankhaah le kar."
+        },
+        {
+          "place": "bridge"
+        },
+        {
+          "set": "newsHeard"
+        }
       ],
       "onEnter": [
-        { "if": ["solved:p04", "solved:p05", "!solved:p03"], "then": [
-          { "say": "narr", "text": "I sat down on my own mat as if it belonged to someone else." },
-          { "say": "think", "text": "Three weeks ago. A Friday. He sat where you're sitting now, Noor, paid me two annas, and wouldn't look at me while I wrote." },
-          { "puzzle": "p03" }
-        ] }
+        {
+          "if": [
+            "solved:p04",
+            "solved:p05",
+            "!solved:p03"
+          ],
+          "then": [
+            {
+              "say": "narr",
+              "text": "I sat down on my own mat as if it belonged to someone else.",
+              "ab": "Main apni hi chatai par yun baitha jaise kisi aur ki ho."
+            },
+            {
+              "say": "think",
+              "text": "Three weeks before, on a Friday, he had sat where you're sitting now, Noor. He paid me two annas and wouldn't look at me while I wrote.",
+              "ab": "Teen hafte pehle, Juma ke din, woh wahin baitha tha jahan tum ab baithi ho, Noor. Mujhe do aane diye, aur jab tak main likhta raha, meri taraf nahin dekha."
+            },
+            {
+              "puzzle": "p03"
+            }
+          ]
+        }
       ],
       "hotspots": [
-        { "id": "register", "label": "My register of letters", "x": 640, "y": 610, "w": 300, "h": 170, "do": [
-          { "if": ["solved:p04", "solved:p05", "!solved:p03"], "then": [ { "puzzle": "p03" } ],
-            "else": [ { "if": "solved:p03", "then": [
-              { "say": "think", "text": "30 June. J.S., T. Two annas. I've read that line a hundred times now." }
-            ], "else": [
-              { "say": "think", "text": "My register. Every letter I write gets a line: date, client, language, who it's for, the fee, the first words. Not now. Ratta first." }
-            ] } ] }
-        ] },
-        { "id": "postoffice", "label": "The post office", "x": 80, "y": 230, "w": 360, "h": 420, "do": [
-          { "say": "think", "text": "The postmaster unlocks at seven. Fifty-eight years of letters have gone through that door, and a good number of them through my pen first." }
-        ] },
-        { "id": "pillarbox", "label": "The pillar box", "x": 455, "y": 470, "w": 90, "h": 250, "do": [
-          { "say": "think", "text": "The red pillar box, with the King's cypher on it. People post the letters I write for them and then stand there a moment, as if the box might answer." }
-        ] },
-        { "id": "sharpener", "label": "The knife-sharpener", "x": 1015, "y": 400, "w": 150, "h": 230, "do": [
-          { "say": "think", "text": "The knife-sharpener from Purana Qila, pedalling his wheel. Every morning the sparks come before the sun does. That sound is this lane." }
-        ] },
-        { "id": "jalebi", "label": "Ram Lal's jalebis", "x": 1210, "y": 470, "w": 320, "h": 260, "do": [
-          { "say": "think", "text": "Ram Lal's tawa is already smoking. Masi says his jalebis are not food. Masi is wrong about very little, and about this." }
-        ] },
-        { "id": "sign", "label": "My sign", "x": 560, "y": 300, "w": 470, "h": 120, "do": [
-          { "say": "think", "text": "MUNSHI KARAM ILAHI. Letters written and read. Urdu, Gurmukhi, English. In three scripts, painted by Bashir the sign-painter for the price of four letters to his brother in Basra." }
-        ] },
-        { "id": "toRatta", "label": "To Ratta (map)", "x": 1400, "y": 180, "w": 200, "h": 300, "cursor": "exit", "when": "flag:newsHeard", "do": [
-          { "map": { "mode": "travel", "hint": "Go to the plank bridge at Ratta." } }
-        ] }
+        {
+          "id": "register",
+          "label": "My register of letters",
+          "x": 640,
+          "y": 610,
+          "w": 300,
+          "h": 170,
+          "do": [
+            {
+              "if": [
+                "solved:p04",
+                "solved:p05",
+                "!solved:p03"
+              ],
+              "then": [
+                {
+                  "puzzle": "p03"
+                }
+              ],
+              "else": [
+                {
+                  "if": "solved:p03",
+                  "then": [
+                    {
+                      "say": "think",
+                      "text": "30 June. J.S., T. Two annas. I've read that line a hundred times now.",
+                      "ab": "Tees June. J.S., T. Do aane. Is satar nu sau vaari parh chukka haan."
+                    }
+                  ],
+                  "else": [
+                    {
+                      "say": "think",
+                      "text": "My register. Every letter I write gets a line: date, client, language, who it's for, the fee, the first words. Not now. Ratta first.",
+                      "ab": "Mera register. Har khatt ki ek satar: tareekh, likhwane wala, zabaan, kis ke naam, ujrat, pehle alfaaz. Abhi nahin. Pehle Ratta."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "postoffice",
+          "label": "The post office",
+          "x": 80,
+          "y": 230,
+          "w": 360,
+          "h": 420,
+          "do": [
+            {
+              "say": "think",
+              "text": "The postmaster unlocks at seven. Fifty-eight years of letters have gone through that door, and a good number of them through my pen first.",
+              "ab": "Postmaster saat baje taala kholta hai. Athawan baras se khatt is darwaaze se guzar rahe hain, aur un mein se bahut se pehle meri qalam se guzre."
+            }
+          ]
+        },
+        {
+          "id": "pillarbox",
+          "label": "The pillar box",
+          "x": 455,
+          "y": 470,
+          "w": 90,
+          "h": 250,
+          "do": [
+            {
+              "say": "think",
+              "text": "The red pillar box, with the King's cypher on it. People post the letters I write for them and then stand there a moment, as if the box might answer.",
+              "ab": "Laal daak-dabba, us par Badshah ka nishaan. Log mera likha khatt daalte hain aur ek pal wahin khare reh jaate hain, jaise dabba jawab dega."
+            }
+          ]
+        },
+        {
+          "id": "sharpener",
+          "label": "The knife-sharpener",
+          "x": 1015,
+          "y": 400,
+          "w": 150,
+          "h": 230,
+          "do": [
+            {
+              "say": "think",
+              "text": "The knife-sharpener from Purana Qila, pedalling his wheel. Every morning the sparks come before the sun does. That sound is this lane.",
+              "ab": "Purane Qile wala saan-wala, apna pahiya chalaata hua. Har subah chingaariyaan suraj se pehle aati hain. Yehi aawaaz yeh gali hai."
+            }
+          ]
+        },
+        {
+          "id": "jalebi",
+          "label": "Ram Lal's jalebis",
+          "x": 1210,
+          "y": 470,
+          "w": 320,
+          "h": 260,
+          "do": [
+            {
+              "say": "think",
+              "text": "Ram Lal's karahi is already smoking. Masi says his jalebis are not food. Masi is wrong about very little, and about this.",
+              "ab": "Ram Lal ki karahi pehle hi dhuaan de rahi hai. Masi kehti hain uski jalebiyaan khaana nahin. Masi bahut kam ghalat hoti hain, aur is baat par hain."
+            }
+          ]
+        },
+        {
+          "id": "sign",
+          "label": "My sign",
+          "x": 560,
+          "y": 300,
+          "w": 470,
+          "h": 120,
+          "do": [
+            {
+              "say": "think",
+              "text": "MUNSHI KARAM ILAHI. Letters written and read. Urdu, Gurmukhi, English. In three scripts, painted by Bashir the sign-painter for the price of four letters to his brother in Basra.",
+              "ab": "MUNSHI KARAM ILAHI. Khatt likhe aur parhe jaate hain. Urdu, Gurmukhi, Angrezi. Teen khatton mein, Bashir board-wale ne banaya, Basra mein apne bhai ko chaar khatton ke badle."
+            }
+          ]
+        },
+        {
+          "id": "toRatta",
+          "label": "To Ratta (map)",
+          "x": 1400,
+          "y": 180,
+          "w": 200,
+          "h": 300,
+          "cursor": "exit",
+          "when": "flag:newsHeard",
+          "do": [
+            {
+              "map": {
+                "mode": "travel",
+                "hint": "Go to the plank bridge at Ratta."
+              }
+            }
+          ]
+        }
       ]
     },
     "bridge": {
@@ -152,103 +605,484 @@
       "era": "1933",
       "ambience": "river",
       "onEnterFirst": [
-        { "say": "narr", "text": "The plank bridge at the Ratta ford. Iron girders and deodar planks, and the Lei running high and brown underneath, the colour of tea with too much milk in it." },
-        { "say": "inspector", "text": "Move back, move back, this isn't a mela. You. Munshi. You've got the face of a man who knows him." },
-        { "meet": "inspector" },
-        { "say": "karam", "text": "J—Jagat Singh. Sepoy. From Tanch. My village." },
-        { "say": "inspector", "text": "Then you can save me a constable's walk and tell his mother. Drowned. Doctor sahib says the skin was already bad. Some disease." },
-        { "meet": "nazir" },
-        { "say": "nazir", "text": "Pemphigus, beta. A disease of the skin; the blisters come and go. He must have come down to bathe in the dark and slipped. The water is very strong this week." },
-        { "clue": "clue-pemphigus" },
-        { "say": "nazir", "text": "I am sorry. You were friends?" },
-        { "say": "karam", "text": "Since we were small." },
-        { "say": "nazir", "text": "Then sit with him a minute. Nobody will hurry you. Inspector sahib, the regiment's havildar says they will take him by noon." },
-        { "say": "inspector", "text": "By noon. Everything is by noon." },
-        { "clue": "clue-cremation-noon" },
-        { "say": "think", "text": "Look properly, Karam. You'll only get this one morning." }
+        {
+          "say": "narr",
+          "text": "The plank bridge at the Ratta ford. Iron girders and deodar planks, and the Lei running high and brown underneath, the colour of tea with too much milk in it.",
+          "ab": "Ratte ke paayaab par phattiyon wala pul. Lohe ke garder aur deodar ke takhte, aur neeche Lei charhi hui, bhoori, us chaai ke rang ki jis mein doodh zyada daal diya ho."
+        },
+        {
+          "say": "inspector",
+          "text": "Move back, move back, this isn't a mela. You. Munshi. You've got the face of a man who knows him.",
+          "ab": "Pichhe hatto, pichhe, koi mela nahin laggya. Tu. Munshi. Teri shakal dassdi ae ke tu ohnu jaanda ain.",
+          "id": "ch1-insp-1"
+        },
+        {
+          "meet": "inspector"
+        },
+        {
+          "say": "karam",
+          "text": "J—Jagat Singh. Sepoy. From Tanch. My village.",
+          "ab": "J—Jagat Singh. Sipahi. Tanch da. Mera graan.",
+          "id": "ch1-karam-4"
+        },
+        {
+          "say": "inspector",
+          "text": "Then you can save me a constable's walk and tell his mother. Drowned. Doctor Sahib says the skin was already bad. Some disease.",
+          "ab": "Taan fer ikk sipahi da painda bacha, te ohdi maa nu tu dass aa. Dubb ke moya. Daktar Sahib aakhde ne chamri pehlaan ee kharab si. Koi bimaari.",
+          "id": "ch1-insp-2"
+        },
+        {
+          "meet": "nazir"
+        },
+        {
+          "say": "nazir",
+          "text": "Pemphigus, beta. A disease of the skin; the blisters come and go. He must have come down to bathe in the dark and slipped. The water is very strong this week.",
+          "ab": "Pemphigus, beta. Jild ki ek bimaari; chhaale aate jaate rehte hain. Andhere mein nahaane utra hoga aur phisal gaya. Is hafte paani bahut zor par hai."
+        },
+        {
+          "clue": "clue-pemphigus"
+        },
+        {
+          "say": "nazir",
+          "text": "I am sorry. You were friends?",
+          "ab": "Mujhe afsos hai. Tum dost the?"
+        },
+        {
+          "say": "karam",
+          "text": "Since we were small.",
+          "ab": "Bachpan se."
+        },
+        {
+          "say": "nazir",
+          "text": "Then sit with him a minute. Nobody will hurry you. Inspector Sahib, the regiment's havildar says they will take him by noon.",
+          "ab": "To ek pal uske paas baith jao. Koi tumhein jaldi nahin karega. Inspector Sahib, paltan ka havildar kehta hai dopehar tak le jaayenge."
+        },
+        {
+          "say": "inspector",
+          "text": "By noon. Everything is by noon.",
+          "ab": "Dopehar tak. Har shai dopehar tak.",
+          "id": "ch1-insp-3"
+        },
+        {
+          "clue": "clue-cremation-noon"
+        },
+        {
+          "say": "inspector",
+          "text": "His pay's still in his pocket, wet through. Nobody robs a man and leaves his pay. So: he slipped.",
+          "ab": "Tankhaah ajje vi ohdi jeb vich ae, gilli. Koi luttda ae taan tankhaah nahin chhaddda. Bas: tilak gya.",
+          "id": "ch1-insp-4"
+        },
+        {
+          "say": "think",
+          "text": "His pay. For the roof.",
+          "ab": "Uski tankhaah. Chhat ke liye."
+        },
+        {
+          "say": "think",
+          "text": "Look properly, Karam. You'll only get this one morning.",
+          "ab": "Theek se dekho, Karam. Yeh subah ek hi baar milegi."
+        }
       ],
       "hotspots": [
-        { "id": "body", "label": "Jagat", "x": 430, "y": 640, "w": 430, "h": 170, "do": [
-          { "if": "solved:p04", "then": [
-            { "say": "think", "text": "Blisters where a uniform sits tight. A face kept clean, as if covered. A round wound that rust made. And they'll burn him by noon." }
-          ], "else": [ { "puzzle": "p04" } ] }
-        ] },
-        { "id": "bolt", "label": "The railing post", "x": 905, "y": 320, "w": 120, "h": 170, "do": [
-          { "say": "think", "text": "A strip of khaki pagri cloth is caught on the bolt of the third railing post, above the water. There's hair on the bolt-head, and a smear like rust." },
-          { "clue": "clue-pagri-bolt" }
-        ] },
-        { "id": "nazir", "label": "Dr Nazir Ahmad", "x": 860, "y": 540, "w": 140, "h": 260, "do": [
-          { "say": "nazir", "text": "Go home when you're ready, beta. Tell his mother he didn't suffer. It's what mothers need to hear." },
-          { "say": "think", "text": "A grey achkan buttoned to the throat, and new Peshawari chappals, very clean for a man who has been standing on a riverbank since first light." },
-          { "set": "sawChappals" }
-        ] },
-        { "id": "inspector", "label": "Inspector Lachhman Das", "x": 1060, "y": 470, "w": 150, "h": 320, "do": [
-          { "say": "inspector", "text": "When the army wants something by noon, Lachhman Das gives it to them by eleven. That is how a man reaches his pension, munshi." }
-        ] },
-        { "id": "dhobi", "label": "Baba Fazlu, dhobi", "x": 1250, "y": 560, "w": 190, "h": 250, "do": [
-          { "meet": "fazlu" },
-          { "say": "fazlu", "text": "Morning, munshi. Bad business. Forty years I've beaten the cantonment's shirts on these stones and I never pulled a man out before." },
-          { "say": "karam", "text": "Could he have gone in upstream, Baba? At the Sardar's garden steps?" },
-          { "say": "fazlu", "text": "Those steps? The Sardar's garden gate is locked at night, and that mali of theirs sleeps across it like a dog. Nobody went down those steps." },
-          { "clue": "clue-garden-locked" }
-        ] },
-        { "id": "chowkidar", "label": "The Ganj Mandi wall (across the water)", "x": 1180, "y": 220, "w": 360, "h": 150, "do": [
-          { "meet": "rehmat" },
-          { "say": "karam", "text": "Chowkidar ji! Were you on the wall all night?" },
-          { "say": "rehmat", "text": "Every night since the market burned in '26! I sat on that wall till the azaan. Nothing went into that water but rain and flowers." },
-          { "clue": "clue-chowkidar" }
-        ] },
-        { "id": "mud", "label": "The mud at the bridge end", "x": 80, "y": 690, "w": 330, "h": 190, "do": [
-          { "if": "solved:p06", "then": [
-            { "say": "think", "text": "Boots, then the city shoe, then bare feet, then the constables, then chappals. Someone in city shoes was here before dawn." }
-          ], "else": [ { "puzzle": "p06" } ] }
-        ] },
-        { "id": "river", "label": "Karam's map: where did he go in?", "x": 230, "y": 430, "w": 520, "h": 150, "do": [
-          { "if": "solved:p05", "then": [
-            { "say": "think", "text": "Here. From the bridge itself." }
-          ], "else": [
-            { "if": ["solved:p04", "clue:clue-garden-locked", "clue:clue-chowkidar", "clue:clue-pagri-bolt"], "then": [
-              { "puzzle": "p05" }
-            ], "else": [
-              { "say": "think", "text": "The Lei comes down from the north, past the Redoubt ford and Ganj Mandi, and goes on round the Idgah loop. They say he slipped in somewhere and the water brought him here. Where? I need to look at him, and at the bridge, and ask the people who were watching the river." }
-            ] }
-          ] }
-        ] },
-        { "id": "leave", "label": "Back to Urdu Bazaar (map)", "x": 1460, "y": 660, "w": 140, "h": 220, "cursor": "exit", "do": [
-          { "if": ["solved:p04", "solved:p05"], "then": [
-            { "say": "think", "text": "He didn't slip while bathing. He went into the water here, from the bridge, with a round iron wound at his temple and blisters where a uniform sits tight. And the doctor called it a disease of the skin." },
-            { "set": "bridgeDone" },
-            { "map": { "mode": "travel", "hint": "Go back to your mat in Urdu Bazaar." } }
-          ], "else": [
-            { "say": "think", "text": "Not yet. They'll take him at noon, and then there will be nothing left to look at." }
-          ] }
-        ] }
+        {
+          "id": "body",
+          "label": "Jagat",
+          "x": 430,
+          "y": 640,
+          "w": 430,
+          "h": 170,
+          "do": [
+            {
+              "if": "solved:p04",
+              "then": [
+                {
+                  "say": "think",
+                  "text": "Blisters where a uniform sits tight. A face kept clean, as if covered. A round wound that rust made. And they'll burn him by noon.",
+                  "ab": "Chhaale wahin jahan wardi kasi hoti hai. Chehra saaf, jaise dhaka hua tha. Gol zakhm, jis par zang ka nishaan. Aur dopehar tak ise jala denge."
+                }
+              ],
+              "else": [
+                {
+                  "puzzle": "p04"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bolt",
+          "label": "The railing post",
+          "x": 905,
+          "y": 320,
+          "w": 120,
+          "h": 170,
+          "do": [
+            {
+              "say": "think",
+              "text": "A strip of khaki pagri cloth is caught on the bolt of the third railing post, above the water. There's hair on the bolt-head, and a smear like rust.",
+              "ab": "Teesre jangle ke khambe ke bolt mein khaaki pagri ki ek dhajji atki hai, paani ke upar. Bolt ke sar par baal hain, aur zang jaisa dhabba."
+            },
+            {
+              "clue": "clue-pagri-bolt"
+            }
+          ]
+        },
+        {
+          "id": "nazir",
+          "label": "Dr Nazir Ahmad",
+          "x": 860,
+          "y": 540,
+          "w": 140,
+          "h": 260,
+          "do": [
+            {
+              "say": "nazir",
+              "text": "Go home when you're ready, beta. Tell his mother he didn't suffer. It's what mothers need to hear.",
+              "ab": "Jab dil chahe ghar chale jaana, beta. Uski maa se kehna use takleef nahin hui. Maaon ko yehi sunna hota hai."
+            },
+            {
+              "say": "think",
+              "text": "A grey achkan buttoned to the throat, and new Peshawari chappals, very clean for a man who has been standing on a riverbank since first light.",
+              "ab": "Gale tak band surmai achkan, aur nayi Peshawari chappal, bahut saaf, us aadmi ke liye jo pau phatne se dariya ke kinaare khara ho."
+            },
+            {
+              "set": "sawChappals"
+            }
+          ]
+        },
+        {
+          "id": "inspector",
+          "label": "Inspector Lachhman Das",
+          "x": 1060,
+          "y": 470,
+          "w": 150,
+          "h": 320,
+          "do": [
+            {
+              "say": "inspector",
+              "text": "When the army wants something by noon, Lachhman Das gives it to them by eleven. That is how a man reaches his pension, munshi.",
+              "ab": "Fauj nu kujh dopehar tak chahida hove, taan Lachhman Das gyaaraan vaje de dinda ae. Inj ee banda pinshan tak appardaa ae, munshi.",
+              "id": "ch1-insp-5"
+            }
+          ]
+        },
+        {
+          "id": "dhobi",
+          "label": "Baba Fazlu, dhobi",
+          "x": 1250,
+          "y": 560,
+          "w": 190,
+          "h": 250,
+          "do": [
+            {
+              "meet": "fazlu"
+            },
+            {
+              "say": "fazlu",
+              "text": "Morning, munshi. Bad business. Forty years I've beaten the cantonment's shirts on these stones and I never pulled a man out before.",
+              "ab": "Salaam, munshi. Maarhi gall ae. Chaali saal is pathar te chhaoni diyaan qameezaan kuttiyaan ne, kadi koi banda nahin si kaddhya.",
+              "id": "ch1-fazlu-1"
+            },
+            {
+              "say": "karam",
+              "text": "Could he have gone in upstream, Baba? At the Sardar's garden steps?",
+              "ab": "Uppar kitte ja sakda si, Baba? Sardaraan de bagh aaliyaan pauriyaan te?",
+              "id": "ch1-karam-5"
+            },
+            {
+              "say": "fazlu",
+              "text": "Those steps? The Sardar's garden gate is locked at night, and that mali of theirs sleeps across it like a dog. Nobody went down those steps.",
+              "ab": "Oh pauriyaan? Sardaraan da phaatak raat nu jandra laggya hunda ae, te ohna da mali ohde agge kutte vaangu sonda ae. Ohnaan pauriyaan ton koi nahin utarya.",
+              "id": "ch1-fazlu-2"
+            },
+            {
+              "clue": "clue-garden-locked"
+            },
+            {
+              "say": "think",
+              "text": "His bundles are wrapped in oilcloth this morning. Good oilcloth, the army kind. New.",
+              "ab": "Aaj uski gathriyaan momjaame mein lipti hain. Achha momjaama, fauji qism ka. Naya."
+            }
+          ]
+        },
+        {
+          "id": "chowkidar",
+          "label": "The Ganj Mandi wall (across the water)",
+          "x": 1180,
+          "y": 220,
+          "w": 360,
+          "h": 150,
+          "do": [
+            {
+              "meet": "rehmat"
+            },
+            {
+              "say": "karam",
+              "text": "Chowkidar ji! Were you on the wall all night?",
+              "ab": "Chowkidar ji! Saari raat deewar te si?",
+              "id": "ch1-karam-6"
+            },
+            {
+              "say": "rehmat",
+              "text": "Every night since the market burned in '26! I sat on that wall till the azaan. Nothing went into that water but rain and flowers.",
+              "ab": "Chhabbi vich mandi sarhi, os din ton har raat! Azaan tak ohi deewar te baitha rihaa. Os paani vich meenh te phullaan ton siva kujh nahin gya.",
+              "id": "ch1-rehmat-1"
+            },
+            {
+              "clue": "clue-chowkidar"
+            }
+          ]
+        },
+        {
+          "id": "mud",
+          "label": "The mud at the bridge end",
+          "x": 80,
+          "y": 690,
+          "w": 330,
+          "h": 190,
+          "do": [
+            {
+              "if": "solved:p06",
+              "then": [
+                {
+                  "say": "think",
+                  "text": "Boots, then the city shoe, then bare feet, then the constables, then chappals. Someone in city shoes was here before dawn.",
+                  "ab": "Pehle boot, phir shehri joota, phir nange pair, phir sipahi, phir chappal. Koi shehri joote wala pau phatne se pehle yahan tha."
+                }
+              ],
+              "else": [
+                {
+                  "puzzle": "p06"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "river",
+          "label": "Karam's map: where did he go in?",
+          "x": 230,
+          "y": 430,
+          "w": 520,
+          "h": 150,
+          "do": [
+            {
+              "if": "solved:p05",
+              "then": [
+                {
+                  "say": "think",
+                  "text": "Here. From the bridge itself.",
+                  "ab": "Yahin. Khud pul se."
+                }
+              ],
+              "else": [
+                {
+                  "if": [
+                    "solved:p04",
+                    "clue:clue-garden-locked",
+                    "clue:clue-chowkidar",
+                    "clue:clue-pagri-bolt"
+                  ],
+                  "then": [
+                    {
+                      "puzzle": "p05"
+                    }
+                  ],
+                  "else": [
+                    {
+                      "say": "think",
+                      "text": "The Lei comes down from the north, past the Redoubt ford and Ganj Mandi, and goes on round the Idgah loop. They say he slipped in somewhere and the water brought him here. Where? I need to look at him, and at the bridge, and ask the people who were watching the river.",
+                      "ab": "Lei shimaal se aati hai, Redoubt ke paayaab aur Ganj Mandi ke paas se, aur aage Idgah ke mor tak jaati hai. Kehte hain woh kahin phisla aur paani use yahan le aaya. Kahan? Mujhe use dekhna hai, pul ko dekhna hai, aur un se poochhna hai jo dariya par nazar rakhe hue the."
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "leave",
+          "label": "Back to Urdu Bazaar (map)",
+          "x": 1460,
+          "y": 660,
+          "w": 140,
+          "h": 220,
+          "cursor": "exit",
+          "do": [
+            {
+              "if": [
+                "solved:p04",
+                "solved:p05"
+              ],
+              "then": [
+                {
+                  "say": "think",
+                  "text": "He didn't slip while bathing. He went into the water here, from the bridge, with a round iron wound at his temple and blisters where a uniform sits tight. And the doctor called it a disease of the skin.",
+                  "ab": "Woh nahaate hue nahin phisla. Woh yahin, pul se, paani mein gira, kanpati par lohe ka gol zakhm liye, aur chhaale wahan jahan wardi kasi hoti hai. Aur doctor ne ise jild ki bimaari kaha."
+                },
+                {
+                  "set": "bridgeDone"
+                },
+                {
+                  "map": {
+                    "mode": "travel",
+                    "hint": "Go back to your mat in Urdu Bazaar."
+                  }
+                }
+              ],
+              "else": [
+                {
+                  "say": "think",
+                  "text": "Not yet. They'll take him at noon, and then there will be nothing left to look at.",
+                  "ab": "Abhi nahin. Dopehar ko le jaayenge, phir dekhne ko kuchh nahin bachega."
+                }
+              ]
+            }
+          ]
+        }
       ]
     }
   },
   "after": {
     "p04": [
-      { "say": "think", "text": "Blisters where a uniform sits tight, and nowhere else. A round dent that iron made. And not one graze on him, though the doctor says the river carried him here." },
-      { "if": ["clue:clue-garden-locked", "clue:clue-chowkidar", "clue:clue-pagri-bolt"], "then": [
-        { "say": "think", "text": "Then where did he go into the water? I've heard enough to put it to my map." }
-      ], "else": [
-        { "say": "think", "text": "Then where did he go into the water? Ask the people who watch this river, and look hard at the bridge itself." }
-      ] }
+      {
+        "say": "think",
+        "text": "Blisters where a uniform sits tight, and nowhere else. A round dent that iron made. And not one graze on him, though the doctor says the river carried him here.",
+        "ab": "Chhaale sirf wahan jahan wardi kasi hoti hai, aur kahin nahin. Gol garha jo lohe ne daala. Aur us par ek kharaash tak nahin, halaanke doctor kehte hain dariya use yahan tak laaya."
+      },
+      {
+        "if": [
+          "clue:clue-garden-locked",
+          "clue:clue-chowkidar",
+          "clue:clue-pagri-bolt"
+        ],
+        "then": [
+          {
+            "say": "think",
+            "text": "Then where did he go into the water? I've heard enough to put it to my map.",
+            "ab": "To woh paani mein kahan gira? Itna sun chuka hoon ke naqshe par laga sakoon."
+          }
+        ],
+        "else": [
+          {
+            "say": "think",
+            "text": "Then where did he go into the water? Ask the people who watch this river, and look hard at the bridge itself.",
+            "ab": "To woh paani mein kahan gira? Is dariya par nazar rakhne walon se poochho, aur khud pul ko ghaur se dekho."
+          }
+        ]
+      }
     ],
     "p05": [
-      { "say": "think", "text": "The bridge itself. Not the ford, not the garden steps, not the market wall. He went over these railings, where his pagri caught on the bolt." },
-      { "say": "think", "text": "Nobody slips off a bridge while bathing." }
+      {
+        "say": "think",
+        "text": "The bridge itself. Not the ford, not the garden steps, not the market wall. He went over these railings, where his pagri caught on the bolt.",
+        "ab": "Khud pul. Na paayaab, na bagh ki seerhiyaan, na mandi ki deewar. Woh inhi jangalon ke upar se gira, jahan uski pagri bolt mein atki."
+      },
+      {
+        "say": "think",
+        "text": "Nobody slips off a bridge while bathing.",
+        "ab": "Nahaate hue koi pul se nahin phisalta."
+      }
     ],
     "p06": [
-      { "say": "think", "text": "A man in city shoes stood here after Jagat and before the bathers, then walked off towards Sadr. One heel nail missing. I'd know that print again." }
+      {
+        "say": "think",
+        "text": "A man in city shoes stood here after Jagat and before the bathers, then walked off towards Sadr. One heel nail missing. I'd know that print again.",
+        "ab": "Shehri joote wala ek aadmi Jagat ke baad aur nahaane walon se pehle yahan khara tha, phir Sadr ki taraf chala gaya. Eri ki ek keel ghaaib. Yeh nishaan main dobara pehchaan loonga."
+      }
     ],
     "p03": [
-      { "say": "think", "text": "Twelve volumes. Four spoiled by water. The bridge of planks, the dark night before the new moon, when the mail train whistles." },
-      { "say": "think", "text": "It was a letter about books, and it wasn't about books at all." },
-      { "say": "karam", "text": "M—Massey Gate." },
-      { "place": "massey" },
-      { "say": "narr", "text": "I went to Massey Gate that afternoon. But first I walked back down Tanch Road, and told his mother." },
-      { "end": "slice" }
+      {
+        "say": "think",
+        "text": "Twelve volumes. Four spoiled by water. The bridge of planks, the dark night before the new moon, when the mail train whistles.",
+        "ab": "Baarah jildein. Chaar paani se kharaab. Phattiyon wala pul, naye chaand se pehle ki andheri raat, jab daak-gaadi seeti deti hai."
+      },
+      {
+        "say": "think",
+        "text": "It was a letter about books, and it wasn't about books at all.",
+        "ab": "Khatt kitaabon ke baare mein tha, aur kitaabon ke baare mein bilkul nahin tha."
+      },
+      {
+        "say": "narr",
+        "text": "I was still holding the register when a shadow fell across my mat. A grey achkan.",
+        "ab": "Register abhi mere haath mein tha ke meri chatai par ek saaya para. Surmai achkan."
+      },
+      {
+        "say": "nazir",
+        "text": "Beta. I've come from the regiment. The Captain Sahib has asked me to collect anything the boy wrote. Letters, papers. For his mother, you understand. Did he leave anything with you?",
+        "ab": "Beta. Main paltan se aa raha hoon. Kaptaan Sahib ne kaha hai ke larke ka likha jo kuchh ho, jama kar loon. Khatt, kaaghaz. Uski maa ke liye, samajh rahe ho na. Kuchh tumhare paas chhora tha usne?"
+      },
+      {
+        "say": "think",
+        "text": "Never change a client's words. Never ask what they mean. And never, ever lie about them.",
+        "ab": "Mo'akkil ke alfaaz kabhi mat badlo. Kabhi mat poochho unka matlab kya hai. Aur un ke baare mein kabhi, kabhi jhooth mat bolo."
+      },
+      {
+        "say": "karam",
+        "text": "N—no, Doctor Sahib. Nothing.",
+        "ab": "N—nahin, Doctor Sahib. Kuchh nahin."
+      },
+      {
+        "say": "nazir",
+        "text": "No. Of course not. If anything turns up, bring it to me first. It will be kinder to his mother. Allah Hafiz, beta.",
+        "ab": "Nahin. Zaahir hai. Agar kuchh mile to pehle mere paas le aana. Uski maa ke liye behtar hoga. Allah Hafiz, beta."
+      },
+      {
+        "say": "narr",
+        "text": "Nine years at that mat, and it was my first lie about a letter.",
+        "ab": "Nau baras us chatai par, aur yeh kisi khatt ke baare mein mera pehla jhooth tha."
+      },
+      {
+        "say": "karam",
+        "text": "M—Massey Gate.",
+        "ab": "M—Massey Gate."
+      },
+      {
+        "place": "massey"
+      },
+      {
+        "say": "narr",
+        "text": "I went to Massey Gate that afternoon. But first I walked back down Tanch Road, and told his mother.",
+        "ab": "Us dopehar main Massey Gate gaya. Magar pehle Tanch Road par wapas paidal gaya, aur uski maa ko bataaya."
+      },
+      {
+        "say": "narr",
+        "text": "They burned him at noon, as the regiment wanted. Masi reached the burning ground in Chacha Feroze's tonga, just in time to see the smoke.",
+        "ab": "Dopehar ko unhon ne use jala diya, jaise paltan chahti thi. Masi Chacha Feroze ke tange mein shamshaan pahunchin, bas itne waqt par ke dhuaan dekh saken."
+      },
+      {
+        "say": "noor",
+        "text": "What did she say?",
+        "ab": "Ohna ne ki aakhya?",
+        "id": "end-1"
+      },
+      {
+        "say": "karamOld",
+        "text": "She asked if he'd eaten.",
+        "ab": "Puchhya, roti khaadi si us?",
+        "id": "end-2"
+      },
+      {
+        "say": "noor",
+        "text": "…My nani asked that too. On the journey. Had we eaten? Every hour, had we eaten? Then one day she stopped asking.",
+        "ab": "…Meri nani vi ehi puchhdi si. Raah vich. Roti khaadi ae? Har ghante, roti khaadi ae? Fer ikk din ohne puchhna chhadd ditta.",
+        "id": "end-3"
+      },
+      {
+        "say": "karamOld",
+        "text": "Go home, Noor. Come tomorrow.",
+        "ab": "Ghar ja, Noor. Kall aaeen.",
+        "id": "end-4"
+      },
+      {
+        "say": "noor",
+        "text": "If you tell me the rest tomorrow, I'll tell Ammi not to burn them yet.",
+        "ab": "Je kall baaki gall dasso, taan main Ammi nu aakh dyaangi ke hale kaagaz na saarhe.",
+        "id": "end-5"
+      },
+      {
+        "end": "slice"
+      }
     ]
   }
 }

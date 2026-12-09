@@ -3,6 +3,7 @@ import { settings } from '../core/settings';
 import { portrait } from '../art/portraits';
 import people from '../content/people.json';
 import clues from '../content/clues.json';
+import { lineFor } from '../core/lang';
 import { sfxPlay } from '../audio/audio';
 
 const PEOPLE = people as Record<string, { name: string }>;
@@ -18,7 +19,8 @@ export class Dialogue {
   }
 
   /** Show one line and wait for the player to advance. */
-  async say(who: string, text: string) {
+  async say(who: string, raw: string | { text: string; ab?: string }) {
+    const { text, sub } = typeof raw === 'string' ? { text: raw, sub: undefined } : lineFor(raw, settings().lang, settings().subtitles);
     const kind = who === 'narr' ? 'narr' : who === 'think' ? 'think' : 'person';
     this.box.className = `dbox ${kind}`;
     this.box.innerHTML = '';
@@ -28,7 +30,7 @@ export class Dialogue {
     const textEl = h('div.text');
     // DOM append() would print a null as the text "null", so the portrait is added only when there is one
     if (showPortrait) this.box.append(h('div.portrait', { html: portrait(pid, pid + Math.random().toString(36).slice(2, 6)) }));
-    this.box.append(h('div.body', {}, name ? h('div.who', {}, name) : null, textEl), h('div.more', {}, 'click ▸'));
+    this.box.append(h('div.body', {}, name ? h('div.who', {}, name) : null, textEl, sub ? h('div.sub', {}, sub) : null), h('div.more', {}, 'click ▸'));
     this.el.classList.add('on');
     await this.type(textEl, text);
     this.box.classList.add('done');

@@ -5,6 +5,8 @@ import { minutes, km, pointAt } from '../src/logic/travel';
 import { reduce, newGame, Store } from '../src/core/store';
 import { save, load, listSaves, remove, type KV } from '../src/core/save';
 import routes from '../src/content/routes.json';
+import script from '../src/content/script.json';
+import { lineFor } from '../src/core/lang';
 
 describe('Zoroastrian (Shahenshahi) calendar', () => {
   it('matches the 1898 Parsi cemetery plaque: Tir, January 1898', () => {
@@ -139,5 +141,31 @@ describe('store and saves', () => {
     expect(load('2', broken)).toBeNull();
     mem.set('silent-city.save.3', '{not json');
     expect(load('3', kv)).toBeNull();
+  });
+});
+
+describe('language switch', () => {
+  const line = { text: 'Go on.', ab: 'Ja hun.' };
+  it('English shows the English text and no subtitle', () => {
+    expect(lineFor(line, 'en', true)).toEqual({ text: 'Go on.' });
+  });
+  it('Apni Boli shows its own text, with the English as subtitle only if wanted', () => {
+    expect(lineFor(line, 'ab', true)).toEqual({ text: 'Ja hun.', sub: 'Go on.' });
+    expect(lineFor(line, 'ab', false).sub).toBeUndefined();
+  });
+  it('a line without Apni Boli falls back to English', () => {
+    expect(lineFor({ text: 'Hi' }, 'ab', true)).toEqual({ text: 'Hi' });
+  });
+  it('every say in the script has an Apni Boli text', () => {
+    const missing: string[] = [];
+    const walk = (x: any) => {
+      if (Array.isArray(x)) x.forEach(walk);
+      else if (x && typeof x === 'object') {
+        if ('say' in x && !x.ab) missing.push(x.text);
+        Object.values(x).forEach(walk);
+      }
+    };
+    walk(script);
+    expect(missing).toEqual([]);
   });
 });

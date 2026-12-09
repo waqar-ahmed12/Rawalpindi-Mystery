@@ -8,6 +8,7 @@ import { h, rng, sleep } from '../core/dom';
 import { Store, formatTime, type Action, type Era, type GameState } from '../core/store';
 import { save, load } from '../core/save';
 import { settings } from '../core/settings';
+import { cardFor } from '../core/lang';
 import { SCENE_ART } from '../art/scenes';
 import { Dialogue, Toast } from './dialogue';
 import { MapView } from './mapView';
@@ -408,7 +409,7 @@ export class App {
 
   private async exec(c: Cmd, ep: number): Promise<Halt> {
     const d = this.store.dispatch;
-    if ('say' in c) return void (await this.dialogue.say(c.say, c.text));
+    if ('say' in c) return void (await this.dialogue.say(c.say, c as { text: string; ab?: string }));
     if ('if' in c) return this.run(this.test(c.if) ? c.then ?? [] : c.else ?? [], ep);
     if ('clue' in c) return void d({ type: 'addClue', id: c.clue });
     if ('place' in c) return void d({ type: 'learnPlace', id: c.place });
@@ -424,7 +425,7 @@ export class App {
     // everything below takes the whole screen, so the last line of dialogue goes away first
     this.dialogue.hide();
     if ('lori' in c) return this.sing(c.lori);
-    if ('card' in c) return this.showCard(c.card.title, c.card.sub);
+    if ('card' in c) return this.showCard(cardFor(c.card, settings().lang));
     if ('map' in c) return this.openMap(c.map);
     if ('puzzle' in c) return this.puzzle(c.puzzle, ep);
     if ('goto' in c) {
@@ -455,7 +456,7 @@ export class App {
     return neg ? !v : v;
   }
 
-  private async showCard(title: string, sub?: string) {
+  private async showCard({ title, sub }: { title: string; sub?: string }) {
     this.card.innerHTML = '';
     this.card.append(h('div.inner', {}, h('h1', {}, title), h('div.rule'), sub ? h('div.sub', {}, sub) : null));
     this.card.classList.add('on');

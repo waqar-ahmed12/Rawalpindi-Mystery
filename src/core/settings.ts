@@ -1,4 +1,5 @@
 import { kv } from './save';
+import type { Lang } from './lang';
 
 export interface Settings {
   textSize: 'small' | 'medium' | 'large' | 'xlarge';
@@ -8,6 +9,8 @@ export interface Settings {
   effects: number;
   reduceMotion: boolean;
   colourSafe: boolean;
+  lang: Lang;
+  subtitles: boolean; // English subtitle under each Apni Boli line
 }
 
 const KEY = 'silent-city.settings';
@@ -20,6 +23,8 @@ export const defaults: Settings = {
   effects: 0.8,
   reduceMotion: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,
   colourSafe: false,
+  lang: 'en',
+  subtitles: true,
 };
 
 let current: Settings = { ...defaults };

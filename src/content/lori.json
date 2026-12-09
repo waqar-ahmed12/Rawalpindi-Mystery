@@ -1,14 +1,41 @@
 {
   "title": "Chann Tanch Da (Tanch's Moon)",
-  "note": "An original lullaby written for this game in Punjabi/Pothohari (romanized), with English underneath. It is sung in the Bhairavi mode and played on bansuri and harmonium; there is no synthetic singing. Waqar: please check the Pothohari.",
-  "refrain": { "pa": "Lori lori, chann mereya, / so ja, Tanch de taareya.", "en": "Lullaby, lullaby, my little moon, / sleep now, little star of Tanch." },
+  "note": "An original lullaby written for this game in Pothohari (romanized), with English underneath. Story v2 words (design/SCRIPT.md 8.1). Sung in the Bhairavi mode; there is no synthetic singing. Waqar: please check the Pothohari.",
+  "refrain": {
+    "pa": "Lori lori, chann Tanch da, / soo ja, taara akkhiyaan da.",
+    "en": "Lullaby, lullaby, Tanch's moon, / sleep now, star of my eyes."
+  },
   "verses": [
-    { "id": "v1", "pa": "Khooh da paani thanda thanda, / maa di baanh sirhaana.", "en": "The well's water is cool, so cool, / your mother's arm your pillow." },
-    { "id": "v2", "pa": "Bhatthi utte dhooan charhda, / rotiyaan pakk gaiyaan saariyaan.", "en": "Smoke climbs over the kiln, / every last roti is baked." },
-    { "id": "v3", "pa": "Lei de kandhe bagle baithe, / machhiyaan paani vich suttiyaan.", "en": "Herons sit on the Lei's bank, / the fish are asleep in the water." },
-    { "id": "v4", "pa": "Shehr diyaan galiyaan diwe jagde, / chaukidaar haaka maare.", "en": "Lamps are lit in the city lanes, / the watchman calls his rounds." },
-    { "id": "v5", "pa": "Lainaan vich vaaja vajda, / sutte sab sipaahi.", "en": "The band plays in the lines, / all the soldiers are asleep." },
-    { "id": "v6", "pa": "Chann charhega Tanch de utte, / so ja meriya jinde.", "en": "The moon will rise over Tanch, / sleep now, my life." }
+    {
+      "id": "v1",
+      "pa": "Khooh da thanda mittha paani, / soo ja sun ke bebe di kahaani.",
+      "en": "The well's water, cool and sweet: / sleep, and hear your mother's story."
+    },
+    {
+      "id": "v2",
+      "pa": "Bhatte utte dhooan charhya, / chann ne apna mukhra kajjya.",
+      "en": "Smoke has climbed above the kiln; / the moon has hidden her face."
+    },
+    {
+      "id": "v3",
+      "pa": "Lei de kandhe suttiyaan machhiyaan, / meet le kaaka hun akkhiyaan.",
+      "en": "The fish are asleep by the Lei; / close your eyes now, little one."
+    },
+    {
+      "id": "v4",
+      "pa": "Shehr diyaan galiyaan jagde diwe, / mera laal sada hi jiwe.",
+      "en": "Lamps are lit in the city lanes; / may my darling live forever."
+    },
+    {
+      "id": "v5",
+      "pa": "Lainaan de vich vajda vaaja, / sutte faujaan, sutta raja.",
+      "en": "The band is playing in the lines; / the armies sleep, the king's asleep."
+    },
+    {
+      "id": "v6",
+      "pa": "Chann charhega Tanch de utte, / sutte bacche, sutte kutte.",
+      "en": "The moon will rise over Tanch; / the children sleep, the dogs sleep too."
+    }
   ],
-  "altered": "Jagat's changed verses are revealed in Chapter 8 (see design/PUZZLES.md, P33)."
+  "altered": "Jagat's changed verses (SCRIPT.md 8.2) are revealed in Chapter 8."
 }

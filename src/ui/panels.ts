@@ -44,6 +44,9 @@ export function openMenu(store: Store, overlay: HTMLElement, onLoad: (s: GameSta
         const seg = (key: keyof typeof st, opts: [any, string][]) => h('div.seg', {}, opts.map(([v, l]) => h((st[key] === v ? 'button.on' : 'button') as 'button', { onclick: () => { updateSettings({ [key]: v } as any); show('settings'); } }, l)));
         const range = (key: 'music' | 'ambience' | 'effects') => h('input', { type: 'range', min: 0, max: 1, step: 0.05, value: st[key], oninput: (e: any) => updateSettings({ [key]: Number(e.target.value) } as any) });
         content.append(h('div.set', {},
+          h('label', {}, 'Language'), seg('lang', [['en', 'English'], ['ab', 'Apni Boli']]),
+          st.lang === 'ab' ? h('label', {}, 'English subtitles') : null,
+          st.lang === 'ab' ? seg('subtitles', [[true, 'On'], [false, 'Off']]) : null,
           h('label', {}, 'Text size'), seg('textSize', [['small', 'Small'], ['medium', 'Medium'], ['large', 'Large'], ['xlarge', 'Very large']]),
           h('label', {}, 'Text speed'), seg('textSpeed', [[30, 'Slow'], [60, 'Normal'], [120, 'Fast'], [0, 'Instant']]),
           h('label', {}, 'Music'), range('music'),

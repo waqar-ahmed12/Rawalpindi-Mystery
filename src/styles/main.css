@@ -128,6 +128,7 @@ html.colour-safe .hotspot:hover::after, html.colour-safe .hotspot:focus-visible:
 .dbox .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .dbox .who { font-family: var(--print); font-size: calc(var(--fs) * 0.95); color: var(--red); letter-spacing: 0.04em; margin-bottom: 4px; }
 .dbox .text { line-height: 1.55; min-height: 2.9em; }
+.dbox .sub { font-family: var(--print); font-size: calc(var(--fs) * 0.8); font-style: italic; opacity: 0.7; margin-top: 6px; line-height: 1.4; }
 .dbox.narr { background: #f3ead6; }
 .dbox.narr .text, .dbox.think .text { font-family: var(--hand); font-size: calc(var(--fs) * 1.1); line-height: 1.45; }
 .dbox.narr .text { color: var(--ink); }
