@@ -130,7 +130,7 @@ export class App {
   private epoch = 0;
   private knownClues = new Set<string>();
   private knownPlaces = new Set<string>();
-  private depthEls: SVGGElement[] = [];
+  private depthEls: SVGSVGElement[] = [];
   private par = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
 
   constructor(private root: HTMLElement) {}
@@ -281,15 +281,15 @@ export class App {
   }
 
   private async draw(id: string, sc: Scene) {
-    if (this.scene?.art !== sc.art || !this.stage.querySelector('svg.art')) {
-      const fade = !!this.stage.querySelector('svg.art') && !settings().reduceMotion;
+    if (this.scene?.art !== sc.art || !this.stage.querySelector('.art')) {
+      const fade = !!this.stage.querySelector('.art') && !settings().reduceMotion;
       if (fade) {
         this.stage.classList.add('out');
         await sleep(450);
       }
-      this.stage.querySelector('svg.art')?.remove();
+      this.stage.querySelector('.art')?.remove();
       this.stage.insertAdjacentHTML('afterbegin', SCENE_ART[sc.art]?.() ?? '');
-      this.depthEls = [...this.stage.querySelectorAll<SVGGElement>('svg.art g[data-depth]')];
+      this.depthEls = [...this.stage.querySelectorAll<SVGSVGElement>('.art > svg.lyr')];
       this.par.x = this.par.y = 0;
       this.applyParallax();
     }
@@ -361,10 +361,12 @@ export class App {
     p.raf = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 0.003 ? requestAnimationFrame(this.tick) : 0;
   };
 
+  /** Each layer is its own composited <svg>; moving it with `translate` needs no repaint. */
   private applyParallax() {
-    for (const g of this.depthEls) {
-      const d = Number(g.dataset.depth) || 0;
-      g.style.transform = `translate(${(-this.par.x * d * 15).toFixed(2)}px, ${(-this.par.y * d * 8).toFixed(2)}px)`;
+    const k = this.stage.clientWidth / 1600; // art pixels to screen pixels
+    for (const el of this.depthEls) {
+      const d = Number(el.dataset.depth) || 0;
+      el.style.translate = `${(-this.par.x * d * 15 * k).toFixed(2)}px ${(-this.par.y * d * 8 * k).toFixed(2)}px`;
     }
   }
 

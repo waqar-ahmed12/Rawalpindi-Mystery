@@ -1,9 +1,16 @@
 /**
- * Drawing kit: shared SVG filters (paper grain, watercolour wash, wobbly ink),
- * seeded jitter, and small builders used by every scene. Everything is drawn in
- * code; see design/ART_TODO.md for what a human artist could replace.
+ * Drawing kit: watercolour and ink filters, paper, hand-drawn shapes, and the
+ * figure rig used by every scene. Everything is drawn in code; see
+ * design/ART_TODO.md for what a human artist could replace.
+ *
+ * A scene is a stack of layers. Each layer is its own <svg>, so the browser
+ * paints its filters once and parallax only slides the finished pictures
+ * (no repaint). Animated bits (smoke, water, rain) live in small layers of
+ * their own without heavy filters, so animating them stays cheap.
  */
 import { rng } from '../core/dom';
+
+export type Pt = [number, number];
 
 export const C = {
   paper: '#efe3c8',
@@ -21,167 +28,427 @@ export const C = {
   sky: '#c9cfd0',
   white: '#f4ecdb',
   khaki: '#a8946a',
+  shadow: '#6b6684',
+  skin: '#a87650',
 };
 
-/** Filters and patterns. id prefix keeps several SVGs on one page from clashing. */
-export function defs(p = 'k'): string {
+export const W = 1600;
+export const H = 900;
+
+const f = (n: number) => (Math.round(n * 10) / 10).toString();
+
+/** Lighten (k > 1) or darken (k < 1) a #rrggbb colour. */
+export function shade(hex: string, k: number): string {
+  const n = parseInt(hex.slice(1), 16);
+  const ch = (v: number) => Math.max(0, Math.min(255, Math.round(k > 1 ? v + (255 - v) * (k - 1) : v * k)));
+  return '#' + [(n >> 16) & 255, (n >> 8) & 255, n & 255].map((v) => ch(v).toString(16).padStart(2, '0')).join('');
+}
+
+/* ------------------------------------------------------------ filters --- */
+/** Filters and patterns for one scene. The prefix keeps ids unique per scene. */
+export function defs(p: string): string {
   return `<defs>
-  <filter id="${p}-wash" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.011" numOctaves="3" seed="7" result="t"/>
-    <feDisplacementMap in="SourceGraphic" in2="t" scale="22" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feGaussianBlur in="d" stdDeviation="1.2" result="b"/>
-    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="13" result="t2"/>
-    <feColorMatrix in="t2" type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 -0.9 1.25" result="g"/>
-    <feComposite in="b" in2="g" operator="in" result="c"/>
-    <feMerge><feMergeNode in="c"/><feMergeNode in="c"/></feMerge>
+  <filter id="${p}-wc" x="-4%" y="-4%" width="108%" height="108%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves="3" seed="3" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="6" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.0045 0.009" numOctaves="3" seed="17" result="m"/>
+    <feColorMatrix in="m" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  1.15 0 0 0 0.32" result="ma"/>
+    <feComposite in="d" in2="ma" operator="in" result="u"/>
+    <feGaussianBlur in="u" stdDeviation="0.45"/>
   </filter>
-  <filter id="${p}-wet" x="-10%" y="-10%" width="120%" height="120%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="4" result="t"/>
-    <feDisplacementMap in="SourceGraphic" in2="t" scale="30" xChannelSelector="R" yChannelSelector="G" result="d"/>
-    <feGaussianBlur in="d" stdDeviation="3"/>
+  <filter id="${p}-wet" x="-8%" y="-15%" width="116%" height="130%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.009" numOctaves="3" seed="8" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="26" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation="2.4"/>
   </filter>
   <filter id="${p}-ink" x="-2%" y="-2%" width="104%" height="104%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="2" result="t"/>
-    <feDisplacementMap in="SourceGraphic" in2="t" scale="2.4" xChannelSelector="R" yChannelSelector="G"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.045" numOctaves="2" seed="2" result="t"/>
+    <feDisplacementMap in="SourceGraphic" in2="t" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
   </filter>
-  <filter id="${p}-grain" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="3" seed="9" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0.29  0 0 0 0 0.2  0 0 0 0 0.12  0 0 0 -1.6 1.05"/>
-  </filter>
-  <filter id="${p}-blur"><feGaussianBlur stdDeviation="5"/></filter>
-  <filter id="${p}-blur2"><feGaussianBlur stdDeviation="14"/></filter>
-  <pattern id="${p}-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)">
-    <line x1="0" y1="0" x2="0" y2="6" stroke="${C.ink}" stroke-width="0.9" opacity="0.42"/>
+  <filter id="${p}-soft" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="5"/></filter>
+  <filter id="${p}-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+  <pattern id="${p}-hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+    <line x1="0" y1="0" x2="0" y2="6" stroke="${C.inkDeep}" stroke-width="0.9" opacity="0.5"/>
   </pattern>
-  <pattern id="${p}-hatch2" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(-30)">
-    <line x1="0" y1="0" x2="0" y2="9" stroke="${C.ink}" stroke-width="0.7" opacity="0.28"/>
+  <pattern id="${p}-hatchF" width="4" height="4" patternUnits="userSpaceOnUse" patternTransform="rotate(-35)">
+    <line x1="0" y1="0" x2="0" y2="4" stroke="${C.inkDeep}" stroke-width="0.7" opacity="0.45"/>
   </pattern>
-  <pattern id="${p}-brick" width="28" height="12" patternUnits="userSpaceOnUse">
-    <path d="M0 0.5H28M0 6.5H28M7 0.5V6.5M21 6.5V12.5" stroke="${C.ink}" stroke-width="0.7" opacity="0.35" fill="none"/>
+  <pattern id="${p}-brick" width="26" height="11" patternUnits="userSpaceOnUse">
+    <path d="M0 0.5H26M0 6H26M6 0.5V6M19 6V11.5" stroke="${C.inkDeep}" stroke-width="0.8" opacity="0.32" fill="none"/>
   </pattern>
-  <pattern id="${p}-reed" width="40" height="30" patternUnits="userSpaceOnUse">
-    <path d="M5 30 C 6 18, 9 10, 12 2 M18 30 C 18 20, 20 12, 26 4 M30 30 C 31 22, 33 15, 36 9" stroke="${C.green}" stroke-width="1.2" fill="none" opacity="0.6"/>
+  <pattern id="${p}-brickS" width="14" height="6" patternUnits="userSpaceOnUse">
+    <path d="M0 0.4H14M0 3.2H14M3 0.4V3.2M10 3.2V6.4" stroke="${C.inkDeep}" stroke-width="0.6" opacity="0.3" fill="none"/>
   </pattern>
-  <linearGradient id="${p}-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.35"/></linearGradient>
+  <pattern id="${p}-weave" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
+    <path d="M0 4.5H9M4.5 0V9" stroke="#5e4630" stroke-width="1.3" opacity="0.75"/>
+  </pattern>
+  <pattern id="${p}-plank" width="40" height="7" patternUnits="userSpaceOnUse">
+    <path d="M0 6.5H40M13 0V6.5" stroke="${C.inkDeep}" stroke-width="0.8" opacity="0.45"/>
+  </pattern>
+  <pattern id="${p}-grass" width="34" height="18" patternUnits="userSpaceOnUse">
+    <path d="M3 18 l-2 -7 M5 18 l1 -9 M8 18 l4 -6 M20 18 l-3 -5 M22 18 l1 -8 M25 18 l3 -6" stroke="#5d6a3c" stroke-width="1.1" opacity="0.55" fill="none"/>
+  </pattern>
 </defs>`;
 }
 
+/* ------------------------------------------------------------- layers --- */
+/** A group whose shapes get the watercolour filter (soft wobbly edges, uneven pigment). */
+export const Wg = (p: string, body: string, extra = '') => `<g filter="url(#${p}-wc)" ${extra}>${body}</g>`;
+/** A group for clouds, foliage masses and mist: wetter, softer edges. */
+export const Wet = (p: string, body: string, extra = '') => `<g filter="url(#${p}-wet)" ${extra}>${body}</g>`;
+/** A group for ink lines and figures: a slight hand wobble. */
+export const Ig = (p: string, body: string, extra = '') => `<g filter="url(#${p}-ink)" ${extra}>${body}</g>`;
+
+export interface Layer {
+  depth: number;
+  body: string;
+  /** extra classes on the layer, e.g. an animation (see main.css: .fx-*) */
+  cls?: string;
+  /** inline style on the layer, e.g. a transform-origin for .fx-sway */
+  style?: string;
+}
+
+/** One composited layer. data-depth drives the parallax (app.ts). */
+export function layer(l: Layer): string {
+  return `<svg class="lyr ${l.cls ?? ''}" data-depth="${l.depth}"${l.style ? ` style="${l.style}"` : ''} viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${l.body}</svg>`;
+}
+
+/** The whole scene: one defs holder (sized 0, not display:none, or the filters stop working) and the layers. */
+export function sceneArt(p: string, layers: Layer[], extraDefs = ''): string {
+  return `<div class="art" data-art="${p}"><svg class="art-defs" width="0" height="0" aria-hidden="true">${defs(p)}${extraDefs ? `<defs>${extraDefs}</defs>` : ''}</svg>${layers.map(layer).join('')}</div>`;
+}
+
+/* -------------------------------------------------------------- shapes --- */
 /** Hand-drawn jitter for a polyline (deterministic). */
-export function wobble(points: [number, number][], seed: number, amt = 1.6, close = false): string {
+export function wobble(points: Pt[], seed: number, amt = 1.6, close = false): string {
   const r = rng(seed);
   const pts = points.map(([x, y]) => [x + (r() - 0.5) * amt * 2, y + (r() - 0.5) * amt * 2]);
-  let d = `M${pts[0][0].toFixed(1)} ${pts[0][1].toFixed(1)}`;
-  for (let i = 1; i < pts.length; i++) d += ` L${pts[i][0].toFixed(1)} ${pts[i][1].toFixed(1)}`;
+  let d = `M${f(pts[0][0])} ${f(pts[0][1])}`;
+  for (let i = 1; i < pts.length; i++) d += ` L${f(pts[i][0])} ${f(pts[i][1])}`;
   return close ? d + ' Z' : d;
+}
+
+/** A smooth curve through points (Catmull-Rom as cubic Béziers). */
+export function smooth(pts: Pt[], closed = true): string {
+  const n = pts.length;
+  if (n < 2) return '';
+  const P = (i: number) => pts[closed ? ((i % n) + n) % n : Math.max(0, Math.min(n - 1, i))];
+  let d = `M${f(P(0)[0])} ${f(P(0)[1])}`;
+  const segs = closed ? n : n - 1;
+  for (let i = 0; i < segs; i++) {
+    const p0 = P(i - 1), p1 = P(i), p2 = P(i + 1), p3 = P(i + 2);
+    const c1x = p1[0] + (p2[0] - p0[0]) / 6, c1y = p1[1] + (p2[1] - p0[1]) / 6;
+    const c2x = p2[0] - (p3[0] - p1[0]) / 6, c2y = p2[1] - (p3[1] - p1[1]) / 6;
+    d += ` C${f(c1x)} ${f(c1y)}, ${f(c2x)} ${f(c2y)}, ${f(p2[0])} ${f(p2[1])}`;
+  }
+  return closed ? d + ' Z' : d;
+}
+
+/** Outline of a variable-width band along a spine (for limbs, cloth, roads, rivers). */
+export function ribbon(spine: Pt[], widths: number[]): Pt[] {
+  const L: Pt[] = [], R: Pt[] = [];
+  spine.forEach((p, i) => {
+    const a = spine[Math.max(0, i - 1)], b = spine[Math.min(spine.length - 1, i + 1)];
+    let dx = b[0] - a[0], dy = b[1] - a[1];
+    const len = Math.hypot(dx, dy) || 1;
+    dx /= len;
+    dy /= len;
+    const w = widths[Math.min(i, widths.length - 1)] / 2;
+    L.push([p[0] - dy * w, p[1] + dx * w]);
+    R.push([p[0] + dy * w, p[1] - dx * w]);
+  });
+  return [...L, ...R.reverse()];
 }
 
 /** A rectangle with slightly uneven, hand-inked edges. */
 export function rough(x: number, y: number, w: number, h: number, seed: number, amt = 1.4): string {
   const r = rng(seed);
   const j = () => (r() - 0.5) * amt * 2;
-  return `M${x + j()} ${y + j()} L${x + w / 2 + j()} ${y + j()} L${x + w + j()} ${y + j()} L${x + w + j()} ${y + h / 2 + j()} L${x + w + j()} ${y + h + j()} L${x + w / 2 + j()} ${y + h + j()} L${x + j()} ${y + h + j()} L${x + j()} ${y + h / 2 + j()} Z`;
+  return `M${f(x + j())} ${f(y + j())} L${f(x + w / 2 + j())} ${f(y + j())} L${f(x + w + j())} ${f(y + j())} L${f(x + w + j())} ${f(y + h / 2 + j())} L${f(x + w + j())} ${f(y + h + j())} L${f(x + w / 2 + j())} ${f(y + h + j())} L${f(x + j())} ${f(y + h + j())} L${f(x + j())} ${f(y + h / 2 + j())} Z`;
 }
 
-/** Watercolour wash shape: colour, opacity and the wash filter. */
-export function wash(d: string, color: string, p: string, op = 0.85, extra = ''): string {
-  return `<path d="${d}" fill="${color}" opacity="${op}" filter="url(#${p}-wash)" style="mix-blend-mode:multiply" ${extra}/>`;
+/** A quad from four corners, jittered a little. */
+export function quad(a: Pt, b: Pt, c: Pt, d: Pt, seed = 1, amt = 1): string {
+  return wobble([a, b, c, d], seed, amt, true);
 }
 
-/** Ink outline. */
-export function inkLine(d: string, p: string, w = 1.6, color = C.ink, extra = ''): string {
-  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" filter="url(#${p}-ink)" ${extra}/>`;
+/** A watercolour wash: the colour, plus pigment pooled darker along its edge. Use inside Wg(). */
+export function wash(d: string, color: string, op = 0.9, extra = ''): string {
+  return `<path d="${d}" fill="${color}" opacity="${op}" ${extra}/><path d="${d}" fill="none" stroke="${shade(color, 0.68)}" stroke-width="2" stroke-linejoin="round" opacity="${(0.45 * op).toFixed(2)}"/>`;
 }
 
-/** Full-bleed paper and its grain, used as the first and last layers of a scene. */
-export function paperBase(p: string, w = 1600, h = 900, tone = C.paper): string {
-  return `<rect x="-40" y="-40" width="${w + 80}" height="${h + 80}" fill="${tone}"/>`;
+/** A flat fill with no pooled edge (skies, big grounds, inside Wg()). */
+export const fill = (d: string, color: string, op = 1, extra = '') => `<path d="${d}" fill="${color}" opacity="${op}" ${extra}/>`;
+
+/** An ink line. Use inside Ig(). */
+export function ink(d: string, w = 1.6, color = C.ink, extra = ''): string {
+  return `<path d="${d}" fill="none" stroke="${color}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" ${extra}/>`;
 }
-export function paperGrain(p: string, w = 1600, h = 900): string {
-  return `<rect x="-40" y="-40" width="${w + 80}" height="${h + 80}" filter="url(#${p}-grain)" opacity="0.5" style="mix-blend-mode:multiply" pointer-events="none"/>`;
+
+/** A filled, ink-outlined shape. Use inside Ig(). */
+export function inked(d: string, color: string, w = 1.4, extra = ''): string {
+  return `<path d="${d}" fill="${color}" stroke="${C.inkDeep}" stroke-width="${w}" stroke-linejoin="round" ${extra}/>`;
+}
+
+/** Parallel hatching inside a shape (shadow sides). Pass a unique clip id. */
+export function hatchIn(p: string, id: string, d: string, pattern = 'hatch', op = 1): string {
+  return `<clipPath id="${p}-${id}"><path d="${d}"/></clipPath><rect x="0" y="0" width="${W}" height="${H}" fill="url(#${p}-${pattern})" clip-path="url(#${p}-${id})" opacity="${op}"/>`;
+}
+
+/** A soft round glow (lamps, embers, the dawn). */
+export function glow(p: string, x: number, y: number, r: number, color: string, op = 0.6): string {
+  return `<circle cx="${f(x)}" cy="${f(y)}" r="${f(r)}" fill="${color}" opacity="${op}" filter="url(#${p}-glow)"/>`;
+}
+
+/** Scatter of grass tufts along a band. */
+export function tufts(seed: number, x0: number, x1: number, y0: number, y1: number, n: number, color = '#5d6a3c', size = 1): string {
+  const r = rng(seed);
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const x = x0 + r() * (x1 - x0);
+    const y = y0 + r() * (y1 - y0);
+    const k = size * (0.6 + 0.8 * ((y - y0) / Math.max(1, y1 - y0)));
+    s += `<path d="M${f(x)} ${f(y)} q${f(-3 * k)} ${f(-6 * k)} ${f(-5 * k)} ${f(-12 * k)} M${f(x + 2 * k)} ${f(y)} q${f(0.5 * k)} ${f(-8 * k)} ${f(1 * k)} ${f(-15 * k)} M${f(x + 4 * k)} ${f(y)} q${f(3 * k)} ${f(-5 * k)} ${f(7 * k)} ${f(-10 * k)}" stroke="${color}" stroke-width="${f(1.1 * Math.max(0.7, k))}" fill="none" stroke-linecap="round" opacity="0.8"/>`;
+  }
+  return s;
+}
+
+/** Foliage: overlapping leaf clusters in two or three tones, for trees and bushes. */
+export function foliage(seed: number, cx: number, cy: number, rx: number, ry: number, n: number, tones: string[], leaf = 9): string {
+  const r = rng(seed);
+  let s = '';
+  for (let i = 0; i < n; i++) {
+    const a = r() * Math.PI * 2;
+    const d = Math.sqrt(r());
+    const x = cx + Math.cos(a) * rx * d;
+    const y = cy + Math.sin(a) * ry * d;
+    const t = tones[Math.min(tones.length - 1, Math.floor(((y - (cy - ry)) / (2 * ry)) * tones.length + r() * 0.8))];
+    const k = leaf * (0.7 + r() * 0.6);
+    s += `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(k * 1.6)}" ry="${f(k)}" transform="rotate(${f(-30 + r() * 60)} ${f(x)} ${f(y)})" fill="${t}" opacity="${f(0.55 + r() * 0.4)}"/>`;
+  }
+  return s;
+}
+
+/** Full-bleed paper, the bottom of every scene. */
+export function paperBase(tone = C.paper): string {
+  return `<rect x="-60" y="-60" width="${W + 120}" height="${H + 120}" fill="${tone}"/>`;
 }
 
 /* ------------------------------------------------------------ figures --- */
-export interface FigureOpts {
-  x: number; // centre at the feet
-  y: number; // ground line
-  h: number; // standing height in px
-  pose?: 'stand' | 'sit' | 'kneel' | 'stoop';
-  head?: 'pagri' | 'turban' | 'dupatta' | 'police' | 'fez' | 'cap' | 'safa' | 'bare';
-  top?: string; // kurta / shirt colour
+export type Pose = 'stand' | 'walk' | 'stoop' | 'pull' | 'kneel' | 'sit' | 'lean';
+export type Dress = 'kurta' | 'kameez' | 'achkan' | 'uniform' | 'dhoti' | 'vest';
+export type Head = 'pagri' | 'turban' | 'police' | 'fez' | 'cap' | 'topi' | 'safa' | 'dupatta' | 'bare';
+
+export interface PersonOpts {
+  x: number; // feet (or seat) position
+  y: number;
+  h: number; // standing height in px; poses keep the same scale
+  pose?: Pose;
+  face?: 1 | -1; // 1 = facing right
+  dress?: Dress;
+  head?: Head;
+  top?: string;
   bottom?: string;
-  face?: 1 | -1; // facing right (1) or left (-1)
-  seed?: number;
-  extra?: string; // anything drawn on top in figure space (0..1 coordinates scaled by h)
+  headColor?: string;
+  shawl?: string; // dupatta / chaddar colour
+  skin?: string;
+  beard?: 'none' | 'stubble' | 'short' | 'full' | 'white';
+  feet?: 'bare' | 'chappal' | 'boots';
+  old?: boolean;
+  /** extra markup in figure units (feet at 0,0, height 100, facing right), drawn last */
+  extra?: string;
+  /** markup drawn behind the body, same units */
+  behind?: string;
 }
 
-/** An ink-silhouette person with a thin colour wash; reads well at any size. */
-export function figure(p: string, o: FigureOpts): string {
-  const { x, y, h } = o;
-  const s = h / 100; // units: figure is 100 tall when standing
-  const f = o.face ?? 1;
-  const top = o.top ?? C.white;
-  const bottom = o.bottom ?? C.white;
-  const pose = o.pose ?? 'stand';
+interface Skel {
+  head: Pt; neck: Pt; sh: [Pt, Pt]; chest: Pt; waist: Pt; hip: [Pt, Pt];
+  kn: [Pt, Pt]; an: [Pt, Pt]; toe: [Pt, Pt]; el: [Pt, Pt]; ha: [Pt, Pt];
+  hem: [Pt, Pt]; // kurta hem corners (back, front)
+}
+
+/** Joint positions per pose, in a figure 100 units tall with the feet at (0,0), facing right. */
+const SKEL: Record<Pose, Skel> = {
+  stand: {
+    head: [1.5, -91], neck: [0.8, -84], sh: [[-8.5, -80], [10, -79.5]], chest: [1, -71], waist: [1, -56],
+    hip: [[-6, -48], [7, -48]], kn: [[-4.5, -25], [5.5, -25]], an: [[-4, -3], [6, -3]], toe: [[1, -0.6], [11, -0.6]],
+    el: [[-11.5, -61], [14, -61]], ha: [[-12, -45], [15, -44.5]], hem: [[-11, -29], [12, -29]],
+  },
+  walk: {
+    head: [2.5, -91], neck: [1.6, -84], sh: [[-7.5, -80], [11, -79.5]], chest: [2, -71], waist: [1.5, -56],
+    hip: [[-5.5, -48], [7, -48]], kn: [[-8, -25], [9, -26]], an: [[-13, -3], [12, -3]], toe: [[-8, -0.6], [18, -0.6]],
+    el: [[-14, -62], [16, -60]], ha: [[-18, -47], [20, -46]], hem: [[-13, -29], [14, -29]],
+  },
+  stoop: {
+    head: [20, -82], neck: [15, -78], sh: [[5, -76], [17, -73]], chest: [10, -69], waist: [4, -57],
+    hip: [[-5, -48], [6, -48]], kn: [[-4, -25], [6, -25]], an: [[-4, -3], [6.5, -3]], toe: [[1, -0.6], [11.5, -0.6]],
+    el: [[13, -62], [24, -61]], ha: [[24, -62], [31, -64]], hem: [[-9, -29], [13, -30]],
+  },
+  pull: {
+    head: [6, -90], neck: [4.5, -83.5], sh: [[-5, -79.5], [13, -78.5]], chest: [3.5, -70.5], waist: [1.5, -56],
+    hip: [[-6, -48], [7, -48]], kn: [[-5, -25], [6, -25]], an: [[-6, -3], [7, -3]], toe: [[-1, -0.6], [12, -0.6]],
+    el: [[8, -70], [21, -76]], ha: [[19, -83], [27, -88]], hem: [[-11, -29], [12, -29]],
+  },
+  kneel: {
+    head: [11, -73], neck: [8, -67], sh: [[-1, -63], [14, -62]], chest: [5, -55], waist: [2, -43],
+    hip: [[-4, -35], [7, -35]], kn: [[-10, -3], [18, -21]], an: [[-26, -2.5], [17, -2.5]], toe: [[-31, -0.6], [24, -0.6]],
+    el: [[12, -47], [22, -47]], ha: [[24, -37], [31, -36]], hem: [[-12, -17], [16, -22]],
+  },
+  sit: {
+    head: [2, -59], neck: [1.5, -52], sh: [[-8, -48], [10, -47.5]], chest: [1.5, -40], waist: [1, -26],
+    hip: [[-7, -12], [8, -12]], kn: [[-18, -6], [19, -7]], an: [[4, -3.5], [-2, -3]], toe: [[10, -2], [-8, -1.5]],
+    el: [[-12, -30], [14, -30]], ha: [[-3, -21], [11, -20]], hem: [[-19, -5], [20, -6]],
+  },
+  lean: {
+    head: [-1, -91], neck: [-1, -84], sh: [[-10, -80], [8.5, -79.5]], chest: [-1, -71], waist: [0, -56],
+    hip: [[-6, -48], [7, -48]], kn: [[-4.5, -25], [6, -25]], an: [[-5, -3], [7, -3]], toe: [[0, -0.6], [12, -0.6]],
+    el: [[-12, -62], [15, -62]], ha: [[-9, -48], [21, -50]], hem: [[-11, -29], [12, -29]],
+  },
+};
+
+const mid = (a: Pt, b: Pt): Pt => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+
+/** A person: ink outlines, flat watercolour clothes, a simple face. Returns markup for an Ig() group. */
+export function person(o: PersonOpts): string {
+  const k = SKEL[o.pose ?? 'stand'];
+  const s = o.h / 100;
+  const sw = (px: number) => f(px / s); // stroke width that stays ~px on screen
   const ink = C.inkDeep;
-  let body = '';
-  // all coordinates in a 100-high figure with feet at (0,0), x to the right
-  if (pose === 'stand' || pose === 'stoop') {
-    const lean = pose === 'stoop' ? 7 : 0;
-    body += `<path d="M-7 0 L-6 -44 L6 -44 L7 0 Z" fill="${bottom}"/>`; // legs/salwar
-    body += `<path d="M-7 0 L-5 -2 M7 0 L5 -2" stroke="${ink}" stroke-width="2"/>`;
-    body += `<path d="M${-12 + lean} -78 Q${-15 + lean} -60 -12 -36 L12 -36 Q${15 + lean} -60 ${12 + lean} -78 Q${lean} -82 ${-12 + lean} -78 Z" fill="${top}"/>`; // kurta
-    body += `<path d="M${-12 + lean} -76 Q${-18 + lean} -60 -14 -44" stroke="${top}" stroke-width="5" fill="none" stroke-linecap="round"/>`; // back arm
-    body += `<path d="M${10 + lean} -76 Q${17 + lean} -62 ${15 + lean} -48" stroke="${top}" stroke-width="5" fill="none" stroke-linecap="round"/>`; // front arm
-    body += `<ellipse cx="${lean * 1.3 + 1.5 * f}" cy="-88" rx="7.5" ry="9" fill="#8a6a4f"/>`; // head
-  } else if (pose === 'sit') {
-    body += `<path d="M-14 0 Q-16 -10 -10 -14 L16 -14 Q20 -6 18 0 Z" fill="${bottom}"/>`;
-    body += `<path d="M-12 -56 Q-15 -36 -12 -14 L12 -14 Q15 -36 12 -56 Q0 -60 -12 -56 Z" fill="${top}"/>`;
-    body += `<path d="M10 -54 Q18 -40 14 -26" stroke="${top}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    body += `<ellipse cx="${1.5 * f}" cy="-66" rx="7.5" ry="9" fill="#8a6a4f"/>`;
-  } else if (pose === 'kneel') {
-    body += `<path d="M-16 0 L-10 -18 L10 -20 L14 0 Z" fill="${bottom}"/>`;
-    body += `<path d="M-10 -62 Q-14 -40 -10 -20 L12 -20 Q18 -40 16 -60 Q2 -66 -10 -62 Z" fill="${top}"/>`;
-    body += `<path d="M14 -58 Q26 -44 30 -30" stroke="${top}" stroke-width="5" fill="none" stroke-linecap="round"/>`;
-    body += `<ellipse cx="${6 * f}" cy="-72" rx="7.5" ry="9" fill="#8a6a4f"/>`;
+  const top = o.top ?? '#ece3cf';
+  const bottom = o.bottom ?? top;
+  const skin = o.skin ?? C.skin;
+  const dress = o.dress ?? 'kurta';
+  const pose = o.pose ?? 'stand';
+  const line = (pts: Pt[], w: number, col: string) =>
+    `<path d="${smooth(pts, false)}" fill="none" stroke="${ink}" stroke-width="${f(w + 2.2 / s)}" stroke-linecap="round" stroke-linejoin="round"/>` +
+    `<path d="${smooth(pts, false)}" fill="none" stroke="${col}" stroke-width="${f(w)}" stroke-linecap="round" stroke-linejoin="round"/>`;
+  const shape = (pts: Pt[], col: string, extra = '') => `<path d="${smooth(pts)}" fill="${col}" stroke="${ink}" stroke-width="${sw(1.15)}" stroke-linejoin="round" ${extra}/>`;
+  const fold = (d: string, op = 0.45) => `<path d="${d}" fill="none" stroke="${ink}" stroke-width="${sw(0.9)}" stroke-linecap="round" opacity="${op}"/>`;
+  const hipM = mid(k.hip[0], k.hip[1]);
+  let back = '', legs = '', torso = '', front = '', headS = '';
+
+  // ---- legs and feet
+  const legW = dress === 'uniform' ? 6.2 : dress === 'dhoti' ? 6 : 8.5;
+  const legCol = dress === 'uniform' ? (o.bottom ?? C.khaki) : bottom;
+  for (const i of [0, 1]) {
+    const shade2 = i === 0 ? shade(legCol, 0.86) : legCol;
+    if (dress === 'uniform') {
+      // shorts to the knee, puttees below, boots
+      legs += line([k.hip[i], mid(k.hip[i], k.kn[i]), [k.kn[i][0], k.kn[i][1] - 2]], 8, shade2);
+      legs += line([[k.kn[i][0], k.kn[i][1] + 2], k.an[i]], 5, i === 0 ? '#6f6247' : '#857552');
+      legs += fold(`M${f(k.kn[i][0] - 2.5)} ${f(k.kn[i][1] + 6)} l5 -1.5 M${f(k.kn[i][0] - 2.5)} ${f(k.kn[i][1] + 12)} l5 -1.5 M${f(k.an[i][0] - 2.5)} ${f(k.an[i][1] - 6)} l5 -1.5`, 0.5);
+    } else {
+      legs += line([k.hip[i], k.kn[i], k.an[i]], legW, shade2);
+      legs += fold(`M${f(k.kn[i][0] - 1)} ${f(k.kn[i][1] + 4)} q2 6 0 12`, 0.35);
+    }
+    const feet = o.feet ?? (dress === 'uniform' ? 'boots' : 'chappal');
+    const [ax, ay] = k.an[i];
+    const [tx, ty] = k.toe[i];
+    const footCol = feet === 'boots' ? '#211812' : feet === 'bare' ? skin : '#4a3020';
+    legs += `<path d="M${f(ax - 2.5)} ${f(ay - (feet === 'boots' ? 4 : 1))} L${f(tx)} ${f(ty - 1.2)} Q${f(tx + 1.5)} ${f(ty + 0.6)} ${f(tx - 1)} ${f(ty + 0.6)} L${f(ax - 3.2)} ${f(ay + 3.4)} Z" fill="${footCol}" stroke="${ink}" stroke-width="${sw(1)}" stroke-linejoin="round"/>`;
   }
-  const hy = pose === 'stand' || pose === 'stoop' ? -88 : pose === 'sit' ? -66 : -72;
-  const hx = pose === 'kneel' ? 6 * f : pose === 'stoop' ? 9 : 1.5 * f;
-  let head = '';
+
+  // ---- torso and garment
+  const shM = mid(k.sh[0], k.sh[1]);
+  const hemM = mid(k.hem[0], k.hem[1]);
+  if (dress === 'uniform') {
+    torso += shape(ribbon([k.neck, shM, k.chest, k.waist, hipM, [hipM[0] + 0.5, hipM[1] + 6]], [8, 20, 19, 16.5, 18, 18.5]), top);
+    torso += `<path d="M${f(k.waist[0] - 8.5)} ${f(k.waist[1] + 1)} L${f(k.waist[0] + 8.5)} ${f(k.waist[1] + 1)}" stroke="#4d3a22" stroke-width="2.4"/>`;
+    torso += fold(`M${f(k.chest[0] + 2)} ${f(k.chest[1] - 6)} L${f(k.waist[0] + 2)} ${f(k.waist[1])} M${f(k.chest[0] - 5)} ${f(k.chest[1] - 3)} h6 M${f(k.chest[0] + 4)} ${f(k.chest[1] - 3)} h5`, 0.55);
+  } else if (dress === 'achkan') {
+    // a long buttoned coat to the knee, high collar
+    torso += shape(ribbon([k.neck, shM, k.chest, k.waist, hipM, hemM], [8, 20.5, 19, 16.5, 19, 22]), top);
+    const bx = (k.chest[0] + 3.5), by0 = k.neck[1] + 4;
+    for (let b = 0; b < 6; b++) torso += `<circle cx="${f(bx + b * 0.2)}" cy="${f(by0 + b * 6.2)}" r="0.75" fill="${shade(top, 0.5)}"/>`;
+    torso += fold(`M${f(bx + 0.8)} ${f(by0 - 2)} L${f(hemM[0] + 3)} ${f(hemM[1])}`, 0.5);
+  } else if (dress === 'dhoti' || dress === 'vest') {
+    torso += shape(ribbon([k.neck, shM, k.chest, k.waist, hipM], [8, 20, 18.5, 16, 17.5]), top);
+    torso += shape(ribbon([k.waist, hipM, mid(hipM, k.kn[1]), [k.kn[1][0] + 1, k.kn[1][1] + 8]], [16, 19, 18, 16]), bottom);
+    torso += fold(`M${f(hipM[0])} ${f(hipM[1])} q1 10 -1 22 M${f(hipM[0] + 4)} ${f(hipM[1] + 2)} q1 9 0 18`, 0.4);
+  } else {
+    // kurta / kameez: long shirt with side slits
+    torso += shape(ribbon([k.neck, shM, k.chest, k.waist, hipM, hemM], [8, 20, 18.5, 16, 18.5, dress === 'kameez' ? 20 : 22]), top);
+    torso += fold(`M${f(k.neck[0] + 1.5)} ${f(k.neck[1] + 2)} l0.5 8 M${f(hipM[0] - 3)} ${f(hipM[1] + 2)} q-1 8 -3 15 M${f(hipM[0] + 4)} ${f(hipM[1] + 3)} q1 7 0.5 14`, 0.4);
+  }
+  // a thin shadow along the back of the torso
+  torso += `<path d="${smooth(ribbon([shM, k.chest, k.waist, hipM], [20, 18.5, 16, 18.5]).slice(0, 4), false)}" fill="none" stroke="${C.shadow}" stroke-width="${f(3.5)}" opacity="0.18"/>`;
+
+  // ---- arms
+  const sleeve = dress === 'uniform' ? top : dress === 'vest' ? skin : top;
+  const armW = dress === 'uniform' ? 5.6 : 6.2;
+  back += line([k.sh[0], k.el[0], k.ha[0]], armW, shade(sleeve, 0.86));
+  back += `<circle cx="${f(k.ha[0][0])}" cy="${f(k.ha[0][1])}" r="2.6" fill="${shade(skin, 0.9)}" stroke="${ink}" stroke-width="${sw(1)}"/>`;
+  front += line([k.sh[1], k.el[1], k.ha[1]], armW, sleeve);
+  front += `<circle cx="${f(k.ha[1][0])}" cy="${f(k.ha[1][1])}" r="2.7" fill="${skin}" stroke="${ink}" stroke-width="${sw(1)}"/>`;
+
+  // ---- head
+  const [hx, hy] = k.head;
+  const fw = 1; // the face is drawn facing right; the whole figure flips for -1
+  headS += `<path d="M${f(k.neck[0] - 2.6)} ${f(k.neck[1] + 2)} L${f(k.neck[0] - 2.4)} ${f(hy + 4)} L${f(k.neck[0] + 3)} ${f(hy + 4)} L${f(k.neck[0] + 3.2)} ${f(k.neck[1] + 2)} Z" fill="${shade(skin, 0.88)}"/>`;
+  headS += `<ellipse cx="${f(hx)}" cy="${f(hy)}" rx="6" ry="7" fill="${skin}" stroke="${ink}" stroke-width="${sw(1.1)}"/>`;
+  // nose and brow in three-quarter view
+  headS += `<path d="M${f(hx + 5.6 * fw)} ${f(hy - 1.5)} l${f(1.4 * fw)} 2.6 l${f(-1.3 * fw)} 0.6" fill="${skin}" stroke="${ink}" stroke-width="${sw(0.9)}" stroke-linejoin="round"/>`;
+  headS += `<path d="M${f(hx + 1.2)} ${f(hy - 2.6)} q1.6 -0.9 3.2 0" stroke="${ink}" stroke-width="${sw(1)}" fill="none"/>`;
+  headS += `<circle cx="${f(hx + 2.8)}" cy="${f(hy - 1)}" r="0.65" fill="${ink}"/>`;
+  headS += `<path d="M${f(hx - 3.2)} ${f(hy - 1.2)} q-1.2 1 -0.2 2.6" stroke="${ink}" stroke-width="${sw(0.8)}" fill="none" opacity="0.7"/>`; // ear
+  if (o.beard && o.beard !== 'none') {
+    const bc = o.beard === 'white' ? '#e9e2d2' : o.beard === 'stubble' ? shade(skin, 0.7) : '#2b211a';
+    const by = o.beard === 'full' ? 6.5 : o.beard === 'white' ? 5.5 : 3.6;
+    headS += `<path d="M${f(hx - 3.6)} ${f(hy + 0.5)} Q${f(hx - 2)} ${f(hy + by + 3)} ${f(hx + 2.5)} ${f(hy + by + 2)} Q${f(hx + 6)} ${f(hy + by)} ${f(hx + 6)} ${f(hy + 2.2)} L${f(hx + 3.5)} ${f(hy + 2.6)} Q${f(hx)} ${f(hy + 2)} ${f(hx - 3.6)} ${f(hy + 0.5)} Z" fill="${bc}" stroke="${ink}" stroke-width="${sw(0.8)}" opacity="${o.beard === 'stubble' ? 0.5 : 0.96}"/>`;
+  } else {
+    headS += `<path d="M${f(hx + 3)} ${f(hy + 3.4)} q1.4 0.5 2.4 -0.2" stroke="${ink}" stroke-width="${sw(0.8)}" fill="none" opacity="0.7"/>`;
+  }
+  const hc = o.headColor;
   switch (o.head ?? 'pagri') {
     case 'pagri':
-      head = `<path d="M${hx - 9} ${hy - 2} Q${hx - 10} ${hy - 15} ${hx} ${hy - 16} Q${hx + 10} ${hy - 15} ${hx + 9} ${hy - 2} Q${hx} ${hy - 6} ${hx - 9} ${hy - 2} Z" fill="${C.white}" stroke="${ink}" stroke-width="0.8"/>
-              <path d="M${hx + 2} ${hy - 16} q4 -6 9 -7 q-2 5 -6 9" fill="${C.white}" stroke="${ink}" stroke-width="0.7"/>`;
+      headS += `<path d="M${f(hx - 6.8)} ${f(hy - 0.5)} C${f(hx - 8.5)} ${f(hy - 9)} ${f(hx - 3)} ${f(hy - 13.5)} ${f(hx + 2)} ${f(hy - 13)} C${f(hx + 7.5)} ${f(hy - 12.5)} ${f(hx + 8.5)} ${f(hy - 7)} ${f(hx + 6.6)} ${f(hy - 3.2)} C${f(hx + 2)} ${f(hy - 5.5)} ${f(hx - 3)} ${f(hy - 4)} ${f(hx - 6.8)} ${f(hy - 0.5)} Z" fill="${hc ?? '#f2ece0'}" stroke="${ink}" stroke-width="${sw(1)}"/>` +
+        fold(`M${f(hx - 6)} ${f(hy - 4)} Q${f(hx)} ${f(hy - 10)} ${f(hx + 7)} ${f(hy - 6)} M${f(hx - 5)} ${f(hy - 8)} Q${f(hx + 1)} ${f(hy - 13)} ${f(hx + 6)} ${f(hy - 10)}`, 0.5) +
+        `<path d="M${f(hx - 6.5)} ${f(hy - 1)} q-3.5 5 -2.6 11" stroke="${hc ?? '#f2ece0'}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`;
       break;
     case 'turban':
-      // a big wrapped turban with its tail (shamla) hanging behind, as the chowkidar wears it
-      head = `<path d="M${hx - 11} ${hy - 1} Q${hx - 13} ${hy - 18} ${hx} ${hy - 19} Q${hx + 13} ${hy - 18} ${hx + 11} ${hy - 1} Q${hx} ${hy - 5} ${hx - 11} ${hy - 1} Z" fill="#c8a86a" stroke="${ink}" stroke-width="0.8"/>
-              <path d="M${hx - 10} ${hy - 7} Q${hx} ${hy - 12} ${hx + 10} ${hy - 7} M${hx - 8} ${hy - 13} Q${hx} ${hy - 17} ${hx + 8} ${hy - 13}" stroke="${ink}" stroke-width="0.6" fill="none" opacity="0.55"/>
-              <path d="M${hx - 10} ${hy - 2} q-5 9 -2 20" stroke="#c8a86a" stroke-width="3.4" fill="none" stroke-linecap="round"/>`;
+      headS += `<path d="M${f(hx - 7.5)} ${f(hy)} C${f(hx - 10)} ${f(hy - 11)} ${f(hx - 3)} ${f(hy - 15.5)} ${f(hx + 2)} ${f(hy - 15)} C${f(hx + 9)} ${f(hy - 14.5)} ${f(hx + 10)} ${f(hy - 7)} ${f(hx + 7.4)} ${f(hy - 2.5)} C${f(hx + 2)} ${f(hy - 5.5)} ${f(hx - 3)} ${f(hy - 4)} ${f(hx - 7.5)} ${f(hy)} Z" fill="${hc ?? '#c8a86a'}" stroke="${ink}" stroke-width="${sw(1)}"/>` +
+        fold(`M${f(hx - 7)} ${f(hy - 5)} Q${f(hx)} ${f(hy - 11)} ${f(hx + 8)} ${f(hy - 6)} M${f(hx - 6)} ${f(hy - 10)} Q${f(hx + 1)} ${f(hy - 15)} ${f(hx + 7)} ${f(hy - 11)}`, 0.5) +
+        `<path d="M${f(hx - 7)} ${f(hy - 1)} q-4.5 7 -3 17" stroke="${hc ?? '#c8a86a'}" stroke-width="3" fill="none" stroke-linecap="round"/>`;
       break;
     case 'police':
-      head = `<path d="M${hx - 9} ${hy - 2} Q${hx - 10} ${hy - 15} ${hx} ${hy - 16} Q${hx + 10} ${hy - 15} ${hx + 9} ${hy - 2} Z" fill="${C.red}" stroke="${ink}" stroke-width="0.8"/>
-              <path d="M${hx - 8} ${hy - 6} L${hx + 8} ${hy - 6}" stroke="${C.khaki}" stroke-width="2.4"/>
-              <path d="M${hx + 3} ${hy - 16} q5 -9 10 -10 q-2 7 -7 11" fill="${C.khaki}" stroke="${ink}" stroke-width="0.7"/>`;
-      break;
-    case 'dupatta':
-      head = `<path d="M${hx - 10} ${hy + 12} Q${hx - 13} ${hy - 6} ${hx - 3} ${hy - 12} Q${hx + 9} ${hy - 14} ${hx + 10} ${hy - 2} L${hx + 6} ${hy + 4} Q${hx - 2} ${hy - 6} ${hx - 6} ${hy + 6} Q${hx - 10} ${hy + 30} ${hx - 18} ${hy + 52} L${hx - 22} ${hy + 50} Z" fill="${C.white}" stroke="${ink}" stroke-width="0.7" opacity="0.97"/>`;
+      headS += `<path d="M${f(hx - 7)} ${f(hy - 0.5)} C${f(hx - 8.5)} ${f(hy - 10)} ${f(hx - 3)} ${f(hy - 14)} ${f(hx + 2)} ${f(hy - 13.5)} C${f(hx + 8)} ${f(hy - 13)} ${f(hx + 9)} ${f(hy - 7)} ${f(hx + 6.8)} ${f(hy - 3)} C${f(hx + 2)} ${f(hy - 5.5)} ${f(hx - 3)} ${f(hy - 4)} ${f(hx - 7)} ${f(hy - 0.5)} Z" fill="${hc ?? '#a5432f'}" stroke="${ink}" stroke-width="${sw(1)}"/>` +
+        `<path d="M${f(hx - 6.5)} ${f(hy - 4.5)} Q${f(hx)} ${f(hy - 9)} ${f(hx + 7)} ${f(hy - 5.6)}" stroke="#d9c79c" stroke-width="2" fill="none"/>` +
+        `<path d="M${f(hx + 1)} ${f(hy - 13.5)} q3 -7 8 -8 q-1 5 -5.5 9 z" fill="#d9c79c" stroke="${ink}" stroke-width="${sw(0.8)}"/>`;
       break;
     case 'fez':
-      head = `<path d="M${hx - 7} ${hy - 6} L${hx - 6} ${hy - 17} L${hx + 6} ${hy - 17} L${hx + 7} ${hy - 6} Z" fill="${C.red}" stroke="${ink}" stroke-width="0.7"/>
-              <path d="M${hx} ${hy - 17} q3 4 1 10" stroke="${ink}" stroke-width="0.8" fill="none"/>`;
+      headS += `<path d="M${f(hx - 5.6)} ${f(hy - 4)} L${f(hx - 4.8)} ${f(hy - 13)} L${f(hx + 5.2)} ${f(hy - 13.2)} L${f(hx + 6)} ${f(hy - 4.4)} Q${f(hx)} ${f(hy - 6)} ${f(hx - 5.6)} ${f(hy - 4)} Z" fill="${hc ?? '#8e2a22'}" stroke="${ink}" stroke-width="${sw(1)}"/>` +
+        `<path d="M${f(hx)} ${f(hy - 13.2)} q-3 3 -3.6 8" stroke="#1d1410" stroke-width="${sw(1.4)}" fill="none"/>` +
+        `<path d="M${f(hx - 5.8)} ${f(hy - 3)} q-0.8 -3 0 -4 M${f(hx + 5.8)} ${f(hy - 3.4)} q0.5 -1.2 0.3 -2.2" stroke="#2b211a" stroke-width="1.4" fill="none"/>`;
       break;
     case 'cap':
-      head = `<path d="M${hx - 8} ${hy - 4} Q${hx} ${hy - 15} ${hx + 8} ${hy - 4} Z" fill="${C.white}" stroke="${ink}" stroke-width="0.7"/>`;
+    case 'topi':
+      headS += `<path d="M${f(hx - 6.2)} ${f(hy - 3)} Q${f(hx - 5)} ${f(hy - 10.5)} ${f(hx + 1)} ${f(hy - 10.5)} Q${f(hx + 6.5)} ${f(hy - 10)} ${f(hx + 6.4)} ${f(hy - 3.6)} Q${f(hx)} ${f(hy - 5.4)} ${f(hx - 6.2)} ${f(hy - 3)} Z" fill="${hc ?? '#f2ece0'}" stroke="${ink}" stroke-width="${sw(1)}"/>` +
+        `<path d="M${f(hx - 5.8)} ${f(hy - 1.5)} q-0.8 -2.4 -0.2 -3.4" stroke="#2b211a" stroke-width="1.6" fill="none"/>`;
       break;
     case 'safa':
-      head = `<path d="M${hx - 9} ${hy - 3} Q${hx - 6} ${hy - 13} ${hx + 2} ${hy - 12} Q${hx + 10} ${hy - 10} ${hx + 9} ${hy - 3} Q${hx} ${hy - 7} ${hx - 9} ${hy - 3} Z" fill="#d8ccb2" stroke="${ink}" stroke-width="0.7"/>`;
+      headS += `<path d="M${f(hx - 6.8)} ${f(hy - 1)} C${f(hx - 7.5)} ${f(hy - 8)} ${f(hx - 2)} ${f(hy - 11.5)} ${f(hx + 2)} ${f(hy - 11)} C${f(hx + 7)} ${f(hy - 10.5)} ${f(hx + 8)} ${f(hy - 6)} ${f(hx + 6.4)} ${f(hy - 3)} C${f(hx + 2)} ${f(hy - 5)} ${f(hx - 3)} ${f(hy - 4)} ${f(hx - 6.8)} ${f(hy - 1)} Z" fill="${hc ?? '#ddd2ba'}" stroke="${ink}" stroke-width="${sw(1)}"/>` +
+        fold(`M${f(hx - 6)} ${f(hy - 4.5)} Q${f(hx)} ${f(hy - 9)} ${f(hx + 6.5)} ${f(hy - 5.5)}`, 0.45);
       break;
+    case 'dupatta': {
+      const dc = o.shawl ?? hc ?? '#f1ebdf';
+      // over the head, round the face, falling behind to the hips
+      back += `<path d="M${f(hx - 6)} ${f(hy - 7)} C${f(hx - 13)} ${f(hy + 6)} ${f(k.sh[0][0] - 6)} ${f(k.sh[0][1] + 6)} ${f(k.sh[0][0] - 7)} ${f(k.waist[1] + 12)} L${f(k.sh[0][0] + 3)} ${f(k.waist[1] + 14)} C${f(k.sh[0][0] + 2)} ${f(k.chest[1])} ${f(hx - 2)} ${f(hy + 8)} ${f(hx - 1)} ${f(hy - 6)} Z" fill="${shade(dc, 0.9)}" stroke="${ink}" stroke-width="${sw(1)}"/>`;
+      headS += `<path d="M${f(hx - 7.5)} ${f(hy + 3)} C${f(hx - 9)} ${f(hy - 8)} ${f(hx - 3)} ${f(hy - 12.5)} ${f(hx + 2.5)} ${f(hy - 11.5)} C${f(hx + 7.5)} ${f(hy - 10.5)} ${f(hx + 8.5)} ${f(hy - 5)} ${f(hx + 7.2)} ${f(hy - 2.5)} L${f(hx + 4.5)} ${f(hy - 4.5)} C${f(hx + 3)} ${f(hy - 7.5)} ${f(hx - 3)} ${f(hy - 8)} ${f(hx - 4)} ${f(hy - 2)} C${f(hx - 4.5)} ${f(hy + 2)} ${f(hx - 4)} ${f(hy + 5)} ${f(hx - 2)} ${f(hy + 8)} Z" fill="${dc}" stroke="${ink}" stroke-width="${sw(1)}"/>`;
+      // the front end across the shoulder
+      front += `<path d="M${f(hx - 2.5)} ${f(hy + 7)} C${f(k.chest[0] + 6)} ${f(k.neck[1] + 6)} ${f(k.sh[1][0] + 2)} ${f(k.sh[1][1] + 2)} ${f(k.sh[1][0] + 1)} ${f(k.chest[1] + 6)} L${f(k.sh[1][0] - 5)} ${f(k.chest[1] + 5)} C${f(k.chest[0] + 1)} ${f(k.neck[1] + 8)} ${f(hx - 4)} ${f(hy + 9)} ${f(hx - 2.5)} ${f(hy + 7)} Z" fill="${dc}" stroke="${ink}" stroke-width="${sw(0.9)}" opacity="0.96"/>`;
+      break;
+    }
     case 'bare':
-      head = `<path d="M${hx - 7} ${hy - 4} Q${hx} ${hy - 13} ${hx + 7} ${hy - 4}" fill="${ink}"/>`;
+      headS += `<path d="M${f(hx - 6)} ${f(hy - 1)} Q${f(hx - 6)} ${f(hy - 8.5)} ${f(hx + 1)} ${f(hy - 7.8)} Q${f(hx + 6)} ${f(hy - 7)} ${f(hx + 5.5)} ${f(hy - 3.5)} Q${f(hx)} ${f(hy - 5)} ${f(hx - 6)} ${f(hy - 1)} Z" fill="#2b211a"/>`;
       break;
   }
-  const flip = f === -1 ? ` scale(-1,1)` : '';
-  return `<g transform="translate(${x},${y}) scale(${s})${flip}" filter="url(#${p}-ink)">
-    <g stroke="${ink}" stroke-width="${1.1 / s > 1.6 ? 1.6 : 1.1}" stroke-linejoin="round">${body}</g>${head}${o.extra ?? ''}
-  </g>`;
+  if (o.old) headS += fold(`M${f(hx + 1)} ${f(hy - 4.4)} q2 -0.6 4 0 M${f(hx + 3.2)} ${f(hy + 1.2)} q1 1 2.4 0.4`, 0.55);
+
+  const flip = (o.face ?? 1) === -1 ? ' scale(-1,1)' : '';
+  return `<g transform="translate(${f(o.x)},${f(o.y)}) scale(${f(s)})${flip}">${o.behind ?? ''}${back}${legs}${torso}${front}${headS}${o.extra ?? ''}</g>`;
+}
+
+/** A soft ground shadow under a figure or object (inside a Wg() group or alone). */
+export function groundShadow(x: number, y: number, rx: number, ry = rx * 0.18, op = 0.28): string {
+  return `<ellipse cx="${f(x)}" cy="${f(y)}" rx="${f(rx)}" ry="${f(ry)}" fill="${C.shadow}" opacity="${op}" style="mix-blend-mode:multiply"/>`;
 }
