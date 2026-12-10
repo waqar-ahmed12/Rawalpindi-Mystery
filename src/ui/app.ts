@@ -189,7 +189,7 @@ export class App {
       h('div.t', {},
         h('div.kicker.print', {}, 'Rawalpindi · 1933'),
         h('h1', {}, 'The Rawalpindi Experiments'),
-        h('div.urdu.alt', { lang: 'ur' }, 'راولپنڈی کے تجربے'),
+        h('div.urdu.alt', { lang: 'ur' }, 'دی راولپنڈی ایکسپیریمنٹس'),
         h('div.rule'),
         h('div.tag', {}, 'A murder in the monsoon, on the real 1929 map of the city'),
         h('div.menu', {},
