@@ -1,0 +1,19 @@
+{
+  "_how": "Waqar's verdicts on the story and the rules from design/LANGUAGE.md, for tests/story-critic.test.ts. Every `npm test` judges every spoken line against them. After he reads or plays, add his words here as a fact, a speaker rule or a phrase: that is how the critic learns. The actor is whoever writes the lines (a Claude session); it edits until the critic is quiet.",
+  "words": [
+    "10 Dec: 'Where is his mat?' The text and the picture must agree.",
+    "10 Dec: the well is inside, as painted; change the text, not the picture.",
+    "9 Dec: give both versions, English and the way people really spoke, even if it sounds unusual."
+  ],
+  "facts": [
+    { "bad": "well (that is |that's |was )?(outside|beside|by) the (door|houses|village)|boohe de baahar khooh", "why": "The well stands in the courtyard inside the village walls (Waqar, 10 Dec)." },
+    { "bad": "\\bold Karam\\b", "why": "Narration is Karam himself; he never calls himself 'old Karam' (consistency check, 9 Dec)." }
+  ],
+  "onlyFor": [
+    { "word": "\\bfer\\b", "speakers": ["noor"], "why": "'fer' is Doabi: only Noor says it (LANGUAGE.md 4.5)." }
+  ],
+  "needsId": ["masi", "fazlu", "rehmat", "inspector", "noor", "karamOld", "bilal"],
+  "_needsId": "Karam is left out: his city lines are Urdu (no check needed); his Pothohari lines to Tanch people carry ids anyway.",
+  "maxChars": 320,
+  "chapter1Spoilers": ["decoy", "consent form", "explained to the subject", "\\bbhog\\b", "sign as a witness", "Masi's letters"]
+}
