@@ -220,7 +220,7 @@ After:
 > J—Jagat Singh. Sipahi. Tanch da. Mera graan.
 
 **Inspector:** Then you can save me a constable's walk and tell his mother. Drowned. Doctor Sahib says the skin was already bad. Some disease.
-> Taan fer ikk sipahi da painda bacha, te ohdi maa nu tu dass aa. Dubb ke moya. Daktar Sahib aakhde ne chamri pehlaan ee kharab si. Koi bimaari.
+> Taan phir ikk sipahi da painda bacha, te ohdi maa nu tu dass aa. Dubb ke moya. Daktar Sahib aakhde ne chamri pehlaan ee kharab si. Koi bimaari.
 
 **Dr Nazir:** Pemphigus, beta. A disease of the skin; the blisters come and go. He must have come down to bathe in the dark and slipped. The water is very strong this week.
 > Pemphigus, beta. Jild ki ek bimaari; chhaale aate jaate rehte hain. Andhere mein nahaane utra hoga aur phisal gaya. Is hafte paani bahut zor par hai.
