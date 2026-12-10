@@ -196,14 +196,13 @@ export class App {
         h('h1', {}, 'The Rawalpindi Experiments'),
         h('div.urdu.alt', { lang: 'ur' }, 'دی راولپنڈی ایکسپیریمنٹس'),
         h('div.rule'),
-        h('div.tag', {}, 'A murder in the monsoon, on the real 1929 map of the city'),
         h('div.menu', {},
           auto ? h('button.btn', { onclick: () => this.resume(auto.state) }, `Continue · ${auto.meta.dayLabel}, ${formatTime(auto.meta.time).split(',')[0]}`) : null,
           begin,
           h('button.btn.ghost', { onclick: () => this.menu() }, 'Saves & settings'),
         ),
       ),
-      h('div.foot', {}, 'Survey of India, Rāwalpindi Guide Map, 1929 · Phase 1 slice · Space or click to read on'),
+      h('div.foot', {}, 'Survey of India, Rāwalpindi Guide Map, 1929 · Phase 1 slice'),
     );
     this.title.classList.add('on');
   }

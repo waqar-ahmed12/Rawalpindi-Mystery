@@ -251,7 +251,7 @@ img.face.think { filter: grayscale(0.6) brightness(0.8); }
 #title .t { position: relative; text-align: center; color: #f3e8d0; padding: 0 24px; }
 #title h1 { font-family: var(--print); font-weight: normal; font-size: clamp(38px, 5.4vw, 80px); margin: 0; letter-spacing: 0.015em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5); }
 #title .tag { font-family: var(--hand); font-size: clamp(20px, 2.2vw, 28px); opacity: 0.9; margin: 2px 0 28px; }
-#title .menu { display: flex; flex-direction: column; gap: 10px; align-items: center; }
+#title .menu { margin-top: 22px; display: flex; flex-direction: column; gap: 10px; align-items: center; }
 #title .menu .btn { border-color: #f3e8d0; color: #f3e8d0; min-width: 260px; }
 #title .menu .btn:hover { background: #f3e8d0; color: var(--ink); }
 #title .foot { position: absolute; bottom: 16px; left: 0; right: 0; text-align: center; font-family: var(--hand); color: rgba(243, 232, 208, 0.7); font-size: 15px; padding: 0 20px; }
