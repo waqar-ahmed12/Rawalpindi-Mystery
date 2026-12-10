@@ -18,7 +18,7 @@ import { registerPuzzle, bodyPuzzle, footprintsPuzzle, currentPuzzle } from './p
 import script from '../content/script.json';
 import places from '../content/places.json';
 import lori from '../content/lori.json';
-import { unlockAudio, setAmbience, playLori, stopMusic, sfxPlay } from '../audio/audio';
+import { unlockAudio, setAmbience, setMusic, stopMusic, sfxPlay } from '../audio/audio';
 import overviewUrl from '../../research/overview.jpg';
 
 /* ------------------------------------------------------------ content --- */
@@ -26,7 +26,7 @@ type Cond = string | string[];
 /** One script step. Which key it has decides what it does (see script.json "_help"). */
 type Cmd = Record<string, any>;
 interface Hotspot { id: string; label: string; x: number; y: number; w: number; h: number; cursor?: string; when?: Cond; do: Cmd[] }
-interface Scene { title: string; art: string; era: Era; ambience?: string; onEnter?: Cmd[]; onEnterFirst?: Cmd[]; hotspots: Hotspot[] }
+interface Scene { title: string; art: string; era: Era; ambience?: string; music?: string; onEnter?: Cmd[]; onEnterFirst?: Cmd[]; hotspots: Hotspot[] }
 
 const SCRIPT = script as unknown as { start: string; scenes: Record<string, Scene>; after: Record<string, Cmd[]> };
 const PLACES = places as Record<string, { name: string; scene: string | null }>;
@@ -160,7 +160,7 @@ export class App {
   /* ------------------------------------------------------- title & end --- */
   private showTitle() {
     this.newEpoch();
-    stopMusic();
+    setMusic('title');
     setAmbience('');
     this.overlay.classList.remove('on');
     this.overlay.innerHTML = '';
@@ -273,6 +273,7 @@ export class App {
     const place = Object.keys(PLACES).find((k) => PLACES[k].scene === id);
     if (place && this.store.state.at !== place) this.store.dispatch({ type: 'travel', to: place, minutes: 0 });
     setAmbience(sc.ambience ?? '');
+    setMusic(sc.music ?? '');
     this.hud.classList.remove('hidden');
     if (sc.onEnterFirst && !this.store.flag('visited:' + id)) {
       this.store.dispatch({ type: 'setFlag', key: 'visited:' + id, value: true });
@@ -415,7 +416,7 @@ export class App {
     if ('place' in c) return void d({ type: 'learnPlace', id: c.place });
     if ('meet' in c) return void d({ type: 'meet', id: c.meet });
     if ('set' in c) return void d({ type: 'setFlag', key: c.set, value: c.value ?? true });
-    if ('music' in c) return void (c.music === 'stop' ? stopMusic() : playLori());
+    if ('music' in c) return void setMusic(c.music === 'stop' ? '' : c.music);
     if ('chapter' in c) {
       const k = c.chapter;
       d({ type: 'setChapter', chapter: k.id, era: k.era, dayLabel: k.day });

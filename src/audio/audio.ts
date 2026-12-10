@@ -11,10 +11,11 @@ let ready = false;
 /** Tone.js is loaded on the first click: browsers refuse sound before one anyway, and the first load stays light. */
 let Tone: typeof ToneNS;
 let starting: Promise<void> | null = null;
-let music: ToneNS.Volume, amb: ToneNS.Volume, sfx: ToneNS.Volume, reverb: ToneNS.Reverb;
+let music: ToneNS.Volume, musicDry: ToneNS.Volume, amb: ToneNS.Volume, sfx: ToneNS.Volume, reverb: ToneNS.Reverb;
 let ambNodes: { stop: () => void } | null = null;
 let ambName = '';
 let musicPart: { stop: () => void } | null = null;
+let musicName = '';
 
 const db = (v: number) => (v <= 0.001 ? -Infinity : 20 * Math.log10(v));
 
@@ -28,21 +29,49 @@ async function start() {
     await Tone.start();
     reverb = new Tone.Reverb({ decay: 3.2, wet: 0.28 }).toDestination();
     music = new Tone.Volume(db(settings().music) - 6).connect(reverb);
+    musicDry = new Tone.Volume(db(settings().music) - 4).toDestination(); // recorded tunes carry their own room
     amb = new Tone.Volume(db(settings().ambience) - 8).toDestination();
     sfx = new Tone.Volume(db(settings().effects) - 4).connect(reverb);
     onSettings((s) => {
       music.volume.rampTo(db(s.music) - 6, 0.3);
+      musicDry.volume.rampTo(db(s.music) - 4, 0.3);
       amb.volume.rampTo(db(s.ambience) - 8, 0.3);
       sfx.volume.rampTo(db(s.effects) - 4, 0.3);
     });
     ready = true;
     if (ambName) setAmbience(ambName, true);
+    if (musicName) setMusic(musicName, true);
   } catch {
     /* no sound on this browser; the game plays silently */
   }
 }
 
 /* ------------------------------------------------------------ ambience --- */
+/**
+ * Recorded loops in public/audio/, made by ../art-pipeline/export_game_audio.py.
+ * A name without a file falls back to the synthesized version below.
+ */
+const AMB_FILES = new Set(['bazaar', 'river', 'village', 'lane-1948']);
+const MUSIC_FILES = new Set(['title', 'lori', 'lane-1948', 'bazaar', 'tanch', 'bridge']);
+const audioUrl = (kind: string, name: string) => `${import.meta.env.BASE_URL}audio/${kind}/${name}.ogg`;
+
+/** Loop a file into `bus`, fading in once loaded; stop() fades it out. */
+function filePlayer(url: string, bus: ToneNS.ToneAudioNode, loop: boolean, fade: number) {
+  let dead = false;
+  const p = new Tone.Player({ url, loop, fadeIn: fade, fadeOut: fade, onload: () => !dead && p.start(), onerror: () => {} }).connect(bus);
+  return {
+    stop: () => {
+      dead = true;
+      try {
+        if (p.state === 'started') p.stop();
+      } catch {
+        /* ignore */
+      }
+      setTimeout(() => p.dispose(), fade * 1000 + 200);
+    },
+  };
+}
+
 export function setAmbience(name: string, force = false) {
   if (name === ambName && !force) return;
   ambName = name;
@@ -50,7 +79,8 @@ export function setAmbience(name: string, force = false) {
   try {
     ambNodes?.stop();
     ambNodes = null;
-    if (name === 'river') ambNodes = river();
+    if (AMB_FILES.has(name)) ambNodes = filePlayer(audioUrl('amb', name), amb, true, 2);
+    else if (name === 'river') ambNodes = river();
     else if (name === 'bazaar') ambNodes = bazaar();
     else if (name === 'village') ambNodes = village();
   } catch {
@@ -172,10 +202,8 @@ const LORI: [string, number][] = [
   ['S', 1], ['r', 0.5], ['g', 0.5], ['m', 2], ['r', 1], ['S', 4],
 ];
 
-export function playLori(loop = false) {
-  if (!ready) return;
+function playLori(loop = false) {
   try {
-    stopMusic();
     const beat = 0.62;
     const flute = new Tone.MonoSynth({
       oscillator: { type: 'triangle' },
@@ -236,9 +264,23 @@ export function playLori(loop = false) {
   }
 }
 
-export function stopMusic() {
+/** Crossfade to a scene's tune; '' fades to silence. The lullaby plays once, the rest loop. */
+export function setMusic(name: string, force = false) {
+  if (name === musicName && !force) return;
+  musicName = name;
+  if (!ready) return;
   musicPart?.stop();
   musicPart = null;
+  try {
+    if (MUSIC_FILES.has(name)) musicPart = filePlayer(audioUrl('music', name), musicDry, name !== 'lori', 2.5);
+    else if (name === 'lori') playLori();
+  } catch {
+    /* silent */
+  }
+}
+
+export function stopMusic() {
+  setMusic('');
 }
 
 /* ------------------------------------------------------------------- sfx --- */

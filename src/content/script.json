@@ -6,7 +6,8 @@
       "title": "Urdu Bazaar, spring 1948",
       "art": "lane1948",
       "era": "1948",
-      "ambience": "bazaar",
+      "ambience": "lane-1948",
+      "music": "lane-1948",
       "onEnter": [
         {
           "chapter": {
@@ -125,7 +126,8 @@
       "title": "Urdu Bazaar, spring 1948",
       "art": "lane1948",
       "era": "1948",
-      "ambience": "bazaar",
+      "ambience": "lane-1948",
+      "music": "lane-1948",
       "onEnter": [
         {
           "say": "narr",
@@ -155,6 +157,7 @@
       "art": "tanch",
       "era": "1933",
       "ambience": "village",
+      "music": "tanch",
       "onEnterFirst": [
         {
           "chapter": {
@@ -394,6 +397,7 @@
       "art": "lane",
       "era": "1933",
       "ambience": "bazaar",
+      "music": "bazaar",
       "onEnterFirst": [
         {
           "say": "narr",
@@ -604,6 +608,7 @@
       "art": "bridge",
       "era": "1933",
       "ambience": "river",
+      "music": "bridge",
       "onEnterFirst": [
         {
           "say": "narr",
