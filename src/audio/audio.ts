@@ -5,7 +5,7 @@
  * listed in ART_TODO.md for real field recordings later.
  */
 import type * as ToneNS from 'tone';
-import { settings, onSettings } from '../core/settings';
+import { settings, onSettings, type Settings } from '../core/settings';
 
 let ready = false;
 /** Tone.js is loaded on the first click: browsers refuse sound before one anyway, and the first load stays light. */
@@ -28,13 +28,14 @@ async function start() {
     Tone = await import('tone');
     await Tone.start();
     reverb = new Tone.Reverb({ decay: 3.2, wet: 0.28 }).toDestination();
-    music = new Tone.Volume(db(settings().music) - 6).connect(reverb);
-    musicDry = new Tone.Volume(db(settings().music) - 4).toDestination(); // recorded tunes carry their own room
+    const mv = (s: Settings) => db(s.musicOn ? s.music : 0);
+    music = new Tone.Volume(mv(settings()) - 6).connect(reverb);
+    musicDry = new Tone.Volume(mv(settings()) - 4).toDestination(); // recorded tunes carry their own room
     amb = new Tone.Volume(db(settings().ambience) - 8).toDestination();
     sfx = new Tone.Volume(db(settings().effects) - 4).connect(reverb);
     onSettings((s) => {
-      music.volume.rampTo(db(s.music) - 6, 0.3);
-      musicDry.volume.rampTo(db(s.music) - 4, 0.3);
+      music.volume.rampTo(mv(s) - 6, 0.3);
+      musicDry.volume.rampTo(mv(s) - 4, 0.3);
       amb.volume.rampTo(db(s.ambience) - 8, 0.3);
       sfx.volume.rampTo(db(s.effects) - 4, 0.3);
     });

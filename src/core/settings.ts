@@ -5,6 +5,7 @@ export interface Settings {
   textSize: 'small' | 'medium' | 'large' | 'xlarge';
   textSpeed: number; // characters per second; 0 = instant
   music: number; // 0..1
+  musicOn: boolean; // the music switch; off keeps the slider's level for later
   ambience: number;
   effects: number;
   reduceMotion: boolean;
@@ -19,6 +20,7 @@ export const defaults: Settings = {
   textSize: 'medium',
   textSpeed: 60,
   music: 0.7,
+  musicOn: true,
   ambience: 0.6,
   effects: 0.8,
   reduceMotion: typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches,

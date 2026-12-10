@@ -131,6 +131,10 @@ html.colour-safe .hotspot:hover::after, html.colour-safe .hotspot:focus-visible:
 .dbox .portrait { flex: 0 0 132px; height: 150px; align-self: flex-end; }
 .dbox .portrait svg { width: 100%; height: 100%; }
 .portrait img.face, .pp img.face { width: 100%; height: 100%; object-fit: cover; display: block; border: 1px solid rgba(51, 36, 26, 0.6); }
+/* the music switch: the red stroke shows only when the music is off */
+.tool .strike { display: none; }
+.tool.off .strike { display: inline; }
+.tool.off svg { opacity: 0.75; }
 img.face.think { filter: grayscale(0.6) brightness(0.8); }
 .dbox .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .dbox .who { font-family: var(--print); font-size: calc(var(--fs) * 0.95); color: var(--red); letter-spacing: 0.04em; margin-bottom: 4px; }

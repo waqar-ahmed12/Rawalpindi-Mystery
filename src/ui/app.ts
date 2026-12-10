@@ -7,7 +7,7 @@
 import { h, rng, sleep } from '../core/dom';
 import { Store, formatTime, type Action, type Era, type GameState } from '../core/store';
 import { save, load } from '../core/save';
-import { settings } from '../core/settings';
+import { settings, updateSettings, onSettings } from '../core/settings';
 import { cardFor } from '../core/lang';
 import { SCENE_ART, artUrl } from '../art/scenes';
 import { Dialogue, Toast } from './dialogue';
@@ -44,6 +44,7 @@ const ICON = {
   map: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M4 9 L14 5.5 L26 9 L36 5.5 L36 31 L26 34.5 L14 31 L4 34.5 Z" fill="#efe3c8" stroke="#4a3424" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 9 L14 5.5 L14 31 L4 34.5 Z M26 9 L36 5.5 L36 31 L26 34.5 Z" fill="#4a3424" opacity=".1"/><path d="M14 5.5 L14 31 M26 9 L26 34.5" stroke="#4a3424" stroke-width=".9" opacity=".6"/><path d="M7 24 C 11 22, 12 14, 18 15 S 24 22, 28 20 S 32 16, 33 13" stroke="#8ea7a6" stroke-width="2.2" fill="none" opacity=".9"/><path d="M8 29 C 13 26, 17 27, 20 22 S 26 15, 30.5 12.5" stroke="#2c3a57" stroke-width="1.6" stroke-dasharray="1 2.6" stroke-linecap="round" fill="none"/><path d="M27.6 12.6 C 27.6 9.4, 33.4 9.2, 33.6 12.4 C 33.8 15.4, 27.8 15.8, 27.6 12.6 Z" fill="none" stroke="#a5432f" stroke-width="1.4"/></svg>`,
   notebook: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M11 5 H32 a2 2 0 0 1 2 2 V33 a2 2 0 0 1 -2 2 H11 Z" fill="#e8dcc0" stroke="#4a3424" stroke-width="1.1"/><path d="M12 8 H33 M12 11 H33" stroke="#4a3424" stroke-width=".5" opacity=".5"/><path d="M7 3.5 H29 a2 2 0 0 1 2 2 V31.5 a2 2 0 0 1 -2 2 H7 Z" fill="#3f5a44" stroke="#2a2119" stroke-width="1.3"/><path d="M7 3.5 V33.5" stroke="#263828" stroke-width="4.5"/><path d="M13.5 10 H25 V17 H13.5 Z" fill="#e8dcc0" opacity=".9"/><path d="M15 12.4 H23.5 M15 14.8 H21" stroke="#4a3424" stroke-width=".8"/><path d="M22 33.5 L22 39 L24.2 37.2 L26.4 39 L26.4 33.5" fill="#a5432f"/></svg>`,
   menu: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 23 L29 15.5 L36 19 L12 26.5 Z" fill="#c08a52" stroke="#4a3424" stroke-width="1.2" stroke-linejoin="round"/><path d="M5 23 L5 28 L12 31.5 L12 26.5 Z" fill="#8a5a30" stroke="#4a3424" stroke-width="1.2" stroke-linejoin="round"/><path d="M12 26.5 L36 19 L36 24 L12 31.5 Z" fill="#a06c3b" stroke="#4a3424" stroke-width="1.2" stroke-linejoin="round"/><path d="M11 22.6 L27 17.6" stroke="#4a3424" stroke-width=".8" opacity=".55"/><circle cx="20" cy="23.6" r="1" fill="#efe3c8" opacity=".8"/><path d="M8 15.5 L28.5 4.5" stroke="#5a4330" stroke-width="2" stroke-linecap="round"/><path d="M28.5 4.5 L32 2.8" stroke="#2c3a57" stroke-width="1.6" stroke-linecap="round"/><path d="M8 15.5 L6.6 16.3" stroke="#2c3a57" stroke-width="1.2" stroke-linecap="round"/></svg>`,
+  music: `<svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 28 V9 L32 5 V24" fill="none" stroke="#4a3424" stroke-width="2.2" stroke-linejoin="round"/><ellipse cx="11.5" cy="28.5" rx="4.6" ry="3.6" fill="#4a3424"/><ellipse cx="28.5" cy="24.5" rx="4.6" ry="3.6" fill="#4a3424"/><path class="strike" d="M6 35 L35 6" stroke="#a5432f" stroke-width="3" stroke-linecap="round"/></svg>`,
 };
 
 /** A small tile of warm paper grain, laid over everything with multiply. */
@@ -120,6 +121,7 @@ export class App {
     look: this.tool('Look closely (L)', ICON.look, () => this.look()),
     map: this.tool('The map (M)', ICON.map, () => this.browseMap()),
     notebook: this.tool('Notebook (N)', ICON.notebook, () => this.notebook()),
+    music: this.tool('Music on/off (U)', ICON.music, () => updateSettings({ musicOn: !settings().musicOn })),
     menu: this.tool("The munshi's box (Esc)", ICON.menu, () => this.menu()),
   };
   private scene: Scene | null = null;
@@ -140,6 +142,9 @@ export class App {
     this.sceneEl.append(this.stage);
     this.sceneEl.addEventListener('pointermove', (e) => this.aim(e));
     this.hud.append(this.slip, h('div.tools', {}, Object.values(this.tools)));
+    const showMusic = () => this.tools.music.classList.toggle('off', !settings().musicOn);
+    showMusic();
+    onSettings(showMusic);
     const grain = h('div.layer#paper-grain', { 'aria-hidden': 'true' });
     grain.style.backgroundImage = `url(${grainTexture()})`;
     this.root.append(this.sceneEl, this.hud, this.map.el, this.loriEl, this.dialogue.el, this.overlay, this.card, this.title, this.toast.el, grain);
@@ -574,6 +579,8 @@ export class App {
       this.overlay.querySelector<HTMLButtonElement>('.panel > .close')?.click();
       return;
     }
+    // the music switch works everywhere, even mid-dialogue or on the title page
+    if (e.key.toLowerCase() === 'u' && !(e.target instanceof HTMLInputElement)) return void updateSettings({ musicOn: !settings().musicOn });
     if (this.busy || this.title.classList.contains('on') || this.map.isOpen) return;
     const k = e.key.toLowerCase();
     if (k === 'n') this.notebook();
