@@ -57,7 +57,7 @@ export function openMenu(store: Store, overlay: HTMLElement, onLoad: (s: GameSta
         ));
       } else {
         content.append(h('div.lori', {},
-          h('h3.print', {}, 'The Silent City · Phase 1 slice'),
+          h('h3.print', {}, 'The Rawalpindi Experiments · Phase 1 slice'),
           h('p', {}, 'A murder-mystery puzzle game set in Rawalpindi in the monsoon of 1933, played on the real 1929 Survey of India map.'),
           h('p', {}, 'Map: Survey of India, Rāwalpindi Guide Map, 1929 (survey season 1926–27), scale 3 inches to a mile. Scan: John R. Borchert Map Library, University of Minnesota (Ames Library of South Asia).'),
           h('p', {}, 'History drawn from reporting in Dawn, The Express Tribune, The News, Arab News and Daily Times (notably Shiraz Hassan and Ammad Ali), The Guardian (Rob Evans, 2007), the Commonwealth War Graves Commission, and Rawalpindi memoirs. All characters except Budhan Bai are fictional; see the Archive notes in research/world_notes.md.'),

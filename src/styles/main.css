@@ -1,4 +1,4 @@
-/* The Silent City: paper, ink, and nothing that glows.
+/* The Rawalpindi Experiments: paper, ink, and nothing that glows.
    Palette: paper #efe3c8, sepia ink #4a3424, iron-gall indigo #2c3a57,
    faded red #a5432f, monsoon green #6f7f52, brick ochre #b07a43, Lei grey #8ea7a6. */
 
@@ -245,7 +245,7 @@ img.face.think { filter: grayscale(0.6) brightness(0.8); }
 @keyframes drift { to { transform: scale(1.16) translate(-1.5%, 1%); } }
 #title .veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(239, 227, 200, 0.2), rgba(31, 22, 14, 0.82) 75%); }
 #title .t { position: relative; text-align: center; color: #f3e8d0; padding: 0 24px; }
-#title h1 { font-family: var(--print); font-weight: normal; font-size: clamp(52px, 8vw, 112px); margin: 0; letter-spacing: 0.015em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5); }
+#title h1 { font-family: var(--print); font-weight: normal; font-size: clamp(38px, 5.4vw, 80px); margin: 0; letter-spacing: 0.015em; text-shadow: 0 2px 24px rgba(0, 0, 0, 0.5); }
 #title .tag { font-family: var(--hand); font-size: clamp(20px, 2.2vw, 28px); opacity: 0.9; margin: 2px 0 28px; }
 #title .menu { display: flex; flex-direction: column; gap: 10px; align-items: center; }
 #title .menu .btn { border-color: #f3e8d0; color: #f3e8d0; min-width: 260px; }
