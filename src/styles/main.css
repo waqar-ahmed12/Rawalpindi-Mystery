@@ -50,7 +50,12 @@ button { font: inherit; color: inherit; }
 #scene .stage { position: relative; width: min(100vw, calc(100vh * 16 / 9)); aspect-ratio: 16 / 9; overflow: hidden; overflow: clip; }
 /* scene art: a stack of layers, each its own composited <svg> (src/art/kit.ts) */
 #scene .stage .art { position: absolute; inset: -2%; }
-.art > svg.lyr { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: transform; }
+.art > .lyr { position: absolute; inset: 0; width: 100%; height: 100%; display: block; will-change: transform; }
+.art > img.lyr { object-fit: cover; user-select: none; }
+/* a slow pan over each painting; 'scale' leaves 'translate' free for the parallax */
+.fx-pan { animation: fx-pan 70s ease-in-out infinite alternate; }
+@keyframes fx-pan { from { scale: 1.04; transform-origin: 30% 50%; } to { scale: 1.09; transform-origin: 70% 45%; } }
+@media (prefers-reduced-motion: reduce) { .fx-pan { animation: none; } }
 .art > svg.art-defs { position: absolute; width: 0; height: 0; }
 /* layer animations: transform and opacity only, so the compositor does the work */
 .fx-drift { animation: fx-drift 18s ease-in-out infinite alternate; }
@@ -125,6 +130,8 @@ html.colour-safe .hotspot:hover::after, html.colour-safe .hotspot:focus-visible:
 #dialogue.on .dbox { opacity: 1; transform: none; }
 .dbox .portrait { flex: 0 0 132px; height: 150px; align-self: flex-end; }
 .dbox .portrait svg { width: 100%; height: 100%; }
+.portrait img.face, .pp img.face { width: 100%; height: 100%; object-fit: cover; display: block; border: 1px solid rgba(51, 36, 26, 0.6); }
+img.face.think { filter: grayscale(0.6) brightness(0.8); }
 .dbox .body { flex: 1; display: flex; flex-direction: column; justify-content: center; }
 .dbox .who { font-family: var(--print); font-size: calc(var(--fs) * 0.95); color: var(--red); letter-spacing: 0.04em; margin-bottom: 4px; }
 .dbox .text { line-height: 1.55; min-height: 2.9em; }
@@ -234,7 +241,7 @@ html.colour-safe .hotspot:hover::after, html.colour-safe .hotspot:focus-visible:
 #title { z-index: 75; display: grid; place-items: center; background: #1f1812; transition: opacity 0.9s var(--ease), visibility 0s linear 0.9s; }
 #title:not(.on) { opacity: 0; visibility: hidden; pointer-events: none; }
 #title.on { transition: opacity 0.6s var(--ease); }
-#title .bg { position: absolute; inset: 0; background-size: cover; background-position: 58% 50%; filter: sepia(0.25) saturate(0.85) brightness(0.92); transform: scale(1.08); animation: drift 60s ease-in-out infinite alternate; }
+#title .bg { position: absolute; inset: 0; background-size: cover; background-position: 58% 50%; filter: brightness(0.92); transform: scale(1.08); animation: drift 60s ease-in-out infinite alternate; }
 @keyframes drift { to { transform: scale(1.16) translate(-1.5%, 1%); } }
 #title .veil { position: absolute; inset: 0; background: radial-gradient(ellipse at 50% 46%, rgba(239, 227, 200, 0.2), rgba(31, 22, 14, 0.82) 75%); }
 #title .t { position: relative; text-align: center; color: #f3e8d0; padding: 0 24px; }

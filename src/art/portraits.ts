@@ -43,7 +43,17 @@ const SPECS: Record<string, Spec> = {
   rustom: { bg: '#c9c3ae', skin: '#c49a7a', head: 'pheta', hair: 'grey', moustache: 'full', specs: true, age: 'adult', coat: '#2f3a3f', collar: 'achkan' },
 };
 
+/** Painted faces in public/art/faces/ (../art-pipeline/export_game_art.py); 'think' is Karam's face, dimmed in CSS. */
+const PAINTED = new Set(['noor', 'karam', 'karamOld', 'masi', 'bilal', 'inspector', 'nazir', 'fazlu', 'rehmat']);
+
 export function portrait(id: string, uid = id): string {
+  const face = id === 'think' ? 'karam' : id;
+  if (PAINTED.has(face)) return `<img class="face${id === 'think' ? ' think' : ''}" src="${import.meta.env.BASE_URL}art/faces/${face}.webp" alt="" draggable="false">`;
+  return inkPortrait(id, uid);
+}
+
+/** The older ink-and-watercolour portrait, kept for anyone without a painted face. */
+function inkPortrait(id: string, uid = id): string {
   const sp = SPECS[id] ?? SPECS.karam;
   const p = 'pt' + uid.replace(/[^a-zA-Z0-9]/g, '');
   const ink = '#33241a';

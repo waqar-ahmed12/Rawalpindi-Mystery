@@ -1,18 +1,25 @@
 /**
- * Scene illustrations, 1600 x 900, ink and watercolour on survey paper, one
- * file per place. Each scene is a stack of layers (see kit.ts): data-depth
- * drives the parallax, and .fx-* classes animate a layer (main.css).
- * Hotspot boxes in src/content/script.json are drawn to match this art.
+ * Scene art: painted backgrounds (public/art/<id>.webp, made by
+ * ../art-pipeline/export_game_art.py), shown on the 1600 x 900 stage with
+ * object-fit: cover and a slow pan. Hotspot boxes in src/content/script.json
+ * are placed on these paintings.
+ *
+ * The older hand-coded ink-and-watercolour scenes (tanch.ts, lane.ts,
+ * bridge.ts) stay for the style lab.
  */
-import { tanch } from './tanch';
-import { lane } from './lane';
-import { bridge } from './bridge';
+export { tanch } from './tanch';
+export { lane } from './lane';
+export { bridge } from './bridge';
 
-export { tanch, lane, bridge };
+export const artUrl = (name: string) => `${import.meta.env.BASE_URL}art/${name}.webp`;
+
+/** One painted layer; data-depth drives the parallax (app.ts). */
+const painted = (name: string) =>
+  `<div class="art painted" data-art="${name}"><img class="lyr fx-pan" data-depth="0.6" src="${artUrl(name)}" alt="" draggable="false"></div>`;
 
 export const SCENE_ART: Record<string, () => string> = {
-  tanch: () => tanch(),
-  lane: () => lane('ln', '1933'),
-  lane1948: () => lane('lo', '1948'),
-  bridge: () => bridge(),
+  tanch: () => painted('tanch'),
+  lane: () => painted('lane'),
+  lane1948: () => painted('lane1948'),
+  bridge: () => painted('bridge'),
 };

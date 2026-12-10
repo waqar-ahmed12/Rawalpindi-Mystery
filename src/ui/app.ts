@@ -9,7 +9,7 @@ import { Store, formatTime, type Action, type Era, type GameState } from '../cor
 import { save, load } from '../core/save';
 import { settings } from '../core/settings';
 import { cardFor } from '../core/lang';
-import { SCENE_ART } from '../art/scenes';
+import { SCENE_ART, artUrl } from '../art/scenes';
 import { Dialogue, Toast } from './dialogue';
 import { MapView } from './mapView';
 import { openNotebook } from './notebook';
@@ -19,7 +19,6 @@ import script from '../content/script.json';
 import places from '../content/places.json';
 import lori from '../content/lori.json';
 import { unlockAudio, setAmbience, setMusic, stopMusic, sfxPlay } from '../audio/audio';
-import overviewUrl from '../../research/overview.jpg';
 
 /* ------------------------------------------------------------ content --- */
 type Cond = string | string[];
@@ -131,7 +130,7 @@ export class App {
   private epoch = 0;
   private knownClues = new Set<string>();
   private knownPlaces = new Set<string>();
-  private depthEls: SVGSVGElement[] = [];
+  private depthEls: HTMLElement[] = [];
   private par = { x: 0, y: 0, tx: 0, ty: 0, raf: 0 };
 
   constructor(private root: HTMLElement) {}
@@ -185,7 +184,7 @@ export class App {
     }, auto ? 'Begin again' : 'Begin');
     this.title.innerHTML = '';
     this.title.append(
-      h('div.bg', { style: { backgroundImage: `url(${overviewUrl})` } }),
+      h('div.bg', { style: { backgroundImage: `url(${artUrl('title')})` } }),
       h('div.veil'),
       h('div.t', {},
         h('div.kicker.print', {}, 'Rawalpindi · 1933'),
@@ -291,7 +290,7 @@ export class App {
       }
       this.stage.querySelector('.art')?.remove();
       this.stage.insertAdjacentHTML('afterbegin', SCENE_ART[sc.art]?.() ?? '');
-      this.depthEls = [...this.stage.querySelectorAll<SVGSVGElement>('.art > svg.lyr')];
+      this.depthEls = [...this.stage.querySelectorAll<HTMLElement>('.art > .lyr')];
       this.par.x = this.par.y = 0;
       this.applyParallax();
     }
@@ -363,7 +362,7 @@ export class App {
     p.raf = Math.abs(p.tx - p.x) + Math.abs(p.ty - p.y) > 0.003 ? requestAnimationFrame(this.tick) : 0;
   };
 
-  /** Each layer is its own composited <svg>; moving it with `translate` needs no repaint. */
+  /** Each layer is its own composited element; moving it with `translate` needs no repaint. */
   private applyParallax() {
     const k = this.stage.clientWidth / 1600; // art pixels to screen pixels
     for (const el of this.depthEls) {
