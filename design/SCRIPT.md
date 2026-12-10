@@ -53,8 +53,8 @@
 **Karam (1948):** Where is your house, beti?
 > Tera ghar kithe ae, dhiye?
 
-**Noor:** Tanch. They gave it to us when we came from Jalandhar. The old lady's house, the one with the well outside the door.
-> Tanch. Jalandharon aaye taan saanu eh alaat hoya. Ikk buddhi maai da ghar si, jihde boohe de baahar khooh ae.
+**Noor:** Tanch. They gave it to us when we came from Jalandhar. The old lady's house, the one with the well in the courtyard.
+> Tanch. Jalandharon aaye taan saanu eh alaat hoya. Ikk buddhi maai da ghar si, jihde vehre vich khooh ae.
 
 **Narration:** Masi Harnam's house.
 > Masi Harnam ka ghar.

@@ -120,7 +120,7 @@ The faiths of the cast are mixed, as Rawalpindi's were. The killer's faith plays
 ## 3. Tanch at the heart (Waqar's request)
 
 - **Home.** Every chapter opens with Karam leaving Tanch at dawn or returning at dusk. On the map, the ink line of Tanch Road is the first thing the player draws, and the last.
-- **Real geography.** The village blocks, the well beside them, the kiln to the west on Tanch Road, Adra to the north and the BMH to the east are all where the 1929 map prints them. The game shows the player the actual map label "Tanch" in the first minute.
+- **Real geography.** The village blocks, the well in their shared courtyard (the map prints its blue dot among the houses), the kiln to the west on Tanch Road, Adra to the north and the BMH to the east are all where the 1929 map prints them. The game shows the player the actual map label "Tanch" in the first minute.
 - **People.**
   - Masi Harnam and Jagat (Sikh) are Tanch people, and so are Karam (Muslim) and his family.
   - Sohna is from Adra next door.
